@@ -95,5 +95,19 @@ choices and tradeoffs, and don't just produce files.
 - Block hardened abstract (.lib) has min/max_clock_tree_path but no internal_power: block power must be
   taken from the block's own run and added to the top-level report by hand.
 
+## minmax_b and power method
+- minmax_b: BLOCKS = cpu_stub max_engine; same die/SRAM/CPU location as A; engine MINMAX_ENGINE_GAP (default
+  20 um) above the SRAM. Block configs identical in style to A's.
+- OpenSTA can't take simulation activity at our top level: activity spreads along the timing graph from ports
+  and register outputs; black-box macro outputs (SRAM, hardened-block abstracts without functions) are never
+  reached, so every top-level signal net gets activity 0 and pin annotations there are ignored. read_vcd
+  works inside blocks (from the block's ports): use minmax_common/power.tcl per block.
+- Top level: minmax_common/net_power_data.tcl (net C from SPEF, cell internal power at activity 1, tagged with
+  the RTL signal via the hardened-block pin) + vcd_power.py (scales by VCD toggle rates; clock tree and
+  leakage from 6_finish.rpt). Run net_power_data via `make ... RUN_SCRIPT=... run`.
+- OpenROAD quirks found: get_ports -filter "direction == ..." on the VDD port segfaults (skip supply nets);
+  report_power output isn't captured by with_output_to_variable (use `> file`).
+- SRAM power in its Liberty is a fixed energy per clock edge (9.14 mW at 50 MHz in both A and B, idle or not).
+
 ## Open items (verify, then update this file)
 - Clock period: not chosen yet (see methodology discussion).

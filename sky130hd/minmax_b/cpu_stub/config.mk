@@ -1,0 +1,21 @@
+# Version B block: CPU-side stand-in (no engine).
+# Built automatically by the top level (BLOCKS in ../config.mk). Same settings
+# as minmax_a/cpu_side_a; everything else uses the ORFS / sky130hd defaults.
+export PLATFORM        = sky130hd
+export DESIGN_NAME     = cpu_stub
+# Must be <parent nickname>_<block> so results land where the parent expects.
+export DESIGN_NICKNAME = minmax_b_cpu_stub
+
+THIS_DIR      := $(abspath $(dir $(DESIGN_CONFIG)))
+MINMAX_SRC    := $(abspath $(THIS_DIR)/../../../src/minmax)
+MINMAX_COMMON := $(abspath $(THIS_DIR)/../../minmax_common)
+
+export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
+                       $(MINMAX_SRC)/cpu_stub.sv
+export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc
+
+# ORFS has no default die size; this is the usual way to set it (gcd uses 38).
+export CORE_UTILIZATION = 40
+
+# Power grid: platform grid without met5, so the top level can connect to it.
+export PDN_TCL = $(MINMAX_COMMON)/block_pdn.tcl
