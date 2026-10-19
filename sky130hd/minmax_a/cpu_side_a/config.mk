@@ -1,0 +1,27 @@
+# Version A CPU-side block: cpu_stub + max_engine, hardened as one macro.
+# Built automatically by the top level (BLOCKS = cpu_side_a in ../config.mk).
+# Everything not set here uses the ORFS / sky130hd platform defaults.
+#
+# Paths are relative to this file, not DESIGN_HOME: under util/docker_shell,
+# DESIGN_HOME is the image's own designs/ tree, while this repo is at /work.
+# (DESIGN_DIR isn't set yet when this file is read, so use DESIGN_CONFIG.)
+export PLATFORM        = sky130hd
+export DESIGN_NAME     = cpu_side_a
+# Must be <parent nickname>_<block> so results land where the parent expects.
+export DESIGN_NICKNAME = minmax_a_cpu_side_a
+
+THIS_DIR      := $(abspath $(dir $(DESIGN_CONFIG)))
+MINMAX_SRC    := $(abspath $(THIS_DIR)/../../../src/minmax)
+MINMAX_COMMON := $(abspath $(THIS_DIR)/../../minmax_common)
+
+export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
+                       $(MINMAX_SRC)/max_engine.sv \
+                       $(MINMAX_SRC)/cpu_stub.sv \
+                       $(MINMAX_SRC)/cpu_side_a.sv
+export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc
+
+# ORFS has no default die size; this is the usual way to set it (gcd uses 38).
+export CORE_UTILIZATION = 40
+
+# Power grid: platform grid without met5, so the top level can connect to it.
+export PDN_TCL = $(MINMAX_COMMON)/block_pdn.tcl

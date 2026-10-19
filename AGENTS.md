@@ -80,7 +80,20 @@ choices and tradeoffs, and don't just produce files.
 - tb/: `make lint`, `make sim TOP=top_a|top_b`, `make sim-iverilog`, `make vcd` (VCD of loop-mode window only).
   Sim uses a patched copy of the OpenRAM model (gen_sram_model.sh) that removes the posedge `dout = 'x` race.
 
+## minmax_a ORFS config (flow/designs/sky130hd/minmax_a, minmax_common)
+- Policy: ORFS/platform defaults everywhere except what's required. Required and set:
+  block CORE_UTILIZATION; top DIE_AREA + MACRO_PLACEMENT_TCL (the experiment: MINMAX_SEPARATION, default
+  1000 um); SDC (20 ns clock); PDN_TCL for block and top; top PWR/GND_NETS_VOLTAGES empty.
+- Why custom PDN: default top grid doesn't connect the SRAM's vdd/gnd pins, and a default-grid block exports
+  met5 pins the top can't reach. block_pdn.tcl = platform minus met5; top_pdn.tcl = platform + vdd/gnd
+  global connects + SRAM straps over single-net pad columns (pdngen -offset is the strap centre).
+- OpenRAM LEF defect: in pad columns x=163.77 and 876.35, 130 vdd pads overlap gnd pads on met3, so
+  check_power_grid / IR drop always fail on u_sram. Hence IR drop is skipped at the top only.
+- SRAM Liberty buses are [0:63] (bit_from 0) but its Verilog model is [63:0], so in the physical netlist
+  every SRAM bus is bit-reversed relative to the RTL. Functionally harmless (writes and reads reverse alike).
+- A failed ORFS step still leaves its .log, so make won't rerun it; delete the log first.
+- Block hardened abstract (.lib) has min/max_clock_tree_path but no internal_power: block power must be
+  taken from the block's own run and added to the top-level report by hand.
+
 ## Open items (verify, then update this file)
 - Clock period: not chosen yet (see methodology discussion).
-- Whether a hardened block's generated Liberty carries internal power; if not,
-  take its power from its own run and add it by hand.
