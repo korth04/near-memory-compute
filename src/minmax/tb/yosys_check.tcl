@@ -1,6 +1,6 @@
 # Quick structural check of the RTL with the ORFS Yosys (no tech mapping).
 # Run from flow/ (docker_shell mounts flow/ at /work):
-#   util/docker_shell env TOP=top_a yosys -q -c /work/designs/src/minmax/tb/yosys_check.tcl
+#   util/docker_shell env TOP=top_a yosys -q -c /work/nmc-study/src/minmax/tb/yosys_check.tcl
 yosys -import
 
 set top $::env(TOP)

@@ -3,7 +3,7 @@
 # Everything not set here uses the ORFS / sky130hd platform defaults.
 #
 # Paths are relative to this file, not DESIGN_HOME: under util/docker_shell,
-# DESIGN_HOME is the image's own designs/ tree, while this repo is at /work.
+# DESIGN_HOME is the image's own designs/ tree, while ORFS's flow/ (which holds nmc-study/) is at /work.
 # (DESIGN_DIR isn't set yet when this file is read, so use DESIGN_CONFIG.)
 export PLATFORM        = sky130hd
 export DESIGN_NAME     = cpu_side_a

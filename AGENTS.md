@@ -10,7 +10,7 @@ choices and tradeoffs, and don't just produce files.
 ## Environment
 - Windows host, everything runs in WSL. Keep this repo in the WSL filesystem, not /mnt/c.
 - ORFS runs through Docker. From `flow/`:
-  `util/docker_shell make DESIGN_CONFIG=./designs/sky130hd/<design>/config.mk`
+  `util/docker_shell make DESIGN_CONFIG=/work/nmc-study/sky130hd/<design>/config.mk`
 - Platform: sky130hd. The flow was validated on gcd first.
 - The flow can be run stage by stage (make synth / floorplan / place / cts / route);
   inspect results between stages.
@@ -46,9 +46,20 @@ choices and tradeoffs, and don't just produce files.
 - Watch for clock insertion delay mismatch between macros with post-CTS Liberty and
   ideal clocks pre-CTS (needs min/max_clock_tree_path in the Liberty).
 
+## Repository layout (2026-10-23)
+- This study is its own git repo at flow/nmc-study inside the ORFS clone (GitHub: korth04/nmc-study, private).
+  It must stay under flow/ because docker_shell mounts only flow/ (as /work). Layout mirrors flow/designs/
+  (src/, sky130hd/) at the same depth, so the configs' relative paths (../../src, ../../../..) are unchanged.
+- The ORFS clone's .git/info/exclude hides nmc-study/ from the ORFS repo. The ORFS clone stays at upstream
+  commit ef421749a on its local branch nmc-study (history of the study before the move, never pushed).
+- Tools come from the Docker image openroad/orfs:latest,
+  sha256:8fd11bc91927b652dcf726703df86bf8c40220906cbac1346eed7c2e991df967 (built 2026-10-08).
+- Not in git (regenerable): flow/results (~3 GB), flow/reports, flow/logs, flow/objects, tb/build.
+  Final metrics, CSVs and figures will be committed here when produced (small).
+
 ## Conventions
-- Design sources: flow/designs/src/<name>/
-- Design config: flow/designs/sky130hd/<name>/config.mk and constraint.sdc
+- Design sources: flow/nmc-study/src/<name>/
+- Design config: flow/nmc-study/sky130hd/<name>/config.mk and constraint.sdc
 - Don't modify platform files under flow/platforms/ without asking.
 - Lint (Verilator) and simulate before running the ORFS flow.
 - Only report results you actually got from reports/logs. Say so if a step wasn't run.
@@ -67,20 +78,20 @@ choices and tradeoffs, and don't just produce files.
 
 - util/docker_shell runs inside the image's own /OpenROAD-flow-scripts/flow, with this repo's flow/ mounted at
   /work (WORK_HOME=/work, so logs/results land here). `./designs/...` means the image's copy; new designs
-  must be addressed as DESIGN_CONFIG=/work/designs/sky130hd/<design>/config.mk. docker_shell also re-splits
+  must be addressed as DESIGN_CONFIG=/work/nmc-study/sky130hd/<design>/config.mk. docker_shell also re-splits
   arguments, so pass complex commands as a script file.
 - ORFS image has openroad, yosys, klayout but no verilator/iverilog; those are installed natively in WSL
   (Verilator 5.032, Icarus 12).
 - Yosys's read_verilog -sv rejects `module m import pkg::*; (`; use a file-scope `import pkg::*;`.
 
-## minmax design (flow/designs/src/minmax)
+## minmax design (flow/nmc-study/src/minmax)
 - minmax_pkg (AW=8, WW=64, DW=32, LANES=2), max_engine, cpu_stub, cpu_side_a (A's CPU-side block), top_a, top_b.
 - Engine op: unsigned 32-bit max, 2 lanes per 64-bit word, 1 word/cycle; full 256-word scan = 263 cycles host-to-host.
 - Hardened modules take no parameters (sizes come from the package) so Yosys doesn't rename them $paramod.
 - tb/: `make lint`, `make sim TOP=top_a|top_b`, `make sim-iverilog`, `make vcd` (VCD of loop-mode window only).
   Sim uses a patched copy of the OpenRAM model (gen_sram_model.sh) that removes the posedge `dout = 'x` race.
 
-## minmax_a ORFS config (flow/designs/sky130hd/minmax_a, minmax_common)
+## minmax_a ORFS config (flow/nmc-study/sky130hd/minmax_a, minmax_common)
 - Policy: ORFS/platform defaults everywhere except what's required. Required and set:
   block CORE_UTILIZATION; top DIE_AREA + MACRO_PLACEMENT_TCL (the experiment: MINMAX_SEPARATION, default
   1000 um); SDC (20 ns clock); PDN_TCL for block and top; top PWR/GND_NETS_VOLTAGES empty.
@@ -121,15 +132,15 @@ choices and tradeoffs, and don't just produce files.
 - SRAM energy: reported separately, excluded from the A/B comparison (its Liberty charges a fixed energy
   per clock edge, independent of placement and access pattern).
 - Add a sum operation (reduction / data compression) alongside max, slightly more computation.
-- One clock for all RTL, representing a modern CPU clock (sky130 translation pending, see below).
+- One clock for all RTL, representing a modern CPU clock: 1.6 ns (see Open items).
 
 ## Open items (verify, then update this file)
 - Clock period: DECIDED 1.6 ns (625 MHz) for all RTL = ~20 FO4, the FO4-scaled equivalent of a modern CPU cycle
   (literal 3-5 GHz is impossible in sky130hd: FO4 ~80 ps TT from the Liberty; dfrtp clk->Q ~0.32 ns).
   constraint.sdc and the testbench still say 20 ns until the RTL is updated.
-- Read-path handling at 1.6 ns: proposed "distance shows up as extra cycles" (fewest read pipeline stages that meet
-  timing per configuration), because real CPU caches are multi-cycle (L1 ~4-5 cycles load-to-use). Awaiting
-  user confirmation.
+- Read-path handling at 1.6 ns: DECIDED (2026-10-23) "distance shows up as extra cycles": each configuration gets
+  the fewest read pipeline stages that meet timing, because real CPU caches are multi-cycle (L1 ~4-5 cycles
+  load-to-use). Timing results: read latency in cycles and ns vs distance; slack is secondary.
 - SRAM Liberty timing is suspect: minimum_period 0.105 ns (not believable), clk->dout 0.38-0.53 ns, and dout is
   launched on the FALLING clock edge (model reads at negedge), so a read has half a cycle to reach its capture flop.
 - Test data dependence: results use random data (about 50% toggle rate on the read bus, worst case). Sorted,

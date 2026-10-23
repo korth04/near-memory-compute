@@ -15,9 +15,9 @@ not included here: the SRAM's Liberty charges a fixed energy per clock edge,
 and each block's power comes from its own run (power.tcl).
 
 Usage (from flow/):
-  python3 designs/sky130hd/minmax_common/vcd_power.py \\
+  python3 nmc-study/sky130hd/minmax_common/vcd_power.py \\
     results/sky130hd/minmax_a/base/net_power_data.csv \\
-    designs/src/minmax/tb/build/top_a/top_a_loop.vcd \\
+    nmc-study/src/minmax/tb/build/top_a/top_a_loop.vcd \\
     reports/sky130hd/minmax_a/base/6_finish.rpt
 """
 import argparse

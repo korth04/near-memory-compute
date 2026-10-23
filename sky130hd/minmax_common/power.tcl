@@ -1,9 +1,9 @@
 # Power of a finished minmax design (top or hardened block) using switching
 # activity from simulation instead of ORFS's default activity guess.
 #
-#   util/docker_shell make DESIGN_CONFIG=/work/designs/sky130hd/<design>/config.mk \
-#     RUN_SCRIPT=/work/designs/sky130hd/minmax_common/power.tcl \
-#     MINMAX_VCD=/work/designs/src/minmax/tb/build/top_a/top_a_loop.vcd \
+#   util/docker_shell make DESIGN_CONFIG=/work/nmc-study/sky130hd/<design>/config.mk \
+#     RUN_SCRIPT=/work/nmc-study/sky130hd/minmax_common/power.tcl \
+#     MINMAX_VCD=/work/nmc-study/src/minmax/tb/build/top_a/top_a_loop.vcd \
 #     MINMAX_VCD_SCOPE=tb_minmax/dut run
 #
 # For a block, point DESIGN_CONFIG at the block's config.mk and extend the

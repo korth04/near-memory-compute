@@ -1,7 +1,7 @@
 # Version B top level: the max engine is its own hardened block next to the
 # SRAM; only the command/result handshake travels to the CPU stub.
 #
-#   util/docker_shell make DESIGN_CONFIG=/work/designs/sky130hd/minmax_b/config.mk
+#   util/docker_shell make DESIGN_CONFIG=/work/nmc-study/sky130hd/minmax_b/config.mk
 #
 # Same die, SRAM position, CPU location and settings as minmax_a/config.mk;
 # everything not set here uses the ORFS / sky130hd platform defaults.

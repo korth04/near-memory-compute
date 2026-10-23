@@ -17,8 +17,8 @@
 # sidesteps the SRAM's reversed bus order) or a top-level port.
 # vcd_power.py scales these by each signal's toggle rate from the VCD.
 #
-#   util/docker_shell make DESIGN_CONFIG=/work/designs/sky130hd/<top>/config.mk \
-#     RUN_SCRIPT=/work/designs/sky130hd/minmax_common/net_power_data.tcl run
+#   util/docker_shell make DESIGN_CONFIG=/work/nmc-study/sky130hd/<top>/config.mk \
+#     RUN_SCRIPT=/work/nmc-study/sky130hd/minmax_common/net_power_data.tcl run
 # Output: $RESULTS_DIR/net_power_data.csv
 source $::env(SCRIPTS_DIR)/load.tcl
 load_design 6_final.odb 6_final.sdc

@@ -1,6 +1,6 @@
 # Version A top level: compute on the CPU side, far from the SRAM.
 #
-#   util/docker_shell make DESIGN_CONFIG=/work/designs/sky130hd/minmax_a/config.mk
+#   util/docker_shell make DESIGN_CONFIG=/work/nmc-study/sky130hd/minmax_a/config.mk
 #
 # The first run hardens cpu_side_a (./cpu_side_a/config.mk) and feeds its
 # abstract LEF/Liberty in through ADDITIONAL_LEFS/LIBS (ORFS BLOCKS).
