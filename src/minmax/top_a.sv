@@ -5,12 +5,13 @@ module top_a (
   input  logic          clk,
   input  logic          rst_n,
   input  logic          host_start,
+  input  logic          host_op,
   input  logic          host_loop,
   input  logic [AW-1:0] host_base,
   input  logic [LW-1:0] host_len,
   output logic          host_busy,
   output logic          host_done,
-  output logic [DW-1:0] host_result,
+  output logic [RW-1:0] host_result,
   input  logic          host_we,
   input  logic [AW-1:0] host_waddr,
   input  logic [WW-1:0] host_wdata,
@@ -25,10 +26,15 @@ module top_a (
   logic [AW-1:0] sram_addr1;
   logic [WW-1:0] sram_dout1;
 
+  // Extra read-latency cycles from pipeline stations between the CPU-side
+  // block and the SRAM (none yet).
+  localparam logic [XW-1:0] RD_EXTRA = '0;
+
   cpu_side_a u_cpu (
     .clk         (clk),
     .rst_n       (rst_n),
     .host_start  (host_start),
+    .host_op     (host_op),
     .host_loop   (host_loop),
     .host_base   (host_base),
     .host_len    (host_len),
@@ -44,6 +50,7 @@ module top_a (
     .sram_wmask0 (sram_wmask0),
     .sram_addr0  (sram_addr0),
     .sram_din0   (sram_din0),
+    .rd_extra    (RD_EXTRA),
     .sram_csb1   (sram_csb1),
     .sram_addr1  (sram_addr1),
     .sram_dout1  (sram_dout1)

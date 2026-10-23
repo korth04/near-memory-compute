@@ -1,4 +1,4 @@
-# Version A CPU-side block: cpu_stub + max_engine, hardened as one macro.
+# Version A CPU-side block: cpu_stub + reduce_engine, hardened as one macro.
 # Built automatically by the top level (BLOCKS = cpu_side_a in ../config.mk).
 # Everything not set here uses the ORFS / sky130hd platform defaults.
 #
@@ -15,7 +15,7 @@ MINMAX_SRC    := $(abspath $(THIS_DIR)/../../../src/minmax)
 MINMAX_COMMON := $(abspath $(THIS_DIR)/../../minmax_common)
 
 export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
-                       $(MINMAX_SRC)/max_engine.sv \
+                       $(MINMAX_SRC)/reduce_engine.sv \
                        $(MINMAX_SRC)/cpu_stub.sv \
                        $(MINMAX_SRC)/cpu_side_a.sv
 export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc

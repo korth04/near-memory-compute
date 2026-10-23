@@ -15,12 +15,12 @@ MINMAX_SRC    := $(abspath $(THIS_DIR)/../../src/minmax)
 MINMAX_COMMON := $(abspath $(THIS_DIR)/../minmax_common)
 
 export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
-                       $(MINMAX_SRC)/max_engine.sv \
+                       $(MINMAX_SRC)/reduce_engine.sv \
                        $(MINMAX_SRC)/cpu_stub.sv \
                        $(MINMAX_SRC)/top_b.sv
 export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc
 
-export BLOCKS = cpu_stub max_engine
+export BLOCKS = cpu_stub reduce_engine
 
 # OpenRAM SRAM macro. Synthesis takes it as a black box from the Liberty
 # file; its behavioral .v is for simulation only.

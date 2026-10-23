@@ -25,7 +25,7 @@ load_design 6_final.odb 6_final.sdc
 read_spef $::env(RESULTS_DIR)/6_final.spef
 set_propagated_clock [all_clocks]
 
-set block_cells {cpu_side_a cpu_stub max_engine}
+set block_cells {cpu_side_a cpu_stub reduce_engine}
 set scene [lindex [get_scenes] 0]
 
 proc is_block_pin { pin } {

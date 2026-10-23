@@ -3,11 +3,12 @@
 #   make lint                 Verilator lint of both tops (synthesizable RTL only)
 #   make sim TOP=top_a        Verilator simulation
 #   make sim-iverilog TOP=top_b
-#   make vcd TOP=top_a        simulation + VCD of the loop-mode window
+#   make vcd TOP=top_a OP=sum simulation + VCD of the loop-mode window (OP=max|sum)
 #
 # Needs: verilator (5.x), iverilog (optional)
 
 TOP      ?= top_a
+OP       ?= max
 FLOW_DIR := $(abspath ../../../..)
 SRC_DIR  := $(abspath ..)
 BUILD    := build/$(TOP)
@@ -17,7 +18,7 @@ SRAM_V   := $(FLOW_DIR)/platforms/sky130ram/$(SRAM)/$(SRAM).v
 SRAM_SIM := build/$(SRAM)_sim.v
 
 RTL := $(SRC_DIR)/minmax_pkg.sv \
-       $(SRC_DIR)/max_engine.sv \
+       $(SRC_DIR)/reduce_engine.sv \
        $(SRC_DIR)/cpu_stub.sv \
        $(SRC_DIR)/cpu_side_a.sv \
        $(SRC_DIR)/top_a.sv \
@@ -56,7 +57,7 @@ sim: $(BUILD)/Vtb_minmax
 	$(BUILD)/Vtb_minmax
 
 vcd: $(BUILD)/Vtb_minmax
-	$(BUILD)/Vtb_minmax +vcd=$(BUILD)/$(TOP)_loop.vcd
+	$(BUILD)/Vtb_minmax +op=$(OP) +vcd=$(BUILD)/$(TOP)_$(OP)_loop.vcd
 
 sim-iverilog: $(RTL) $(TB) $(SRAM_SIM)
 	@mkdir -p $(BUILD)

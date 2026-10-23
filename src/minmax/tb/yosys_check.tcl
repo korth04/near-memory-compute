@@ -7,7 +7,7 @@ set top $::env(TOP)
 set src [file normalize [file dirname [info script]]/..]
 
 read_liberty -lib $::env(FLOW_HOME)/platforms/sky130ram/sky130_sram_1rw1r_64x256_8/sky130_sram_1rw1r_64x256_8_TT_1p8V_25C.lib
-read_verilog -sv $src/minmax_pkg.sv $src/max_engine.sv $src/cpu_stub.sv $src/cpu_side_a.sv $src/$top.sv
+read_verilog -sv $src/minmax_pkg.sv $src/reduce_engine.sv $src/cpu_stub.sv $src/cpu_side_a.sv $src/$top.sv
 hierarchy -check -top $top
 yosys proc
 check -assert

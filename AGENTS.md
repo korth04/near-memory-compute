@@ -73,8 +73,8 @@ choices and tradeoffs, and don't just produce files.
 - SRAM power pins are vdd/gnd on met3. Default sky130hd pdn.tcl macro grid connects met4-met5 only,
   so a custom PDN_TCL (met3-met4 connect + global_connect vdd/gnd) is needed.
 - SRAM Liberty: no min/max_clock_tree_path; internal_power is scalar (fixed energy per access).
-- In WSL, docker isn't on PATH (Docker Desktop WSL integration is off), and openroad/yosys/verilator/iverilog
-  aren't installed natively.
+- In WSL, docker is on PATH (/usr/bin/docker, checked 2026-10-23); openroad/yosys aren't installed natively
+  (they run in the image).
 
 - util/docker_shell runs inside the image's own /OpenROAD-flow-scripts/flow, with this repo's flow/ mounted at
   /work (WORK_HOME=/work, so logs/results land here). `./designs/...` means the image's copy; new designs
@@ -85,11 +85,20 @@ choices and tradeoffs, and don't just produce files.
 - Yosys's read_verilog -sv rejects `module m import pkg::*; (`; use a file-scope `import pkg::*;`.
 
 ## minmax design (flow/nmc-study/src/minmax)
-- minmax_pkg (AW=8, WW=64, DW=32, LANES=2), max_engine, cpu_stub, cpu_side_a (A's CPU-side block), top_a, top_b.
-- Engine op: unsigned 32-bit max, 2 lanes per 64-bit word, 1 word/cycle; full 256-word scan = 263 cycles host-to-host.
+- minmax_pkg (AW=8, WW=64, DW=32, LANES=2, RW=41, XW=3), reduce_engine, cpu_stub, cpu_side_a (A's CPU-side
+  block), top_a, top_b.
+- Engine (reduce_engine, was max_engine until 2026-10-23): op = OP_MAX (unsigned 32-bit max) or OP_SUM (unsigned
+  sum, 41-bit result so 512 x (2^32-1) never overflows). 2 lanes per 64-bit word, 1 word/cycle. Two compute
+  stages (s1_q: lane max/sum; acc_q: accumulate), so each cycle holds one adder or comparator. Static input
+  rd_extra (tied off at the top) = register stages that pipeline stations add on the read round trip; the
+  capture enable is a valid bit delayed by that many cycles. Full 256-word scan = 264 cycles host-to-host
+  with rd_extra = 0.
+- host_op selects the op per scan (latched with base/len). result/host_result are RW bits.
 - Hardened modules take no parameters (sizes come from the package) so Yosys doesn't rename them $paramod.
-- tb/: `make lint`, `make sim TOP=top_a|top_b`, `make sim-iverilog`, `make vcd` (VCD of loop-mode window only).
-  Sim uses a patched copy of the OpenRAM model (gen_sram_model.sh) that removes the posedge `dout = 'x` race.
+- tb/: `make lint`, `make sim TOP=top_a|top_b`, `make sim-iverilog`, `make vcd TOP=.. OP=max|sum` (VCD of the
+  loop-mode window only, build/<top>/<top>_<op>_loop.vcd). 36 checks, both ops, incl. the 41-bit all-ones sum.
+  Sim clock 1.6 ns. Sim uses a patched copy of the OpenRAM model (gen_sram_model.sh) that removes the posedge
+  `dout = 'x` race and sets the model's arbitrary 3-unit read DELAY to 0.4 ns (Liberty clk->dout).
 
 ## minmax_a ORFS config (flow/nmc-study/sky130hd/minmax_a, minmax_common)
 - Policy: ORFS/platform defaults everywhere except what's required. Required and set:
@@ -107,7 +116,7 @@ choices and tradeoffs, and don't just produce files.
   taken from the block's own run and added to the top-level report by hand.
 
 ## minmax_b and power method
-- minmax_b: BLOCKS = cpu_stub max_engine; same die/SRAM/CPU location as A; engine MINMAX_ENGINE_GAP (default
+- minmax_b: BLOCKS = cpu_stub reduce_engine; same die/SRAM/CPU location as A; engine MINMAX_ENGINE_GAP (default
   20 um) above the SRAM. Block configs identical in style to A's.
 - OpenSTA can't take simulation activity at our top level: activity spreads along the timing graph from ports
   and register outputs; black-box macro outputs (SRAM, hardened-block abstracts without functions) are never
@@ -137,10 +146,21 @@ choices and tradeoffs, and don't just produce files.
 ## Open items (verify, then update this file)
 - Clock period: DECIDED 1.6 ns (625 MHz) for all RTL = ~20 FO4, the FO4-scaled equivalent of a modern CPU cycle
   (literal 3-5 GHz is impossible in sky130hd: FO4 ~80 ps TT from the Liberty; dfrtp clk->Q ~0.32 ns).
-  constraint.sdc and the testbench still say 20 ns until the RTL is updated.
+  constraint.sdc, the testbench and vcd_power.py are at 1.6 ns. (All A/B results recorded above are from 20 ns.)
 - Read-path handling at 1.6 ns: DECIDED (2026-10-23) "distance shows up as extra cycles": each configuration gets
   the fewest read pipeline stages that meet timing, because real CPU caches are multi-cycle (L1 ~4-5 cycles
   load-to-use). Timing results: read latency in cycles and ns vs distance; slack is secondary.
+- Re-timing the 20 ns layouts at 1.6 ns (minmax_common/path_report.tcl, PATH_PERIOD=1.6; pessimistic, no repair):
+  every crossing path fails, in both A and B. A read data -1.71 ns, read request -1.16, write -1.53. B read
+  data -0.64 (even at a 20 um gap), read request -0.41, write -1.28, engine command -2.82, result -1.67.
+  The B command/result and block-output numbers are mostly artifacts of blocks built for 20 ns (weak output
+  drivers, e.g. reduce_engine clk->result 2.65 ns). The structural one is the SRAM read: data appears at
+  falling edge + 0.40 ns, i.e. at ~1.2 ns of the 1.6 ns cycle, leaving ~0.2 ns before the capture edge, and
+  the 64 dout1 pins span ~700 um (x = 166..870 in the macro). So every configuration needs a capture
+  register right at the SRAM pins.
+- Consequence for latency: a streaming scan pays the distance once per scan in both versions (A: read
+  request + data round trip through stations; B: command + result round trip). Expect similar end-to-end
+  cycles for A and B; B's advantage is energy, and latency for dependent / iterative access.
 - SRAM Liberty timing is suspect: minimum_period 0.105 ns (not believable), clk->dout 0.38-0.53 ns, and dout is
   launched on the FALLING clock edge (model reads at negedge), so a read has half a cycle to reach its capture flop.
 - Test data dependence: results use random data (about 50% toggle rate on the read bus, worst case). Sorted,

@@ -16,7 +16,7 @@ MINMAX_SRC    := $(abspath $(THIS_DIR)/../../src/minmax)
 MINMAX_COMMON := $(abspath $(THIS_DIR)/../minmax_common)
 
 export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
-                       $(MINMAX_SRC)/max_engine.sv \
+                       $(MINMAX_SRC)/reduce_engine.sv \
                        $(MINMAX_SRC)/cpu_stub.sv \
                        $(MINMAX_SRC)/cpu_side_a.sv \
                        $(MINMAX_SRC)/top_a.sv

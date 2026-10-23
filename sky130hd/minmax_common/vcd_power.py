@@ -27,7 +27,7 @@ import sys
 from collections import defaultdict
 
 VDD = 1.8
-PERIOD = 20e-9  # must match constraint.sdc and the testbench clock
+PERIOD = 1.6e-9  # must match constraint.sdc and the testbench clock
 DUT_SCOPE = "tb_minmax.dut"
 
 TIMESCALE_UNITS = {"s": 1.0, "ms": 1e-3, "us": 1e-6, "ns": 1e-9, "ps": 1e-12, "fs": 1e-15}
@@ -210,7 +210,7 @@ def main():
 
     clock, leak = finish_report(args.finish_rpt)
 
-    print(f"VCD window: {window * 1e6:.2f} us = {cycles:.0f} cycles of {PERIOD * 1e9:.0f} ns, "
+    print(f"VCD window: {window * 1e6:.2f} us = {cycles:.0f} cycles of {PERIOD * 1e9:.1f} ns, "
           f"{scans} completed scans")
     print(f"{'group':40s} {'net cap':>10s} {'switching':>11s} {'internal':>11s} {'total':>11s}")
     tot_sw = tot_int = 0.0

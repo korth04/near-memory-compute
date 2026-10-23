@@ -16,22 +16,24 @@ module cpu_stub (
   input  logic          rst_n,
   // host interface (top-level pins)
   input  logic          host_start,
+  input  logic          host_op,
   input  logic          host_loop,
   input  logic [AW-1:0] host_base,
   input  logic [LW-1:0] host_len,
   output logic          host_busy,
   output logic          host_done,
-  output logic [DW-1:0] host_result,
+  output logic [RW-1:0] host_result,
   input  logic          host_we,
   input  logic [AW-1:0] host_waddr,
   input  logic [WW-1:0] host_wdata,
   input  logic [MW-1:0] host_wmask,
   // engine command interface
   output logic          eng_start,
+  output logic          eng_op,
   output logic [AW-1:0] eng_base,
   output logic [LW-1:0] eng_len,
   input  logic          eng_done,
-  input  logic [DW-1:0] eng_result,
+  input  logic [RW-1:0] eng_result,
   // SRAM port 0 (write only)
   output logic          sram_csb0,
   output logic          sram_web0,
@@ -40,12 +42,12 @@ module cpu_stub (
   output logic [WW-1:0] sram_din0
 );
 
-  logic          start_q, loop_q;
+  logic          start_q, loop_q, hop_q, op_q;
   logic [AW-1:0] hbase_q, base_q;
   logic [LW-1:0] hlen_q, len_q;
   logic          eng_start_q;
   logic          eng_done_q;
-  logic [DW-1:0] result_q;
+  logic [RW-1:0] result_q;
   logic          outstanding_q;
   logic          host_done_q;
 
@@ -64,6 +66,8 @@ module cpu_stub (
     if (!rst_n) begin
       start_q       <= 1'b0;
       loop_q        <= 1'b0;
+      hop_q         <= OP_MAX;
+      op_q          <= OP_MAX;
       hbase_q       <= '0;
       hlen_q        <= '0;
       base_q        <= '0;
@@ -76,15 +80,17 @@ module cpu_stub (
     end else begin
       start_q     <= host_start;
       loop_q      <= host_loop;
+      hop_q       <= host_op;
       hbase_q     <= host_base;
       hlen_q      <= host_len;
       eng_done_q  <= eng_done;
       eng_start_q <= launch;
       host_done_q <= eng_done_q;
 
-      // base/len change only on a host launch, and reach the engine in the
-      // same cycle as eng_start.
+      // op/base/len change only on a host launch, and reach the engine in
+      // the same cycle as eng_start.
       if (start_q && !outstanding_q) begin
+        op_q   <= hop_q;
         base_q <= hbase_q;
         len_q  <= hlen_q;
       end
@@ -120,6 +126,7 @@ module cpu_stub (
   end
 
   assign eng_start   = eng_start_q;
+  assign eng_op      = op_q;
   assign eng_base    = base_q;
   assign eng_len     = len_q;
 

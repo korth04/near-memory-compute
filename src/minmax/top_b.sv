@@ -1,4 +1,4 @@
-// Version B: the max engine is its own block, placed next to the SRAM. Only
+// Version B: the reduction engine is its own block, placed next to the SRAM. Only
 // the command/result handshake travels the CPU-to-memory distance.
 import minmax_pkg::*;
 
@@ -6,12 +6,13 @@ module top_b (
   input  logic          clk,
   input  logic          rst_n,
   input  logic          host_start,
+  input  logic          host_op,
   input  logic          host_loop,
   input  logic [AW-1:0] host_base,
   input  logic [LW-1:0] host_len,
   output logic          host_busy,
   output logic          host_done,
-  output logic [DW-1:0] host_result,
+  output logic [RW-1:0] host_result,
   input  logic          host_we,
   input  logic [AW-1:0] host_waddr,
   input  logic [WW-1:0] host_wdata,
@@ -26,16 +27,22 @@ module top_b (
   logic [AW-1:0] sram_addr1;
   logic [WW-1:0] sram_dout1;
 
+  // Extra read-latency cycles from pipeline stations between the engine
+  // and the SRAM (none yet).
+  localparam logic [XW-1:0] RD_EXTRA = '0;
+
   logic          eng_start;
+  logic          eng_op;
   logic [AW-1:0] eng_base;
   logic [LW-1:0] eng_len;
   logic          eng_done;
-  logic [DW-1:0] eng_result;
+  logic [RW-1:0] eng_result;
 
   cpu_stub u_cpu (
     .clk         (clk),
     .rst_n       (rst_n),
     .host_start  (host_start),
+    .host_op     (host_op),
     .host_loop   (host_loop),
     .host_base   (host_base),
     .host_len    (host_len),
@@ -47,6 +54,7 @@ module top_b (
     .host_wdata  (host_wdata),
     .host_wmask  (host_wmask),
     .eng_start   (eng_start),
+    .eng_op      (eng_op),
     .eng_base    (eng_base),
     .eng_len     (eng_len),
     .eng_done    (eng_done),
@@ -58,15 +66,17 @@ module top_b (
     .sram_din0   (sram_din0)
   );
 
-  max_engine u_eng (
+  reduce_engine u_eng (
     .clk       (clk),
     .rst_n     (rst_n),
     .start     (eng_start),
+    .op        (eng_op),
     .base_addr (eng_base),
     .len_words (eng_len),
     .busy      (),
     .done      (eng_done),
     .result    (eng_result),
+    .rd_extra  (RD_EXTRA),
     .sram_csb  (sram_csb1),
     .sram_addr (sram_addr1),
     .sram_dout (sram_dout1)

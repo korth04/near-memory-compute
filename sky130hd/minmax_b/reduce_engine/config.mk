@@ -1,17 +1,17 @@
-# Version B block: max engine, placed next to the SRAM.
+# Version B block: reduction engine (max or sum), placed next to the SRAM.
 # Built automatically by the top level (BLOCKS in ../config.mk). Same settings
 # as minmax_a/cpu_side_a; everything else uses the ORFS / sky130hd defaults.
 export PLATFORM        = sky130hd
-export DESIGN_NAME     = max_engine
+export DESIGN_NAME     = reduce_engine
 # Must be <parent nickname>_<block> so results land where the parent expects.
-export DESIGN_NICKNAME = minmax_b_max_engine
+export DESIGN_NICKNAME = minmax_b_reduce_engine
 
 THIS_DIR      := $(abspath $(dir $(DESIGN_CONFIG)))
 MINMAX_SRC    := $(abspath $(THIS_DIR)/../../../src/minmax)
 MINMAX_COMMON := $(abspath $(THIS_DIR)/../../minmax_common)
 
 export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
-                       $(MINMAX_SRC)/max_engine.sv
+                       $(MINMAX_SRC)/reduce_engine.sv
 export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc
 
 # ORFS has no default die size; this is the usual way to set it (gcd uses 38).

@@ -1,4 +1,4 @@
-// Version A CPU side: the CPU stand-in and the max engine in one block.
+// Version A CPU side: the CPU stand-in and the reduction engine in one block.
 //
 // Hardened as a single macro placed far from the SRAM, so the engine's
 // 64-bit read data and its address/chip-select travel the full distance.
@@ -8,12 +8,13 @@ module cpu_side_a (
   input  logic          clk,
   input  logic          rst_n,
   input  logic          host_start,
+  input  logic          host_op,
   input  logic          host_loop,
   input  logic [AW-1:0] host_base,
   input  logic [LW-1:0] host_len,
   output logic          host_busy,
   output logic          host_done,
-  output logic [DW-1:0] host_result,
+  output logic [RW-1:0] host_result,
   input  logic          host_we,
   input  logic [AW-1:0] host_waddr,
   input  logic [WW-1:0] host_wdata,
@@ -24,6 +25,8 @@ module cpu_side_a (
   output logic [MW-1:0] sram_wmask0,
   output logic [AW-1:0] sram_addr0,
   output logic [WW-1:0] sram_din0,
+  // static: extra read-latency cycles added by pipeline stations (top level)
+  input  logic [XW-1:0] rd_extra,
   // SRAM port 1 (read)
   output logic          sram_csb1,
   output logic [AW-1:0] sram_addr1,
@@ -31,15 +34,17 @@ module cpu_side_a (
 );
 
   logic          eng_start;
+  logic          eng_op;
   logic [AW-1:0] eng_base;
   logic [LW-1:0] eng_len;
   logic          eng_done;
-  logic [DW-1:0] eng_result;
+  logic [RW-1:0] eng_result;
 
   cpu_stub u_cpu (
     .clk         (clk),
     .rst_n       (rst_n),
     .host_start  (host_start),
+    .host_op     (host_op),
     .host_loop   (host_loop),
     .host_base   (host_base),
     .host_len    (host_len),
@@ -51,6 +56,7 @@ module cpu_side_a (
     .host_wdata  (host_wdata),
     .host_wmask  (host_wmask),
     .eng_start   (eng_start),
+    .eng_op      (eng_op),
     .eng_base    (eng_base),
     .eng_len     (eng_len),
     .eng_done    (eng_done),
@@ -62,15 +68,17 @@ module cpu_side_a (
     .sram_din0   (sram_din0)
   );
 
-  max_engine u_eng (
+  reduce_engine u_eng (
     .clk       (clk),
     .rst_n     (rst_n),
     .start     (eng_start),
+    .op        (eng_op),
     .base_addr (eng_base),
     .len_words (eng_len),
     .busy      (),
     .done      (eng_done),
     .result    (eng_result),
+    .rd_extra  (rd_extra),
     .sram_csb  (sram_csb1),
     .sram_addr (sram_addr1),
     .sram_dout (sram_dout1)
