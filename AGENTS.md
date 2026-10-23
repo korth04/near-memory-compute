@@ -109,5 +109,29 @@ choices and tradeoffs, and don't just produce files.
   report_power output isn't captured by with_output_to_variable (use `> file`).
 - SRAM power in its Liberty is a fixed energy per clock edge (9.14 mW at 50 MHz in both A and B, idle or not).
 
+## Study decisions (2026-10-23)
+- Metrics: energy per scan (P x cycles x T) with breakdown (wires, repeaters, block logic, clock tree,
+  leakage); fJ/bit/mm on crossing nets; first-order model (signals crossing x toggle rate x C/um x L x V^2)
+  checked against tool numbers; read-path delay decomposed (SRAM, wire/buffers, skew); hold slack;
+  B overhead (area, boundary buffers). Figures: A/B layouts with read bus highlighted, sweeps vs distance,
+  energy breakdown bar.
+- Sweep: MINMAX_SEPARATION in {250, 500, 1000, 2000} um for A and B; B's MINMAX_ENGINE_GAP from 20 um
+  toward the CPU at 1000 um separation. Expand later as needed.
+- Test data: uniformly random 32-bit values to start.
+- SRAM energy: reported separately, excluded from the A/B comparison (its Liberty charges a fixed energy
+  per clock edge, independent of placement and access pattern).
+- Add a sum operation (reduction / data compression) alongside max, slightly more computation.
+- One clock for all RTL, representing a modern CPU clock (sky130 translation pending, see below).
+
 ## Open items (verify, then update this file)
-- Clock period: not chosen yet (see methodology discussion).
+- Clock period: DECIDED 1.6 ns (625 MHz) for all RTL = ~20 FO4, the FO4-scaled equivalent of a modern CPU cycle
+  (literal 3-5 GHz is impossible in sky130hd: FO4 ~80 ps TT from the Liberty; dfrtp clk->Q ~0.32 ns).
+  constraint.sdc and the testbench still say 20 ns until the RTL is updated.
+- Read-path handling at 1.6 ns: proposed "distance shows up as extra cycles" (fewest read pipeline stages that meet
+  timing per configuration), because real CPU caches are multi-cycle (L1 ~4-5 cycles load-to-use). Awaiting
+  user confirmation.
+- SRAM Liberty timing is suspect: minimum_period 0.105 ns (not believable), clk->dout 0.38-0.53 ns, and dout is
+  launched on the FALLING clock edge (model reads at negedge), so a read has half a cycle to reach its capture flop.
+- Test data dependence: results use random data (about 50% toggle rate on the read bus, worst case). Sorted,
+  correlated or sparse data toggle less and would shrink A's wire energy. Open question: which patterns to add.
+- B's two blocks draw ~0.33 mW more than A's single block (seen at 20 ns clock). Cause not found yet.
