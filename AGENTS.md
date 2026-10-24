@@ -161,6 +161,15 @@ choices and tradeoffs, and don't just produce files.
 - Consequence for latency: a streaming scan pays the distance once per scan in both versions (A: read
   request + data round trip through stations; B: command + result round trip). Expect similar end-to-end
   cycles for A and B; B's advantage is energy, and latency for dependent / iterative access.
+- Station decisions (2026-10-23): pipeline stations are hardened register blocks placed at even spacing by
+  macros.tcl; the same wide capture station sits at the SRAM pins in A and B (part of the memory interface,
+  custom block shape/pins allowed since timing requires it); writes are pipelined through stations too.
+- reduce_engine block alone at 1.6 ns (full ORFS flow, 2026-10-23): WNS -1.54 ns, TNS -180 ns, 1764 cells,
+  16194 um^2. Stage logic incl. flop overhead: lane add/compare 3.13 ns, 41-bit accumulate 3.04 ns, result
+  3.14 ns, issue counter 1.81 ns, capture-enable mux + 64 fanout 2.03 ns. For calibration, ORFS's own
+  sky130hd gcd (16-bit) misses its 1.1 ns target by 1.46 ns. sky130hd std-cell logic is much slower than the
+  FO4 count suggests (flop overhead alone ~0.6 ns = ~7.5 FO4). 1.6 ns would need adders cut into ~8-bit
+  chunks, interleaved accumulators for the max recurrence, and sliced control. Clock choice reopened.
 - SRAM Liberty timing is suspect: minimum_period 0.105 ns (not believable), clk->dout 0.38-0.53 ns, and dout is
   launched on the FALLING clock edge (model reads at negedge), so a read has half a cycle to reach its capture flop.
 - Test data dependence: results use random data (about 50% toggle rate on the read bus, worst case). Sorted,
