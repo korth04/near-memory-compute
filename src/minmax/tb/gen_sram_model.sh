@@ -10,7 +10,7 @@
 # 1ns timescale (the model has none, so its #3 read delay would otherwise use
 # the simulator default, which is 1 s in Icarus). The model's read delay
 # ("FIXME: This delay is arbitrary", 3 time units) is set to 0.4 ns, the
-# Liberty clk->dout delay, so that read data arrives within a 1.6 ns cycle.
+# Liberty clk->dout delay, so read data arrives where static timing expects it.
 #
 # Usage: gen_sram_model.sh <platform model .v> <output .v>
 set -euo pipefail

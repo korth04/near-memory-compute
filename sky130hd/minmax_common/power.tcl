@@ -22,10 +22,10 @@ puts "\n==== activity annotation ($::env(DESIGN_NAME), scope $::env(MINMAX_VCD_S
 report_activity_annotation
 
 puts "\n==== power ($::env(DESIGN_NAME))"
-report_power
+report_power -digits 6
 
 set macros [get_cells -filter "is_macro == true" *]
 if { [llength $macros] > 0 } {
   puts "\n==== power per macro instance"
-  report_power -instances $macros
+  report_power -instances $macros -digits 6
 }

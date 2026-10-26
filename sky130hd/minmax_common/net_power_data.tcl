@@ -25,7 +25,13 @@ load_design 6_final.odb 6_final.sdc
 read_spef $::env(RESULTS_DIR)/6_final.spef
 set_propagated_clock [all_clocks]
 
-set block_cells {cpu_side_a cpu_stub reduce_engine}
+# Top-level report_power with ORFS's default activity, at full precision.
+# Only its activity-independent or exact parts are used: the clock group
+# (clock activity is known exactly), leakage, and the SRAM macro (fixed
+# energy per clock edge). Must run before the activity override below.
+report_power -digits 6 > $::env(RESULTS_DIR)/top_power_default.rpt
+
+set block_cells {cpu_side_a cpu_stub reduce_engine rd_capture link_station}
 set scene [lindex [get_scenes] 0]
 
 proc is_block_pin { pin } {
@@ -73,12 +79,12 @@ proc net_identity { net { depth 0 } { dir both } } {
   return $port
 }
 
-# Pin + wire capacitance (F) with the SPEF parasitics.
-proc net_total_cap { net } {
+# Capacitance (F) with the SPEF parasitics: total, and the pin part
+# (wire = total - pin). Routed lengths come from the DEF (analyze.py).
+proc net_caps { net } {
   global scene
-  return [$net capacitance $scene max]
+  return [list [$net capacitance $scene max] [$net pin_capacitance $scene max]]
 }
-
 # Pass 1: which nets to report, their RTL identity, and the standard cells
 # driving them. Clock nets (clk and the CTS clknet_*) are left to
 # report_power, which handles clock activity correctly.
@@ -97,12 +103,14 @@ foreach net [get_nets *] {
   foreach d $drivers {
     set inst [get_cells -of_objects $d]
     if { [is_block_pin $d] || [get_property $inst ref_name] eq "sky130_sram_1rw1r_64x256_8" } { continue }
-    lappend active_cells [list $inst $id]
+    lappend active_cells [list $inst $id $name]
   }
 }
 
 set out [open $::env(RESULTS_DIR)/net_power_data.csv w]
-puts $out "kind,name,identity,value"
+# cell_int: value = internal power (W) at activity 1, net = its output net
+# net:      value = total C (F), pin_cap = pin part (F)
+puts $out "kind,name,identity,value,net,pin_cap"
 
 # Pass 2: cell internal power (W) at activity 1.0. Global activity overrides
 # all propagation, so this is a clean per-transition measure. Power queries
@@ -123,16 +131,18 @@ foreach line [split $rpt "\n"] {
   }
 }
 foreach entry $active_cells {
-  lassign $entry inst id
+  lassign $entry inst id onet
   set name [get_full_name $inst]
   if { ![dict exists $internal $name] } { error "no power line for $name" }
-  puts $out "cell_int,$name,$id,[dict get $internal $name]"
+  puts $out "cell_int,$name,$id,[dict get $internal $name],$onet,"
 }
 
 # Pass 3: net capacitance (F), pin + wire, with the SPEF parasitics.
 foreach entry $signal_nets {
   lassign $entry net id
-  puts $out "net,[get_full_name $net],$id,[net_total_cap $net]"
+  set name [get_full_name $net]
+  lassign [net_caps $net] ctot cpin
+  puts $out "net,$name,$id,$ctot,$name,$cpin"
 }
 close $out
 puts "minmax: wrote $::env(RESULTS_DIR)/net_power_data.csv ([llength $signal_nets] nets, [llength $active_cells] cells)"

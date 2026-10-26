@@ -25,3 +25,9 @@ export CORE_UTILIZATION = 40
 
 # Power grid: platform grid without met5, so the top level can connect to it.
 export PDN_TCL = $(MINMAX_COMMON)/block_pdn.tcl
+
+# Route only up to met4: the top level runs its met5 power straps over the
+# block and drops vias onto the block's met4 power pins. Any met5 routing
+# inside makes the abstract obstruct met5 over the whole block, and the top
+# PDN then fails (PDN-0006). Same as designs/gf180/uart-blocks/uart_rx.
+export MAX_ROUTING_LAYER = met4

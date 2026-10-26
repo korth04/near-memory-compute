@@ -16,7 +16,7 @@ module tb_minmax;
 
   // Matches constraint.sdc. gen_sram_model.sh sets the SRAM model's read
   // delay to 0.4 ns (Liberty clk->dout) so it fits in the cycle.
-  localparam real CLK_PERIOD = 1.6;
+  localparam real CLK_PERIOD = 4.0;
 
   logic          clk = 1'b0;
   logic          rst_n;
@@ -170,12 +170,10 @@ module tb_minmax;
       run_scan($sformatf("random %0d sum", i), OP_SUM, lb, ll);
     end
 
-    // Loop mode: back-to-back full scans. This is the steady-state window
-    // used for power, so the VCD covers only this part.
-    if ($value$plusargs("vcd=%s", vcd_file)) begin
-      $dumpfile(vcd_file);
-      $dumpvars(0, dut);
-    end
+    // Loop mode: back-to-back full scans, the steady state used for power.
+    // The first scan is a warm-up. The VCD then covers exactly the next 4
+    // scans: it starts at the warm-up's host_done pulse and stops 1 ps after
+    // the 4th following one, so the window is 4 whole scan periods.
     @(negedge clk);
     host_base  = 0;
     host_len   = 256;
@@ -184,14 +182,24 @@ module tb_minmax;
     host_start = 1'b1;
     @(negedge clk);
     host_start = 1'b0;
+    @(posedge host_done);
+    if ($value$plusargs("vcd=%s", vcd_file)) begin
+      $dumpfile(vcd_file);
+      $dumpvars(0, dut);
+    end
+    @(negedge clk);
+    check($sformatf("loop warm-up %s", op_arg), ref_reduce(loop_op, 0, 256));
     for (int i = 0; i < 4; i++) begin
       @(posedge host_done);
+      if (i == 3) begin
+        #0.001;
+        $dumpoff;
+      end
       @(negedge clk);
       check($sformatf("loop iter %0d %s", i, op_arg), ref_reduce(loop_op, 0, 256));
     end
     host_loop = 1'b0;
     @(negedge host_busy);
-    $dumpoff;
     repeat (4) @(negedge clk);
 
     $display("%s: %0d checks, %0d errors", (errors == 0) ? "PASS" : "FAIL", checks, errors);

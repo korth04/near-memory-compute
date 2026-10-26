@@ -6,6 +6,11 @@
 //   op = OP_MAX: result = max of all elements (low DW bits, upper bits 0)
 //   op = OP_SUM: result = sum of all elements, RW = 41 bits, never overflows
 //
+// The command inputs (start, op, base_addr, len_words) are registered at the
+// block boundary first, so a long wire from the CPU side gets a whole cycle
+// and no engine logic. That costs one cycle per scan, in A and B alike (A
+// has the same engine inside its CPU-side block).
+//
 // Pipeline, for a read issued at edge k (csb_q/addr_q registered outputs):
 //   edge k+1            the SRAM latches the address
 //   edge k+2+rd_extra   rd_q captures the returning word
@@ -19,7 +24,7 @@
 // valid bit delayed by that many cycles.
 //
 // The two compute stages each hold one adder or one comparator, so the
-// 41-bit add fits in a 1.6 ns cycle without depending on synthesis luck.
+// 41-bit add has a cycle to itself (about 3 ns in sky130hd).
 //
 // Ranges that run past the last address wrap to 0. len_words == 0 finishes
 // immediately with result 0.
@@ -43,6 +48,11 @@ module reduce_engine (
   output logic [AW-1:0] sram_addr,
   input  logic [WW-1:0] sram_dout
 );
+
+  // ---- command input register -------------------------------------------
+  logic          start_r, op_r;
+  logic [AW-1:0] base_r;
+  logic [LW-1:0] len_r;
 
   // ---- issue stage -------------------------------------------------------
   logic          csb_q;
@@ -73,7 +83,21 @@ module reduce_engine (
   logic [RW-1:0] s1_ext;
   logic [RW-1:0] acc_next;
 
-  assign accept     = start && !busy_q;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      start_r <= 1'b0;
+      op_r    <= OP_MAX;
+      base_r  <= '0;
+      len_r   <= '0;
+    end else begin
+      start_r <= start;
+      op_r    <= op;
+      base_r  <= base_addr;
+      len_r   <= len_words;
+    end
+  end
+
+  assign accept     = start_r && !busy_q;
   assign issue_last = !csb_q && (remain_q == '0);
 
   always_ff @(posedge clk or negedge rst_n) begin
@@ -81,10 +105,10 @@ module reduce_engine (
       csb_q    <= 1'b1;
       addr_q   <= '0;
       remain_q <= '0;
-    end else if (accept && (len_words != '0)) begin
+    end else if (accept && (len_r != '0)) begin
       csb_q    <= 1'b0;
-      addr_q   <= base_addr;
-      remain_q <= len_words - 1'b1;
+      addr_q   <= base_r;
+      remain_q <= len_r - 1'b1;
     end else if (!csb_q) begin
       if (issue_last) begin
         csb_q <= 1'b1;
@@ -168,9 +192,9 @@ module reduce_engine (
     end else begin
       done_q <= 1'b0;
       if (accept) begin
-        op_q  <= op;
+        op_q  <= op_r;
         acc_q <= '0;
-        if (len_words == '0) begin
+        if (len_r == '0) begin
           result_q <= '0;
           done_q   <= 1'b1;
         end else begin

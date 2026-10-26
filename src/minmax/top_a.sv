@@ -25,10 +25,24 @@ module top_a (
   logic          sram_csb1;
   logic [AW-1:0] sram_addr1;
   logic [WW-1:0] sram_dout1;
+  logic [WW-1:0] rd_data;     // read data as it arrives at the CPU side
 
-  // Extra read-latency cycles from pipeline stations between the CPU-side
-  // block and the SRAM (none yet).
+  // MINMAX_RD_CAPTURE (set per layout through VERILOG_DEFINES): a capture
+  // register at the SRAM's read port, needed when the CPU side is too far
+  // to catch dout1 in the half cycle the SRAM leaves (see rd_capture.sv).
+`ifdef MINMAX_RD_CAPTURE
+  localparam logic [XW-1:0] RD_EXTRA = XW'(1);
+
+  rd_capture u_cap (
+    .clk       (clk),
+    .rd_data_i (sram_dout1),
+    .rd_data_o (rd_data)
+  );
+`else
   localparam logic [XW-1:0] RD_EXTRA = '0;
+
+  assign rd_data = sram_dout1;
+`endif
 
   cpu_side_a u_cpu (
     .clk         (clk),
@@ -53,7 +67,7 @@ module top_a (
     .rd_extra    (RD_EXTRA),
     .sram_csb1   (sram_csb1),
     .sram_addr1  (sram_addr1),
-    .sram_dout1  (sram_dout1)
+    .sram_dout1  (rd_data)
   );
 
   // Both ports share the one clock. dout0 is unused (port 0 only writes).

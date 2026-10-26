@@ -19,10 +19,24 @@ export VERILOG_FILES = $(MINMAX_SRC)/minmax_pkg.sv \
                        $(MINMAX_SRC)/reduce_engine.sv \
                        $(MINMAX_SRC)/cpu_stub.sv \
                        $(MINMAX_SRC)/cpu_side_a.sv \
+                       $(MINMAX_SRC)/rd_capture.sv \
                        $(MINMAX_SRC)/top_a.sv
 export SDC_FILE      = $(MINMAX_COMMON)/constraint.sdc
 
 export BLOCKS = cpu_side_a
+
+# ---- Read pipeline stations -------------------------------------------------
+# MINMAX_STATIONS: register stages on the read path between the SRAM and the
+# CPU side. 0 = none; 1 = a capture register at the SRAM's read port
+# (rd_capture, needed when dout1 can't reach the CPU side in the half cycle
+# the SRAM leaves). Each configuration uses the fewest that meet timing.
+export MINMAX_STATIONS ?= 0
+ifeq ($(MINMAX_STATIONS),1)
+  export BLOCKS += rd_capture
+  export VERILOG_DEFINES += -DMINMAX_RD_CAPTURE
+else ifneq ($(MINMAX_STATIONS),0)
+  $(error MINMAX_STATIONS=$(MINMAX_STATIONS) not supported yet (0 or 1))
+endif
 
 # OpenRAM SRAM macro. Synthesis takes it as a black box from the Liberty
 # file; its behavioral .v is for simulation only.

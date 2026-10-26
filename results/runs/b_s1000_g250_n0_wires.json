@@ -1,0 +1,528 @@
+{
+ "variant": "b_s1000_g250_n0",
+ "receiver": "u_eng",
+ "bits": [
+  {
+   "sram_pin": 0,
+   "block_pin": "sram_dout[63]",
+   "side": "W",
+   "routed": 622.94,
+   "pin2pin": 623.95,
+   "ideal": 517.1300000000001
+  },
+  {
+   "sram_pin": 1,
+   "block_pin": "sram_dout[62]",
+   "side": "N",
+   "routed": 815.5699999999999,
+   "pin2pin": 792.5124999999999,
+   "ideal": 510.89000000000004
+  },
+  {
+   "sram_pin": 2,
+   "block_pin": "sram_dout[61]",
+   "side": "N",
+   "routed": 800.65,
+   "pin2pin": 777.9925,
+   "ideal": 504.65000000000003
+  },
+  {
+   "sram_pin": 3,
+   "block_pin": "sram_dout[60]",
+   "side": "W",
+   "routed": 639.76,
+   "pin2pin": 641.95,
+   "ideal": 498.41
+  },
+  {
+   "sram_pin": 4,
+   "block_pin": "sram_dout[59]",
+   "side": "W",
+   "routed": 617.23,
+   "pin2pin": 619.3900000000001,
+   "ideal": 492.1700000000001
+  },
+  {
+   "sram_pin": 5,
+   "block_pin": "sram_dout[58]",
+   "side": "W",
+   "routed": 630.06,
+   "pin2pin": 632.19,
+   "ideal": 485.93000000000006
+  },
+  {
+   "sram_pin": 6,
+   "block_pin": "sram_dout[57]",
+   "side": "W",
+   "routed": 606.1,
+   "pin2pin": 608.27,
+   "ideal": 479.69000000000005
+  },
+  {
+   "sram_pin": 7,
+   "block_pin": "sram_dout[56]",
+   "side": "W",
+   "routed": 610.16,
+   "pin2pin": 611.55,
+   "ideal": 473.45000000000005
+  },
+  {
+   "sram_pin": 8,
+   "block_pin": "sram_dout[55]",
+   "side": "W",
+   "routed": 538.48,
+   "pin2pin": 540.6100000000001,
+   "ideal": 422.9100000000001
+  },
+  {
+   "sram_pin": 9,
+   "block_pin": "sram_dout[54]",
+   "side": "W",
+   "routed": 526.76,
+   "pin2pin": 528.9300000000001,
+   "ideal": 416.6700000000001
+  },
+  {
+   "sram_pin": 10,
+   "block_pin": "sram_dout[53]",
+   "side": "W",
+   "routed": 509.06,
+   "pin2pin": 510.45000000000005,
+   "ideal": 410.43000000000006
+  },
+  {
+   "sram_pin": 11,
+   "block_pin": "sram_dout[52]",
+   "side": "W",
+   "routed": 500.68,
+   "pin2pin": 502.85,
+   "ideal": 404.19000000000005
+  },
+  {
+   "sram_pin": 12,
+   "block_pin": "sram_dout[51]",
+   "side": "W",
+   "routed": 486.28000000000003,
+   "pin2pin": 488.45000000000005,
+   "ideal": 397.95000000000005
+  },
+  {
+   "sram_pin": 13,
+   "block_pin": "sram_dout[50]",
+   "side": "W",
+   "routed": 478.64,
+   "pin2pin": 480.85,
+   "ideal": 391.71000000000004
+  },
+  {
+   "sram_pin": 14,
+   "block_pin": "sram_dout[49]",
+   "side": "W",
+   "routed": 462.91,
+   "pin2pin": 465.09000000000003,
+   "ideal": 385.47
+  },
+  {
+   "sram_pin": 15,
+   "block_pin": "sram_dout[48]",
+   "side": "W",
+   "routed": 455.34,
+   "pin2pin": 457.49,
+   "ideal": 379.23
+  },
+  {
+   "sram_pin": 16,
+   "block_pin": "sram_dout[47]",
+   "side": "W",
+   "routed": 398.96,
+   "pin2pin": 396.07000000000005,
+   "ideal": 328.69000000000005
+  },
+  {
+   "sram_pin": 17,
+   "block_pin": "sram_dout[46]",
+   "side": "W",
+   "routed": 389.35,
+   "pin2pin": 391.19000000000005,
+   "ideal": 322.45000000000005
+  },
+  {
+   "sram_pin": 18,
+   "block_pin": "sram_dout[45]",
+   "side": "W",
+   "routed": 373.28000000000003,
+   "pin2pin": 375.43000000000006,
+   "ideal": 316.21000000000004
+  },
+  {
+   "sram_pin": 19,
+   "block_pin": "sram_dout[44]",
+   "side": "W",
+   "routed": 361.88,
+   "pin2pin": 366.47,
+   "ideal": 309.97
+  },
+  {
+   "sram_pin": 20,
+   "block_pin": "sram_dout[43]",
+   "side": "W",
+   "routed": 343.74,
+   "pin2pin": 349.35,
+   "ideal": 303.73
+  },
+  {
+   "sram_pin": 21,
+   "block_pin": "sram_dout[42]",
+   "side": "W",
+   "routed": 329.82,
+   "pin2pin": 333.59000000000003,
+   "ideal": 297.49
+  },
+  {
+   "sram_pin": 22,
+   "block_pin": "sram_dout[41]",
+   "side": "S",
+   "routed": 315.71,
+   "pin2pin": 319.3225,
+   "ideal": 291.25000000000006
+  },
+  {
+   "sram_pin": 23,
+   "block_pin": "sram_dout[40]",
+   "side": "S",
+   "routed": 317.07,
+   "pin2pin": 321.36249999999995,
+   "ideal": 285.01000000000005
+  },
+  {
+   "sram_pin": 24,
+   "block_pin": "sram_dout[39]",
+   "side": "S",
+   "routed": 281.11,
+   "pin2pin": 283.70249999999993,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 25,
+   "block_pin": "sram_dout[38]",
+   "side": "S",
+   "routed": 290.21000000000004,
+   "pin2pin": 291.2625,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 26,
+   "block_pin": "sram_dout[37]",
+   "side": "S",
+   "routed": 296.23,
+   "pin2pin": 298.82249999999993,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 27,
+   "block_pin": "sram_dout[36]",
+   "side": "S",
+   "routed": 300.21999999999997,
+   "pin2pin": 304.5425000000001,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 28,
+   "block_pin": "sram_dout[35]",
+   "side": "S",
+   "routed": 294.92999999999995,
+   "pin2pin": 299.2225,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 29,
+   "block_pin": "sram_dout[34]",
+   "side": "S",
+   "routed": 274.78,
+   "pin2pin": 277.34250000000003,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 30,
+   "block_pin": "sram_dout[33]",
+   "side": "W",
+   "routed": 472.34,
+   "pin2pin": 427.59000000000003,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 31,
+   "block_pin": "sram_dout[32]",
+   "side": "W",
+   "routed": 490.94000000000005,
+   "pin2pin": 428.39,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 32,
+   "block_pin": "sram_dout[31]",
+   "side": "W",
+   "routed": 500.31,
+   "pin2pin": 493.8900000000001,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 33,
+   "block_pin": "sram_dout[30]",
+   "side": "N",
+   "routed": 744.3299999999999,
+   "pin2pin": 521.5525,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 34,
+   "block_pin": "sram_dout[29]",
+   "side": "N",
+   "routed": 762.13,
+   "pin2pin": 536.0725,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 35,
+   "block_pin": "sram_dout[28]",
+   "side": "N",
+   "routed": 731.77,
+   "pin2pin": 552.4324999999999,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 36,
+   "block_pin": "sram_dout[27]",
+   "side": "W",
+   "routed": 555.28,
+   "pin2pin": 552.85,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 37,
+   "block_pin": "sram_dout[26]",
+   "side": "W",
+   "routed": 602.38,
+   "pin2pin": 571.33,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 38,
+   "block_pin": "sram_dout[25]",
+   "side": "W",
+   "routed": 591.48,
+   "pin2pin": 572.13,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 39,
+   "block_pin": "sram_dout[24]",
+   "side": "W",
+   "routed": 599.49,
+   "pin2pin": 581.09,
+   "ideal": 266.78000000000003
+  },
+  {
+   "sram_pin": 40,
+   "block_pin": "sram_dout[23]",
+   "side": "W",
+   "routed": 631.3,
+   "pin2pin": 600.35,
+   "ideal": 285.01499999999993
+  },
+  {
+   "sram_pin": 41,
+   "block_pin": "sram_dout[22]",
+   "side": "W",
+   "routed": 625.06,
+   "pin2pin": 603.87,
+   "ideal": 291.25499999999994
+  },
+  {
+   "sram_pin": 42,
+   "block_pin": "sram_dout[21]",
+   "side": "W",
+   "routed": 619.77,
+   "pin2pin": 601.95,
+   "ideal": 297.49499999999995
+  },
+  {
+   "sram_pin": 43,
+   "block_pin": "sram_dout[20]",
+   "side": "W",
+   "routed": 611.9200000000001,
+   "pin2pin": 602.75,
+   "ideal": 303.73499999999996
+  },
+  {
+   "sram_pin": 44,
+   "block_pin": "sram_dout[19]",
+   "side": "W",
+   "routed": 620.5600000000001,
+   "pin2pin": 604.9100000000001,
+   "ideal": 309.97499999999997
+  },
+  {
+   "sram_pin": 45,
+   "block_pin": "sram_dout[18]",
+   "side": "W",
+   "routed": 627.8,
+   "pin2pin": 605.71,
+   "ideal": 316.215
+  },
+  {
+   "sram_pin": 46,
+   "block_pin": "sram_dout[17]",
+   "side": "W",
+   "routed": 626.32,
+   "pin2pin": 605.1500000000001,
+   "ideal": 322.455
+  },
+  {
+   "sram_pin": 47,
+   "block_pin": "sram_dout[16]",
+   "side": "W",
+   "routed": 623.88,
+   "pin2pin": 607.3100000000001,
+   "ideal": 328.695
+  },
+  {
+   "sram_pin": 48,
+   "block_pin": "sram_dout[15]",
+   "side": "W",
+   "routed": 655.76,
+   "pin2pin": 652.4100000000001,
+   "ideal": 379.23499999999996
+  },
+  {
+   "sram_pin": 49,
+   "block_pin": "sram_dout[14]",
+   "side": "W",
+   "routed": 667.4200000000001,
+   "pin2pin": 657.29,
+   "ideal": 385.47499999999997
+  },
+  {
+   "sram_pin": 50,
+   "block_pin": "sram_dout[13]",
+   "side": "W",
+   "routed": 662.34,
+   "pin2pin": 651.2900000000001,
+   "ideal": 391.715
+  },
+  {
+   "sram_pin": 51,
+   "block_pin": "sram_dout[12]",
+   "side": "W",
+   "routed": 662.4,
+   "pin2pin": 650.73,
+   "ideal": 397.955
+  },
+  {
+   "sram_pin": 52,
+   "block_pin": "sram_dout[11]",
+   "side": "W",
+   "routed": 730.21,
+   "pin2pin": 650.1700000000001,
+   "ideal": 404.195
+  },
+  {
+   "sram_pin": 53,
+   "block_pin": "sram_dout[10]",
+   "side": "W",
+   "routed": 730.78,
+   "pin2pin": 649.6100000000001,
+   "ideal": 410.435
+  },
+  {
+   "sram_pin": 54,
+   "block_pin": "sram_dout[9]",
+   "side": "W",
+   "routed": 682.4000000000001,
+   "pin2pin": 646.33,
+   "ideal": 416.675
+  },
+  {
+   "sram_pin": 55,
+   "block_pin": "sram_dout[8]",
+   "side": "S",
+   "routed": 586.73,
+   "pin2pin": 584.9624999999999,
+   "ideal": 422.9149999999999
+  },
+  {
+   "sram_pin": 56,
+   "block_pin": "sram_dout[7]",
+   "side": "S",
+   "routed": 627.37,
+   "pin2pin": 626.3025,
+   "ideal": 473.455
+  },
+  {
+   "sram_pin": 57,
+   "block_pin": "sram_dout[6]",
+   "side": "S",
+   "routed": 619.59,
+   "pin2pin": 617.8225,
+   "ideal": 479.695
+  },
+  {
+   "sram_pin": 58,
+   "block_pin": "sram_dout[5]",
+   "side": "S",
+   "routed": 612.03,
+   "pin2pin": 610.2625,
+   "ideal": 485.935
+  },
+  {
+   "sram_pin": 59,
+   "block_pin": "sram_dout[4]",
+   "side": "S",
+   "routed": 608.2900000000001,
+   "pin2pin": 607.3025,
+   "ideal": 492.175
+  },
+  {
+   "sram_pin": 60,
+   "block_pin": "sram_dout[3]",
+   "side": "S",
+   "routed": 615.55,
+   "pin2pin": 614.4624999999999,
+   "ideal": 498.4149999999999
+  },
+  {
+   "sram_pin": 61,
+   "block_pin": "sram_dout[2]",
+   "side": "S",
+   "routed": 633.41,
+   "pin2pin": 632.6624999999999,
+   "ideal": 504.6549999999999
+  },
+  {
+   "sram_pin": 62,
+   "block_pin": "sram_dout[1]",
+   "side": "S",
+   "routed": 641.52,
+   "pin2pin": 640.7424999999998,
+   "ideal": 510.8949999999999
+  },
+  {
+   "sram_pin": 63,
+   "block_pin": "sram_dout[0]",
+   "side": "W",
+   "routed": 852.98,
+   "pin2pin": 801.1899999999999,
+   "ideal": 517.135
+  }
+ ],
+ "totals": {
+  "routed": 35493.75,
+  "pin2pin": 34253.0725,
+  "ideal": 23519.96
+ },
+ "sides": {
+  "W": 43,
+  "N": 5,
+  "S": 16
+ }
+}

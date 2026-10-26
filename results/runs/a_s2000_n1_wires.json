@@ -1,0 +1,529 @@
+{
+ "variant": "a_s2000_n1",
+ "receiver": "u_cap",
+ "bits": [
+  {
+   "sram_pin": 0,
+   "block_pin": "rd_data_i[63]",
+   "side": "S",
+   "routed": 380.59,
+   "pin2pin": 375.16249999999997,
+   "ideal": 359.04999999999995
+  },
+  {
+   "sram_pin": 1,
+   "block_pin": "rd_data_i[62]",
+   "side": "W",
+   "routed": 387.38,
+   "pin2pin": 383.4699999999999,
+   "ideal": 352.80999999999995
+  },
+  {
+   "sram_pin": 2,
+   "block_pin": "rd_data_i[61]",
+   "side": "S",
+   "routed": 374.22999999999996,
+   "pin2pin": 368.20249999999993,
+   "ideal": 346.56999999999994
+  },
+  {
+   "sram_pin": 3,
+   "block_pin": "rd_data_i[60]",
+   "side": "N",
+   "routed": 424.19,
+   "pin2pin": 423.75249999999994,
+   "ideal": 340.3299999999999
+  },
+  {
+   "sram_pin": 4,
+   "block_pin": "rd_data_i[59]",
+   "side": "E",
+   "routed": 466.77,
+   "pin2pin": 438.86500000000007,
+   "ideal": 334.09
+  },
+  {
+   "sram_pin": 5,
+   "block_pin": "rd_data_i[58]",
+   "side": "N",
+   "routed": 398.11,
+   "pin2pin": 398.3925,
+   "ideal": 327.84999999999997
+  },
+  {
+   "sram_pin": 6,
+   "block_pin": "rd_data_i[57]",
+   "side": "S",
+   "routed": 355.94999999999993,
+   "pin2pin": 349.6825,
+   "ideal": 321.60999999999996
+  },
+  {
+   "sram_pin": 7,
+   "block_pin": "rd_data_i[56]",
+   "side": "W",
+   "routed": 331.04,
+   "pin2pin": 333.7899999999999,
+   "ideal": 315.36999999999995
+  },
+  {
+   "sram_pin": 8,
+   "block_pin": "rd_data_i[55]",
+   "side": "E",
+   "routed": 353.92,
+   "pin2pin": 342.40500000000003,
+   "ideal": 264.83
+  },
+  {
+   "sram_pin": 9,
+   "block_pin": "rd_data_i[54]",
+   "side": "W",
+   "routed": 277.72,
+   "pin2pin": 278.36999999999995,
+   "ideal": 258.59
+  },
+  {
+   "sram_pin": 10,
+   "block_pin": "rd_data_i[53]",
+   "side": "S",
+   "routed": 276.90999999999997,
+   "pin2pin": 278.5825,
+   "ideal": 252.34999999999997
+  },
+  {
+   "sram_pin": 11,
+   "block_pin": "rd_data_i[52]",
+   "side": "E",
+   "routed": 346.02,
+   "pin2pin": 329.125,
+   "ideal": 246.10999999999996
+  },
+  {
+   "sram_pin": 12,
+   "block_pin": "rd_data_i[51]",
+   "side": "W",
+   "routed": 296.58,
+   "pin2pin": 281.4099999999999,
+   "ideal": 239.86999999999995
+  },
+  {
+   "sram_pin": 13,
+   "block_pin": "rd_data_i[50]",
+   "side": "W",
+   "routed": 242.01999999999998,
+   "pin2pin": 243.88999999999993,
+   "ideal": 233.62999999999994
+  },
+  {
+   "sram_pin": 14,
+   "block_pin": "rd_data_i[49]",
+   "side": "S",
+   "routed": 274.98,
+   "pin2pin": 263.74249999999995,
+   "ideal": 227.38999999999993
+  },
+  {
+   "sram_pin": 15,
+   "block_pin": "rd_data_i[48]",
+   "side": "S",
+   "routed": 265.23,
+   "pin2pin": 255.6624999999999,
+   "ideal": 221.14999999999992
+  },
+  {
+   "sram_pin": 16,
+   "block_pin": "rd_data_i[47]",
+   "side": "W",
+   "routed": 181.04000000000002,
+   "pin2pin": 182.22999999999996,
+   "ideal": 170.60999999999996
+  },
+  {
+   "sram_pin": 17,
+   "block_pin": "rd_data_i[46]",
+   "side": "N",
+   "routed": 274.56,
+   "pin2pin": 261.5924999999999,
+   "ideal": 164.36999999999995
+  },
+  {
+   "sram_pin": 18,
+   "block_pin": "rd_data_i[45]",
+   "side": "S",
+   "routed": 192.87,
+   "pin2pin": 188.96249999999998,
+   "ideal": 158.12999999999994
+  },
+  {
+   "sram_pin": 19,
+   "block_pin": "rd_data_i[44]",
+   "side": "E",
+   "routed": 264.58,
+   "pin2pin": 249.86499999999995,
+   "ideal": 151.88999999999993
+  },
+  {
+   "sram_pin": 20,
+   "block_pin": "rd_data_i[43]",
+   "side": "S",
+   "routed": 165.13,
+   "pin2pin": 160.84249999999997,
+   "ideal": 145.64999999999992
+  },
+  {
+   "sram_pin": 21,
+   "block_pin": "rd_data_i[42]",
+   "side": "N",
+   "routed": 226.39,
+   "pin2pin": 221.91249999999985,
+   "ideal": 139.4099999999999
+  },
+  {
+   "sram_pin": 22,
+   "block_pin": "rd_data_i[41]",
+   "side": "S",
+   "routed": 174.73000000000002,
+   "pin2pin": 166.7625,
+   "ideal": 133.16999999999996
+  },
+  {
+   "sram_pin": 23,
+   "block_pin": "rd_data_i[40]",
+   "side": "E",
+   "routed": 212.2,
+   "pin2pin": 196.34500000000003,
+   "ideal": 126.92999999999995
+  },
+  {
+   "sram_pin": 24,
+   "block_pin": "rd_data_i[39]",
+   "side": "N",
+   "routed": 176.64999999999998,
+   "pin2pin": 175.45249999999993,
+   "ideal": 76.38999999999993
+  },
+  {
+   "sram_pin": 25,
+   "block_pin": "rd_data_i[38]",
+   "side": "E",
+   "routed": 157.78,
+   "pin2pin": 151.80499999999995,
+   "ideal": 70.14999999999992
+  },
+  {
+   "sram_pin": 26,
+   "block_pin": "rd_data_i[37]",
+   "side": "N",
+   "routed": 172.13,
+   "pin2pin": 164.81249999999983,
+   "ideal": 63.90999999999991
+  },
+  {
+   "sram_pin": 27,
+   "block_pin": "rd_data_i[36]",
+   "side": "N",
+   "routed": 150.98000000000002,
+   "pin2pin": 148.45249999999993,
+   "ideal": 57.670000000000016
+  },
+  {
+   "sram_pin": 28,
+   "block_pin": "rd_data_i[35]",
+   "side": "N",
+   "routed": 153.29,
+   "pin2pin": 144.05249999999995,
+   "ideal": 51.43000000000001
+  },
+  {
+   "sram_pin": 29,
+   "block_pin": "rd_data_i[34]",
+   "side": "E",
+   "routed": 160.60999999999999,
+   "pin2pin": 151.3250000000001,
+   "ideal": 45.19
+  },
+  {
+   "sram_pin": 30,
+   "block_pin": "rd_data_i[33]",
+   "side": "S",
+   "routed": 65.47,
+   "pin2pin": 66.10249999999996,
+   "ideal": 38.94999999999999
+  },
+  {
+   "sram_pin": 31,
+   "block_pin": "rd_data_i[32]",
+   "side": "E",
+   "routed": 126.64,
+   "pin2pin": 119.805,
+   "ideal": 36.94
+  },
+  {
+   "sram_pin": 32,
+   "block_pin": "rd_data_i[31]",
+   "side": "S",
+   "routed": 54.26,
+   "pin2pin": 54.92250000000013,
+   "ideal": 36.94
+  },
+  {
+   "sram_pin": 33,
+   "block_pin": "rd_data_i[30]",
+   "side": "E",
+   "routed": 48.44,
+   "pin2pin": 48.25500000000005,
+   "ideal": 39.355000000000075
+  },
+  {
+   "sram_pin": 34,
+   "block_pin": "rd_data_i[29]",
+   "side": "W",
+   "routed": 123.56,
+   "pin2pin": 112.29000000000013,
+   "ideal": 45.595000000000084
+  },
+  {
+   "sram_pin": 35,
+   "block_pin": "rd_data_i[28]",
+   "side": "W",
+   "routed": 160.88,
+   "pin2pin": 145.73000000000008,
+   "ideal": 51.83499999999998
+  },
+  {
+   "sram_pin": 36,
+   "block_pin": "rd_data_i[27]",
+   "side": "E",
+   "routed": 92.2,
+   "pin2pin": 92.815,
+   "ideal": 58.07499999999999
+  },
+  {
+   "sram_pin": 37,
+   "block_pin": "rd_data_i[26]",
+   "side": "N",
+   "routed": 160.55,
+   "pin2pin": 153.43249999999995,
+   "ideal": 64.315
+  },
+  {
+   "sram_pin": 38,
+   "block_pin": "rd_data_i[25]",
+   "side": "N",
+   "routed": 172.07,
+   "pin2pin": 170.71250000000003,
+   "ideal": 70.555
+  },
+  {
+   "sram_pin": 39,
+   "block_pin": "rd_data_i[24]",
+   "side": "W",
+   "routed": 174.23000000000002,
+   "pin2pin": 155.73000000000008,
+   "ideal": 76.79500000000002
+  },
+  {
+   "sram_pin": 40,
+   "block_pin": "rd_data_i[23]",
+   "side": "S",
+   "routed": 176.67000000000002,
+   "pin2pin": 167.54250000000002,
+   "ideal": 127.33499999999998
+  },
+  {
+   "sram_pin": 41,
+   "block_pin": "rd_data_i[22]",
+   "side": "N",
+   "routed": 244.01,
+   "pin2pin": 230.97250000000003,
+   "ideal": 133.575
+  },
+  {
+   "sram_pin": 42,
+   "block_pin": "rd_data_i[21]",
+   "side": "N",
+   "routed": 235.26,
+   "pin2pin": 229.85250000000002,
+   "ideal": 139.815
+  },
+  {
+   "sram_pin": 43,
+   "block_pin": "rd_data_i[20]",
+   "side": "W",
+   "routed": 237.21999999999997,
+   "pin2pin": 227.71000000000004,
+   "ideal": 146.055
+  },
+  {
+   "sram_pin": 44,
+   "block_pin": "rd_data_i[19]",
+   "side": "S",
+   "routed": 172.39,
+   "pin2pin": 161.22250000000008,
+   "ideal": 152.29500000000002
+  },
+  {
+   "sram_pin": 45,
+   "block_pin": "rd_data_i[18]",
+   "side": "W",
+   "routed": 289.3,
+   "pin2pin": 261.9500000000001,
+   "ideal": 158.53500000000003
+  },
+  {
+   "sram_pin": 46,
+   "block_pin": "rd_data_i[17]",
+   "side": "W",
+   "routed": 287.02,
+   "pin2pin": 269.5500000000001,
+   "ideal": 164.77500000000003
+  },
+  {
+   "sram_pin": 47,
+   "block_pin": "rd_data_i[16]",
+   "side": "S",
+   "routed": 202.82999999999998,
+   "pin2pin": 198.3425000000001,
+   "ideal": 171.01500000000004
+  },
+  {
+   "sram_pin": 48,
+   "block_pin": "rd_data_i[15]",
+   "side": "S",
+   "routed": 236.60999999999999,
+   "pin2pin": 234.16250000000002,
+   "ideal": 221.555
+  },
+  {
+   "sram_pin": 49,
+   "block_pin": "rd_data_i[14]",
+   "side": "W",
+   "routed": 372.26,
+   "pin2pin": 333.9300000000001,
+   "ideal": 227.79500000000002
+  },
+  {
+   "sram_pin": 50,
+   "block_pin": "rd_data_i[13]",
+   "side": "E",
+   "routed": 268.3,
+   "pin2pin": 266.055,
+   "ideal": 234.03500000000003
+  },
+  {
+   "sram_pin": 51,
+   "block_pin": "rd_data_i[12]",
+   "side": "N",
+   "routed": 324.99,
+   "pin2pin": 320.19250000000005,
+   "ideal": 240.27500000000003
+  },
+  {
+   "sram_pin": 52,
+   "block_pin": "rd_data_i[11]",
+   "side": "S",
+   "routed": 284.82,
+   "pin2pin": 282.12250000000006,
+   "ideal": 246.51500000000004
+  },
+  {
+   "sram_pin": 53,
+   "block_pin": "rd_data_i[10]",
+   "side": "E",
+   "routed": 304.46000000000004,
+   "pin2pin": 302.455,
+   "ideal": 252.75500000000005
+  },
+  {
+   "sram_pin": 54,
+   "block_pin": "rd_data_i[9]",
+   "side": "S",
+   "routed": 279.77,
+   "pin2pin": 274.36250000000007,
+   "ideal": 258.99500000000006
+  },
+  {
+   "sram_pin": 55,
+   "block_pin": "rd_data_i[8]",
+   "side": "S",
+   "routed": 296.55,
+   "pin2pin": 288.88249999999994,
+   "ideal": 265.23499999999996
+  },
+  {
+   "sram_pin": 56,
+   "block_pin": "rd_data_i[7]",
+   "side": "E",
+   "routed": 360.46000000000004,
+   "pin2pin": 358.675,
+   "ideal": 315.77500000000003
+  },
+  {
+   "sram_pin": 57,
+   "block_pin": "rd_data_i[6]",
+   "side": "S",
+   "routed": 365.59,
+   "pin2pin": 361.3025000000001,
+   "ideal": 322.01500000000004
+  },
+  {
+   "sram_pin": 58,
+   "block_pin": "rd_data_i[5]",
+   "side": "W",
+   "routed": 490.7,
+   "pin2pin": 423.51000000000005,
+   "ideal": 328.25500000000005
+  },
+  {
+   "sram_pin": 59,
+   "block_pin": "rd_data_i[4]",
+   "side": "W",
+   "routed": 443.62,
+   "pin2pin": 417.5100000000001,
+   "ideal": 334.49500000000006
+  },
+  {
+   "sram_pin": 60,
+   "block_pin": "rd_data_i[3]",
+   "side": "N",
+   "routed": 437.99,
+   "pin2pin": 428.0125,
+   "ideal": 340.73499999999996
+  },
+  {
+   "sram_pin": 61,
+   "block_pin": "rd_data_i[2]",
+   "side": "W",
+   "routed": 474.02,
+   "pin2pin": 438.15000000000003,
+   "ideal": 346.97499999999997
+  },
+  {
+   "sram_pin": 62,
+   "block_pin": "rd_data_i[1]",
+   "side": "S",
+   "routed": 387.98,
+   "pin2pin": 383.3025,
+   "ideal": 353.215
+  },
+  {
+   "sram_pin": 63,
+   "block_pin": "rd_data_i[0]",
+   "side": "W",
+   "routed": 501.2,
+   "pin2pin": 466.95,
+   "ideal": 359.455
+  }
+ ],
+ "totals": {
+  "routed": 16966.9,
+  "pin2pin": 16355.43,
+  "ideal": 12557.335
+ },
+ "sides": {
+  "S": 20,
+  "W": 17,
+  "N": 14,
+  "E": 13
+ }
+}
