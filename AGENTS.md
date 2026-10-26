@@ -47,7 +47,7 @@ choices and tradeoffs, and don't just produce files.
   ideal clocks pre-CTS (needs min/max_clock_tree_path in the Liberty).
 
 ## Repository layout (2026-10-23)
-- This study is its own git repo at flow/nmc-study inside the ORFS clone (GitHub: korth04/nmc-study, private).
+- This study is its own git repo at flow/nmc-study inside the ORFS clone (GitHub: korth04/near-memory-compute, private, remote origin; the older korth04/nmc-study is kept as remote old-origin, last updated 2026-10-26 before the move).
   It must stay under flow/ because docker_shell mounts only flow/ (as /work). Layout mirrors flow/designs/
   (src/, sky130hd/) at the same depth, so the configs' relative paths (../../src, ../../../..) are unchanged.
 - The ORFS clone's .git/info/exclude hides nmc-study/ from the ORFS repo. The ORFS clone stays at upstream
