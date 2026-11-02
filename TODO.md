@@ -65,12 +65,18 @@ Goal: reduce the back-and-forth between memory and logic (not remove it).
 - [ ] Optional: x queue 16 -> 9 entries (area of the near block)
 - [x] F0, F2, F3 at 1000 um with SRAM-facing pins: all internal paths meet,
       0 DRC (only host_rdata testbench ports miss in F0/F3, as in minmax)
-- [ ] Gate-level sim target (`make gls`) and power pipeline hookup
+- [x] Independent validation: I/O log + check_fft.py (NumPy, Python fixed-point model,
+      RTL vs every layout), run per layout by analyze_variant.sh
+- [x] Gate-level sim target (`make gls`) and power pipeline hookup
       (reuse `minmax_common` scripts where possible)
 - [x] No CPU-side local buffer (decided 2026-11-01): F0 goes through the SRAM every stage
-- [?] Distances: reuse minmax separations {250, 500, 1000, 2000} um and a
-      near-block gap sweep, or a smaller set
-- [ ] Run sweeps, analyze, compare with minmax
+- [x] Distances: SRAM-to-CPU separation kept (2026-11-02); F0 250/500/1000/2000,
+      F2 500/1000/2000, F3 750/1000/2000 (near block must fit in the gap)
+- [x] Run sweeps and analyze (results/fft/summary.csv, figures)
+- [ ] Compare with minmax (after minmax is rerun with the pin rule)
+- [ ] Near-block gap sweep for F2/F3 (not done)
+- [?] Modelling limits (AGENTS.md open decision 6): wire vs pin split inside
+      blocks, data movement incl. SRAM, asap7 rerun, clock gating
 - [x] F3 (fft_near_f3 = engine + mux, CPU stub far) as the reference (B)
 - [?] SRAM write port is on the macro's south edge: keep all blocks north
       (writes run ~400 um over the macro in every variant) or add a

@@ -1,0 +1,27 @@
+== /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fft/runs/../io/rtl_f0.log: 10 tests
+   test                              input  kept     peak  max err    rms  bound   model  result
+   impulse                          as def   yes     8192     0.00   0.00  14.14   exact  ok
+   dc                               as def   yes     8192     0.00   0.00  11.66   exact  ok
+   tone bin 5                       as def   yes    16001     1.04   0.12  13.94   exact  ok
+   random                           random   yes    17384     2.13   0.63  17.42   exact  ok
+   random, other buffers            random   yes    18491     2.39   0.66  17.43   exact  ok
+   random full scale                random   yes    25490     2.23   0.64  22.21   exact  ok
+   random, wrapping addresses       random   yes    17826     2.06   0.66  17.03   exact  ok
+   random, in place                 random     -    15785     2.48   0.63  17.37   exact  ok
+   full range (saturating)          as def   yes    46340   108.01  53.09  29.66   exact  saturating (float comparison not applicable)
+   loop mode (5 FFTs)               random   yes    19208     2.60   0.66  17.21   exact  ok
+== /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fft/runs/../io/f0_s1000.log: 10 tests
+   test                              input  kept     peak  max err    rms  bound   model  result
+   impulse                          as def   yes     8192     0.00   0.00  14.14   exact  ok
+   dc                               as def   yes     8192     0.00   0.00  11.66   exact  ok
+   tone bin 5                       as def   yes    16001     1.04   0.12  13.94   exact  ok
+   random                           random   yes    17384     2.13   0.63  17.42   exact  ok
+   random, other buffers            random   yes    18491     2.39   0.66  17.43   exact  ok
+   random full scale                random   yes    25490     2.23   0.64  22.21   exact  ok
+   random, wrapping addresses       random   yes    17826     2.06   0.66  17.03   exact  ok
+   random, in place                 random     -    15785     2.48   0.63  17.37   exact  ok
+   full range (saturating)          as def   yes    46340   108.01  53.09  29.66   exact  saturating (float comparison not applicable)
+   loop mode (5 FFTs)               random   yes    19208     2.60   0.66  17.21   exact  ok
+   vs /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fft/runs/../io/rtl_f0.log: bit-identical inputs and results
+
+PASS: 2 logs, 0 problems

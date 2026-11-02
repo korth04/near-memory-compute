@@ -4,8 +4,10 @@
 #   make sim TOP=fft_top_f2           Verilator simulation (also fft_top_f3)
 #   make sim-iverilog TOP=fft_top_f0  Icarus simulation
 #   make vcd TOP=fft_top_f2           Icarus simulation + VCD of the loop window
+#   make io-log TOP=fft_top_f3        Icarus simulation + I/O log (for check_fft.py)
 #   make all-tops                     lint + both simulators, every top
 #   make rom                          regenerate ../fft_cos_rom.sv
+#   make gls TOP=fft_top_f3 VARIANT=f3_s1000_g20   gate-level sim of a layout
 #
 # TOP: fft_top_f0 (all FFT logic on the CPU side), fft_top_f2 (add/sub
 # half next to the SRAM, multiplier on the CPU side) or fft_top_f3 (whole
@@ -13,7 +15,6 @@
 # so every top must give identical results and cycle counts.
 #
 # The SRAM simulation model is generated with minmax's gen_sram_model.sh.
-# Gate-level simulation (make gls) comes with the ORFS configs.
 
 FLOW_DIR := $(abspath ../../../..)
 SRC_DIR  := $(abspath ..)
@@ -46,7 +47,7 @@ RTL := $(SRC_DIR)/fft_pkg.sv \
 
 TB := tb_fft.sv
 
-.PHONY: lint sim sim-iverilog vcd all-tops rom clean $(BUILD)/tb.vvp
+.PHONY: lint sim sim-iverilog vcd io-log all-tops rom clean gls $(BUILD)/tb.vvp
 
 $(SRAM_SIM): $(SRAM_V) $(MINMAX_TB)/gen_sram_model.sh
 	@mkdir -p $(dir $@)
@@ -86,12 +87,41 @@ sim-iverilog: $(BUILD)/tb.vvp
 vcd: $(BUILD)/tb.vvp
 	vvp -n $< +vcd=$(BUILD)/$(TOP)_loop.vcd
 
+# RTL I/O log for the independent Python check (check_fft.py)
+io-log: $(BUILD)/tb.vvp
+	vvp -n $< +io_log=$(BUILD)/io.log | grep -E "^(PASS|FAIL):"
+
 all-tops:
 	for t in $(TOPS); do \
 	  $(MAKE) --no-print-directory lint TOP=$$t && \
 	  $(MAKE) --no-print-directory sim TOP=$$t && \
 	  $(MAKE) --no-print-directory sim-iverilog TOP=$$t || exit 1; \
 	done
+
+# ---- Gate-level simulation of a finished ORFS layout ----------------------
+#   make gls TOP=fft_top_f3 VARIANT=f3_s1000_g20
+# Same as minmax's make gls: the routed netlists (top 6_final.v plus every
+# hardened block's 6_final.v) with zero-delay cell models generated from the
+# Liberty (minmax's gen_cell_models.py), the same self-checking testbench,
+# and a VCD of the loop-mode window (4 FFTs) with every net of the physical
+# design. That VCD drives the power analysis. Icarus, not Verilator: the
+# clock reaches the flops through the CTS buffer tree, and Icarus's event
+# scheduling handles that exactly.
+VARIANT  ?= f3_s1000_g20
+NICK     := $(patsubst fft_top_%,fft_%,$(TOP))
+RES      := $(FLOW_DIR)/results/sky130hd
+GLS      := build/gls/$(VARIANT)
+LIB      := $(FLOW_DIR)/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+GLS_NETS  = $(RES)/$(NICK)/$(VARIANT)/6_final.v \
+            $(wildcard $(RES)/$(NICK)_*/$(VARIANT)/6_final.v)
+
+gls: $(SRAM_SIM)
+	@mkdir -p $(GLS)
+	python3 $(MINMAX_TB)/gen_cell_models.py $(LIB) $(GLS)/cells.v $(GLS_NETS)
+	iverilog -g2012 -DTOP=$(TOP) -s tb_fft -o $(GLS)/tb.vvp \
+	  $(SRC_DIR)/fft_pkg.sv $(GLS)/cells.v $(GLS_NETS) $(SRAM_SIM) $(TB)
+	vvp -n $(GLS)/tb.vvp +vcd=$(GLS)/loop.vcd +io_log=$(GLS)/io.log > $(GLS)/sim.log
+	@grep -E "^(PASS|FAIL):" $(GLS)/sim.log
 
 rom:
 	python3 $(SRC_DIR)/gen_cos_rom.py 256 > $(SRC_DIR)/fft_cos_rom.sv

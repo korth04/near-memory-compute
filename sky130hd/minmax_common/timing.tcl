@@ -30,14 +30,20 @@ set_propagated_clock [all_clocks]
 set period [get_property [get_clocks clk] period]
 puts "minmax timing: $::env(DESIGN_NAME) $::env(FLOW_VARIANT), clock period $period ns"
 
-set groups [list \
-  read_data     through [get_pins -quiet u_sram/dout1*] \
-  read_data_cap through [get_pins -quiet u_cap/rd_data_o*] \
-  read_req      to      [get_pins -quiet {u_sram/addr1* u_sram/csb1}] \
-  write         to      [get_pins -quiet {u_sram/addr0* u_sram/din0* u_sram/csb0 u_sram/web0 u_sram/wmask0*}] \
-  command       through [get_pins -quiet {u_eng/start u_eng/op u_eng/base_addr* u_eng/len_words*}] \
-  result        through [get_pins -quiet {u_eng/done u_eng/result*}] \
-]
+# Interface groups: name, how (through / to), pins. NMC_TIMING_GROUPS_TCL
+# names a file that sets $groups instead (the FFT uses this); default minmax.
+if { [info exists ::env(NMC_TIMING_GROUPS_TCL)] && $::env(NMC_TIMING_GROUPS_TCL) ne "" } {
+  source $::env(NMC_TIMING_GROUPS_TCL)
+} else {
+  set groups [list \
+    read_data     through [get_pins -quiet u_sram/dout1*] \
+    read_data_cap through [get_pins -quiet u_cap/rd_data_o*] \
+    read_req      to      [get_pins -quiet {u_sram/addr1* u_sram/csb1}] \
+    write         to      [get_pins -quiet {u_sram/addr0* u_sram/din0* u_sram/csb0 u_sram/web0 u_sram/wmask0*}] \
+    command       through [get_pins -quiet {u_eng/start u_eng/op u_eng/base_addr* u_eng/len_words*}] \
+    result        through [get_pins -quiet {u_eng/done u_eng/result*}] \
+  ]
+}
 
 proc is_repeater { pin } {
   set inst [get_cells -quiet -of_objects $pin]

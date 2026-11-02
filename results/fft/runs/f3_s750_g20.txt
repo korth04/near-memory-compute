@@ -1,0 +1,17 @@
+f3_s750_g20: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            164   58.38mm   8.68pF   1.19pF  0.376  1248.0uW   177.0uW   384.2uW    8.293
+read data        163   20.25mm   4.16pF   0.69pF  0.445   748.3uW   124.6uW   242.2uW    5.112
+read request      18    9.32mm   1.47pF   0.20pF  0.199   124.2uW    15.1uW    35.5uW    0.801
+host I/O         338   90.13mm  13.67pF   1.11pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+done               1    0.40mm   0.05pF   0.02pF  0.002     0.0uW     0.0uW     0.0uW    0.000
+command           17    7.70mm   1.14pF   0.17pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       470   86.27mm  12.54pF   3.59pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    3099.3 uW   14.207 nJ/FFT
+clock tree (top)                   606.6 uW    2.781 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f3                68703.5 uW  314.937 nJ/FFT   (annotated 40655, unannotated 782)
+block fft_cpu_stub                3702.7 uW   16.973 nJ/FFT   (annotated 2497, unannotated 3)
+TOTAL excl. SRAM                 76112.1 uW  348.898 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 1791 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

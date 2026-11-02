@@ -11,8 +11,15 @@
 //      the RTL and the model would share). Skipped for tests that saturate.
 //
 // Plusargs:
-//   +vcd=<file>   dump a VCD of the loop-mode window only (4 back-to-back FFTs)
-//   +seed=<n>     random data seed
+//   +vcd=<file>     dump a VCD of the loop-mode window only (4 back-to-back FFTs)
+//   +seed=<n>       random data seed
+//   +io_log=<file>  log every SRAM word the CPU side writes (input) and reads
+//                   back (result, and the input buffer again after the FFT),
+//                   per test, for the independent Python check (check_fft.py):
+//                     TEST|<name>|<src>|<dst>
+//                     W <addr> <word>   input written      (hex)
+//                     R <addr> <word>   result read back   (hex)
+//                     S <addr> <word>   input buffer read back after the FFT
 `timescale 1ns / 1ps
 
 `ifndef TOP
@@ -72,6 +79,8 @@ module tb_fft;
     return int'(v);
   endfunction
 
+  int io_fd = 0;   // +io_log file, 0 = off
+
   task automatic write_word(input logic [AW-1:0] a, input logic [WW-1:0] d);
     @(negedge clk);
     host_we    = 1'b1;
@@ -96,6 +105,9 @@ module tb_fft;
     for (int w = 0; w < N / 2; w++) begin
       write_word(base + AW'(w), {x_im[2*w+1][15:0], x_re[2*w+1][15:0],
                                  x_im[2*w][15:0],   x_re[2*w][15:0]});
+      if (io_fd != 0)
+        $fdisplay(io_fd, "W %02h %016h", base + AW'(w), {x_im[2*w+1][15:0], x_re[2*w+1][15:0],
+                                                          x_im[2*w][15:0],   x_re[2*w][15:0]});
     end
   endtask
 
@@ -103,6 +115,7 @@ module tb_fft;
     logic [WW-1:0] d;
     for (int w = 0; w < N / 2; w++) begin
       read_word(base + AW'(w), d);
+      if (io_fd != 0) $fdisplay(io_fd, "R %02h %016h", base + AW'(w), d);
       r_re[2*w]   = sx16(d[15:0]);
       r_im[2*w]   = sx16(d[31:16]);
       r_re[2*w+1] = sx16(d[47:32]);
@@ -217,14 +230,29 @@ module tb_fft;
     end
   endtask
 
+  // Input buffer read back after an FFT, for the I/O log only (the Python
+  // check verifies the FFT left it unchanged). Skipped when the log is off,
+  // so the self-checks and the VCD window are the same either way.
+  task automatic log_src(input logic [AW-1:0] base);
+    logic [WW-1:0] d;
+    if (io_fd != 0) begin
+      for (int w = 0; w < N / 2; w++) begin
+        read_word(base + AW'(w), d);
+        $fdisplay(io_fd, "S %02h %016h", base + AW'(w), d);
+      end
+    end
+  endtask
+
   // Load, run, read back, check.
   task automatic test(input string name, input logic [AW-1:0] src,
                       input logic [AW-1:0] dst);
     bit sat;
+    if (io_fd != 0) $fdisplay(io_fd, "TEST|%s|%0d|%0d", name, src, dst);
     load_input(src);
     sat = ref_fft();
     run_fft(src, dst);
     read_result(dst);
+    if (src != dst) log_src(src);
     check_result(name, sat);
     $display("     %-30s src=%0d dst=%0d, %0d cycles start to done%s", "", src, dst,
              last_cycles, sat ? " (saturates)" : "");
@@ -242,8 +270,13 @@ module tb_fft;
   initial begin
     int unsigned seed;
     string       vcd_file;
+    string       io_file;
 
     if (!$value$plusargs("seed=%d", seed)) seed = 1;
+    if ($value$plusargs("io_log=%s", io_file)) begin
+      io_fd = $fopen(io_file, "w");
+      if (io_fd == 0) $fatal(1, "cannot open the +io_log file");
+    end
     void'($urandom(seed));
 
     rst_n      = 1'b0;
@@ -301,6 +334,7 @@ module tb_fft;
     // first is a warm-up; the VCD covers exactly the next 4 (from the warm-up's
     // host_done pulse to 1 ps after the 4th following one).
     fill_random(16384);
+    if (io_fd != 0) $fdisplay(io_fd, "TEST|loop mode (5 FFTs)|0|128");
     load_input(0);
     void'(ref_fft());
     @(negedge clk);
@@ -327,8 +361,10 @@ module tb_fft;
     @(negedge host_busy);
     repeat (4) @(negedge clk);
     read_result(128);
+    log_src(0);
     check_result("loop mode (5 FFTs)", 0);
 
+    if (io_fd != 0) $fclose(io_fd);
     $display("%s: %0d checks, %0d errors", (errors == 0) ? "PASS" : "FAIL", checks, errors);
     if (errors != 0) $fatal(1, "testbench failed");
     $finish;

@@ -1,0 +1,15 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,1.0796,3.1861,4.2657,2.000,2.9683,0.2178,0.5680,0.4003,0.5061,0.1404,1,u_sram/dout1[45],u_near/sram_dout1[18],sram_dout1[18];net670
+read_data,min,2.1539,3.0313,0.8774,2.000,3.0298,0.0015,0.5680,0.4618,0.5061,0.2713,0,u_sram/dout1[4],u_near/sram_dout1[59],sram_dout1[59]
+read_req,max,1.3657,2.9660,4.3317,0.000,2.7433,0.2228,0.5061,2.2372,0.5967,0.1650,1,u_near/sram_addr1[7],u_sram/addr1[0],sram_addr1[7];net816
+read_req,min,1.8588,2.5036,0.6447,0.000,2.2464,0.2572,0.5061,1.7403,0.5967,-0.0520,1,u_near/sram_csb1,u_sram/csb1,sram_csb1;net814
+write,max,1.2064,3.2653,4.4717,0.000,2.9798,0.2854,0.5061,2.4737,0.7367,0.1650,1,u_near/sram_wmask0[5],u_sram/wmask0[2],sram_wmask0[5];net743
+write,min,1.6530,2.4377,0.7847,0.000,2.2096,0.2281,0.5061,1.7035,0.7367,-0.0520,1,u_near/sram_addr0[0],u_sram/addr0[7],sram_addr0[0];net831
+command,max,2.1261,2.5947,4.7208,0.000,2.5593,0.0355,0.5052,2.0541,0.5061,-0.3147,0,u_cpu/eng_src[2],u_near/src_base[2],eng_src[2]
+command,min,1.0937,2.0339,0.9402,0.000,1.7605,0.2733,0.5052,1.2553,0.5061,0.3340,1,u_cpu/eng_src[0],u_near/src_base[0],eng_src[0];net839
+done,max,1.2638,3.0486,4.3124,0.000,2.9959,0.0527,0.5061,2.4898,0.5052,0.0928,0,u_near/done,u_cpu/eng_done,eng_done
+done,min,2.3028,2.8864,0.5837,0.000,2.8339,0.0526,0.5061,2.3278,0.5052,-0.0215,0,u_near/done,u_cpu/eng_done,eng_done
+cpu_port0,max,1.9504,2.2246,4.1750,0.000,2.2052,0.0194,0.5052,1.7000,0.5061,0.2311,0,u_cpu/sram_addr0[7],u_near/cpu_addr0[7],cpu_addr0[7]
+cpu_port0,min,1.3140,2.1670,0.8530,0.000,2.1429,0.0241,0.5052,1.6377,0.5061,0.2469,0,u_cpu/sram_web0,u_near/cpu_web0,cpu_web0
+cpu_readback,max,1.0533,3.1314,4.1846,0.000,3.0884,0.0429,0.5061,2.5823,0.5052,0.2206,0,u_near/cpu_dout0[15],u_cpu/sram_dout0[15],cpu_dout0[15]
+cpu_readback,min,2.2887,2.6160,0.3273,0.000,2.5939,0.0222,0.5061,2.0878,0.5052,-0.2779,0,u_near/cpu_dout0[32],u_cpu/sram_dout0[32],cpu_dout0[32]

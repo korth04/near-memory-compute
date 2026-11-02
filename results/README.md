@@ -28,6 +28,11 @@ Reproduce one layout (from `flow/`):
 | File | What | Made by |
 |---|---|---|
 | `fft/runs/<variant>_layout.png` | layout with the nets between blocks, SRAM and I/O highlighted | `sky130hd/fft_common/layout_image.tcl` |
+| `fft/runs/<variant>.json`, `.txt` | one layout: energy per FFT by part, per-group net data, timing rows, ORFS metrics, cross-check | `sky130hd/fft_common/analyze_variant.sh` |
+| `fft/runs/<variant>_timing.csv` | worst setup/hold path per interface | `minmax_common/timing.tcl` + `fft_common/timing_groups.tcl` |
+| `fft/runs/<variant>_check.txt`, `.json` | independent check of the layout's gate-level results vs NumPy, a Python fixed-point model and the RTL | `src/fft/tb/check_fft.py` |
+| `fft/io/rtl_<f0\|f2\|f3>.log`, `fft/io/<variant>.log` | every SRAM word written (input) and read back (result, input again), per test | testbench `+io_log` |
+| `fft/summary.csv`, `fft/figures/*.png` | one row per layout; figures | `fft/summarize.py` (needs matplotlib) |
 
 Variant names: `f0_s<separation>` (all FFT logic on the CPU side, = A),
 `f2_s<separation>_g<near gap>` (add/subtract half near the SRAM, multiplier on

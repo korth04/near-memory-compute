@@ -229,6 +229,19 @@ choices and tradeoffs, and don't just produce files.
   floating-point DFT (<= 2.6 LSB seen, limit 4); impulse, DC, tone, random, full scale, wrapped addresses,
   in place, a deterministic saturating case, loop mode. `yosys_check.sh` (Docker): structural Yosys check
   of all three tops (passes).
+- Independent validation (2026-11-02, user asked: the in-testbench checks were all written alongside the
+  design). tb +io_log=<file> logs every SRAM word the CPU side writes (W), every result word read back (R) and
+  the input buffer read back after the FFT (S), per test (`make io-log TOP=..` for RTL; `make gls` always
+  writes build/gls/<variant>/io.log). src/fft/tb/check_fft.py (needs numpy) uses only those raw words:
+  deterministic inputs must match their definitions (confirms word format / lane order), the input buffer
+  must be unchanged, a float DIF model predicts saturation, the result vs numpy.fft / N (bit-reversed order)
+  within a derived worst-case rounding bound (LOGN * (sqrt2/2 + M*1.5*sqrt2/32768) LSB; twiddle effectively
+  w_int/32768), the result bit for bit vs a Python fixed-point model of the documented arithmetic (twiddles
+  computed directly, so the quarter-wave ROM is checked), and all logs bit-identical. RTL F0/F2/F3: all pass,
+  bit-exact, max error 2.6 LSB, RMS 0.66 LSB vs numpy (bound ~17). Checker validated by corrupting a log:
+  one flipped result bit, one changed input-buffer word and a lane swap are each caught (a 1-LSB error only
+  by the bit-exact model). analyze_variant.sh runs it on every layout before power. Logs and per-layout
+  reports: results/fft/io/, results/fft/runs/<variant>_check.txt.
 
 ## FFT near-memory variants (decided 2026-10-27: F0 and F2; F3 built 2026-11-01 as the A/B reference)
 - User's aim: reduce the back-and-forth between memory and logic, not remove communication entirely. So
@@ -294,7 +307,31 @@ choices and tradeoffs, and don't just produce files.
   f3_s1000_g20: setup -0.17 ns (TNS -0.17), 2 violators, both host_rdata output ports; hold +0.46. Blocks:
     near_f3 +0.12 ns (hold +0.06), 145.3k um^2; cpu_stub +1.71 ns, 10.9k um^2.
   host_* ports are testbench I/O at the die edge (20% output delay), reported as in minmax, not fixed.
-  Not yet: gate-level sim of these layouts, power analysis, other separations.
+- Separation (DECIDED 2026-11-02, user): stays SRAM top edge to CPU block (the study premise: memory fixed
+  far from the CPU, logic moves into the gap). The near block must fit in between: F3's (~558 um square) and
+  F2's (~420 um) don't at 250 um, F3's not at 500 um (MPL-0041 overlap). So the sweep is F0 at 250/500/1000/
+  2000, F2 at 500/1000/2000, F3 at 750/1000/2000 (all near gap 20 um). fft_common/run_sweep.sh runs F0/F2/F3
+  per separation.
+- Sweep timing (all 0 DRC, all hold met): violators only on host_* testbench ports, except f3_s2000_g20
+  -0.01 ns on one u_near/sram_dout0 bit (SRAM dout0 -> read-return register: half cycle, over the macro from
+  the south-edge dout0 pins; CPU read-back only, not in the FFT loop; reported, not fixed). F0 at 2000 um
+  met its SRAM read path without a read station (worst setup there is host_rdata, -0.39 ns).
+
+## FFT results (4 ns, random data, 1146 cycles per FFT in every layout; results/fft/summary.csv)
+- Every layout passes gate-level sim (19 checks) and check_fft.py (bit-exact vs the Python model and vs RTL,
+  max 2.6 LSB vs numpy); activity cross-check mismatch 0 everywhere.
+- Energy per FFT excl. SRAM (nJ), F0 / F2 / F3: 250 um 349.0 / - / -; 500 um 350.3 / 354.1 / -; 750 um
+  - / - / 348.9; 1000 um 359.3 / 358.3 / 348.5; 2000 um 380.1 / 370.4 / 351.7. F3 saves 3.0% at 1000 um and
+  7.5% at 2000 um. SRAM 209.2 nJ/FFT in every layout (Liberty: fixed energy per edge).
+- Top-level wires + repeaters (nJ/FFT): F0 18.2, 19.4, 28.1, 46.0 (250-2000 um; ~18 nJ/mm beyond 500 um);
+  F2 15.7, 19.5, 29.0 (500-2000; the multiplier traffic, 2.2 -> 14.7 nJ, is what grows); F3 14.2, 13.7, 15.9
+  (750-2000; flat: only command/done cross). Even F3 pays ~8.5 nJ for writes: din0 is on the SRAM's far edge.
+- Blocks dominate and differ by split (identical at every separation, the blocks are deterministic):
+  F0 328.1 (CPU side 309.2 + station 18.9), F2 335.7 (near 173.5 + CPU side 162.2), F3 331.9 (near 314.9 +
+  stub 17.0). So F3's logic costs +3.8 nJ over F0 and F2's +7.6 nJ (split overhead: separately hardened
+  blocks, boundary registers/buffers); at 500 um F2 is worse than F0.
+- Inside the F3 near block: flops 38%, block clock tree 32%, combinational 30%; switching (net charging,
+  incl. intra-block wires) 35%, cell internal 65%. ~2000 flops clocked every cycle (no clock gating).
 - First full-flow runs at 1000 um (2026-10-27, before the fixes below), all blocks met timing with 0 DRC:
   fft_cpu_side_f0 setup +0.15 / hold +0.22 ns, 146k um^2 cells; fft_near_f2 +0.45 / +0.34 ns, 62k um^2
   (the 16-entry x queue is a good part of it; 9 entries would do); fft_cpu_side_f2 +0.13 / +0.19 ns, 87k um^2.
@@ -335,6 +372,16 @@ choices and tradeoffs, and don't just produce files.
    not wires). Report as a caveat, or add timing-annotated (SDF) GLS.
 5. FFT extension: variants decided (F0 = A, F3 = B, F2 partial split; no CPU-side buffer). Still open:
    distances (default: the minmax separations).
+
+6. Modelling limits behind "block logic dominates" (discussed 2026-11-02; at 7 nm-class nodes papers find
+   wires dominate). Ours: sky130 130 nm at 1.8 V (logic energy falls much faster with scaling than wire
+   energy per mm, ~0.15-0.2 fF/um at any node), 0.25-2 mm distances, SRAM excluded from "data movement",
+   a 2 KB SRAM, top-level-only "wire" bucket (intra-block wires counted as block), no clock gating, high
+   arithmetic intensity of the FFT, missing glitch power (would raise logic further). Wire gauge / layers come
+   from the PDK (min-width rules, router's layer choice, OpenRCX). Possible follow-ups, none decided:
+   split block switching into wire vs pin cap (SPEF, no new runs); report data movement incl. SRAM; rerun on
+   asap7 (fakeram7 SRAM) to test the node effect; node-scaling sensitivity of the measured numbers; clock
+   gating (sky130 dlclkp in RTL); longer distances.
 
 ## Closed items
 - Block pin placement (decision 1), DECIDED 2026-11-01 by the user: pins on the side facing what they connect
