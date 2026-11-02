@@ -22,3 +22,28 @@ Reproduce one layout (from `flow/`):
     nmc-study/sky130hd/minmax_common/analyze_variant.sh a a_s1000_n0
     python3 nmc-study/sky130hd/minmax_common/wire_audit.py a a_s1000_n0 --json nmc-study/results/runs/a_s1000_n0_wires.json
     python3 nmc-study/results/summarize.py
+
+## FFT (`fft/`)
+
+| File | What | Made by |
+|---|---|---|
+| `fft/runs/<variant>_layout.png` | layout with the nets between blocks, SRAM and I/O highlighted | `sky130hd/fft_common/layout_image.tcl` |
+
+Variant names: `f0_s<separation>` (all FFT logic on the CPU side, = A),
+`f2_s<separation>_g<near gap>` (add/subtract half near the SRAM, multiplier on
+the CPU side), `f3_s<separation>_g<near gap>` (whole engine near the SRAM, = B).
+
+Layout colors (OpenROAD highlight groups):
+
+| Color | Nets |
+|---|---|
+| green | SRAM read data (dout1) |
+| yellow | SRAM read request (addr1, csb1) |
+| cyan | command (start, src, dst) |
+| magenta | done |
+| red | writes: port 0 into the SRAM, and F0's engine writes to the station |
+| dark green | F2 multiplier traffic (d, e out; y back) |
+| purple | the CPU's own port-0 traffic (input load, result read-back) |
+
+Unhighlighted grey dots near the die edge are I/O buffers of the testbench pins.
+In F0 the small unlabeled box just above the SRAM is the port-0 station.

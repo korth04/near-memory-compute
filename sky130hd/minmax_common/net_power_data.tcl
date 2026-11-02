@@ -31,7 +31,13 @@ set_propagated_clock [all_clocks]
 # energy per clock edge). Must run before the activity override below.
 report_power -digits 6 > $::env(RESULTS_DIR)/top_power_default.rpt
 
-set block_cells {cpu_side_a cpu_stub reduce_engine rd_capture link_station}
+# Hardened block masters (their pins name the RTL signals). NMC_BLOCK_CELLS
+# overrides the minmax list (the FFT post.sh sets it).
+if { [info exists ::env(NMC_BLOCK_CELLS)] && $::env(NMC_BLOCK_CELLS) ne "" } {
+  set block_cells $::env(NMC_BLOCK_CELLS)
+} else {
+  set block_cells {cpu_side_a cpu_stub reduce_engine rd_capture link_station}
+}
 set scene [lindex [get_scenes] 0]
 
 proc is_block_pin { pin } {
@@ -145,4 +151,4 @@ foreach entry $signal_nets {
   puts $out "net,$name,$id,$ctot,$name,$cpin"
 }
 close $out
-puts "minmax: wrote $::env(RESULTS_DIR)/net_power_data.csv ([llength $signal_nets] nets, [llength $active_cells] cells)"
+puts "net_power_data: wrote $::env(RESULTS_DIR)/net_power_data.csv ([llength $signal_nets] nets, [llength $active_cells] cells)"
