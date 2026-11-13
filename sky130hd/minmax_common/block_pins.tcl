@@ -14,8 +14,9 @@
 #         rst_n goes on the bottom edge. Its traffic goes south, to the SRAM
 #         or to a near-memory block that sits between it and the SRAM.
 #   near  Near-memory block (between the SRAM and the CPU side): sram_* pins
-#         on the bottom edge, everything else except clk and rst_n on the top
-#         edge (towards the CPU side).
+#         (and rd_capture's rd_data_i, from the SRAM) on the bottom edge,
+#         everything else except clk and rst_n on the top edge (towards the
+#         CPU side).
 # clk, rst_n and host_* stay free (ORFS default placement).
 set role $::env(NMC_PIN_ROLE)
 
@@ -31,7 +32,7 @@ foreach port [get_ports *] {
       lappend south $name
     }
     near {
-      if { [regexp {^sram_} $name] } {
+      if { [regexp {^(sram_|rd_data_i)} $name] } {
         lappend south $name
       } else {
         lappend north $name

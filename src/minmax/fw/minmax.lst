@@ -1,0 +1,47 @@
+00000080  20000437  start:     lui   s0, 0x20000
+00000084  100004b7             lui   s1, 0x10000
+00000088  00042283  poll:      lw    t0, 0(s0)
+0000008c  fe02dee3             bge   t0, zero, poll
+00000090  1ff2f593             andi  a1, t0, 0x1ff
+00000094  0102d513             srli  a0, t0, 16
+00000098  0ff57513             andi  a0, a0, 0xff
+0000009c  0182d313             srli  t1, t0, 24
+000000a0  00137313             andi  t1, t1, 1
+000000a4  00129393             slli  t2, t0, 1
+000000a8  0603ce63             blt   t2, zero, engine
+000000ac  00351513             slli  a0, a0, 3
+000000b0  00950533             add   a0, a0, s1
+000000b4  00359593             slli  a1, a1, 3
+000000b8  00a585b3             add   a1, a1, a0
+000000bc  00000613             addi  a2, zero, 0
+000000c0  00000693             addi  a3, zero, 0
+000000c4  04b50a63             beq   a0, a1, report
+000000c8  02031463             bne   t1, zero, sum_loop
+000000cc  00052e03  max_loop:  lw    t3, 0(a0)
+000000d0  00452e83             lw    t4, 4(a0)
+000000d4  01c67463             bgeu  a2, t3, max_l1
+000000d8  000e0613             addi  a2, t3, 0
+000000dc  01d67463  max_l1:    bgeu  a2, t4, max_next
+000000e0  000e8613             addi  a2, t4, 0
+000000e4  00850513  max_next:  addi  a0, a0, 8
+000000e8  feb512e3             bne   a0, a1, max_loop
+000000ec  02c0006f             jal   zero, report
+000000f0  00052e03  sum_loop:  lw    t3, 0(a0)
+000000f4  00452e83             lw    t4, 4(a0)
+000000f8  01c60633             add   a2, a2, t3
+000000fc  01c63f33             sltu  t5, a2, t3
+00000100  01e686b3             add   a3, a3, t5
+00000104  01d60633             add   a2, a2, t4
+00000108  01d63f33             sltu  t5, a2, t4
+0000010c  01e686b3             add   a3, a3, t5
+00000110  00850513             addi  a0, a0, 8
+00000114  fcb51ee3             bne   a0, a1, sum_loop
+00000118  00c42223  report:    sw    a2, 4(s0)
+0000011c  00d42423             sw    a3, 8(s0)
+00000120  f69ff06f             jal   zero, poll
+00000124  00542823  engine:    sw    t0, 16(s0)
+00000128  01442383  eng_wait:  lw    t2, 20(s0)
+0000012c  fe03dee3             bge   t2, zero, eng_wait
+00000130  01842603             lw    a2, 24(s0)
+00000134  1ff3f693             andi  a3, t2, 0x1ff
+00000138  fe1ff06f             jal   zero, report

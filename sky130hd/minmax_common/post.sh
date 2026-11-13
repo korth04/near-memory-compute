@@ -3,7 +3,7 @@
 # Needs the gate-level VCDs first (host: make gls ... in src/minmax/tb).
 #
 # From flow/ on the host:
-#   util/docker_shell bash /work/nmc-study/sky130hd/minmax_common/post.sh <a|b> <variant>
+#   util/docker_shell bash /work/nmc-study/sky130hd/minmax_common/post.sh <a|b|is|ia|ib> <variant>
 #
 # Runs, each with the full ORFS environment of the design (make ... run):
 #   top:    net_power_data.tcl  -> results/.../net_power_data.csv
@@ -22,7 +22,8 @@ gls=/work/nmc-study/src/minmax/tb/build/gls/${variant}
 stations=${variant##*_n}
 
 # Block (module) -> instance name at the top level.
-declare -A inst=([cpu_side_a]=u_cpu [cpu_stub]=u_cpu [reduce_engine]=u_eng [rd_capture]=u_cap)
+declare -A inst=([cpu_side_a]=u_cpu [cpu_stub]=u_cpu [reduce_engine]=u_eng [rd_capture]=u_cap
+                 [cpu_ibex]=u_cpu [cpu_side_ia]=u_cpu)
 
 run() {  # <config> <script> <log stem> [VAR=value ...]
   local cfg=$1 script=$2 stem=$3

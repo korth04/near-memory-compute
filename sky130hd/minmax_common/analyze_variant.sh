@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Everything after the ORFS flow, for one finished layout (host side, WSL).
 #
-#   nmc-study/sky130hd/minmax_common/analyze_variant.sh <a|b> <variant>
+#   nmc-study/sky130hd/minmax_common/analyze_variant.sh <a|b|is|ia|ib> <variant>
 #   (run from flow/)
 #
 #   1. gate-level simulation of the routed netlists, both ops (Icarus):

@@ -27,7 +27,7 @@ carries (the block port it was traced to). In a zero-delay simulation the
 two must agree exactly; any difference means a tracing or naming error.
 
 Usage (from flow/):
-  python3 nmc-study/sky130hd/minmax_common/analyze.py <a|b> <variant> <max|sum> [--json out.json]
+  python3 nmc-study/sky130hd/minmax_common/analyze.py <a|b|is|ia|ib> <variant> <max|sum> [--json out.json]
 """
 import argparse
 import csv
@@ -41,7 +41,10 @@ VDD = 1.8
 DUT = "tb_minmax.dut"
 TIMESCALE_UNITS = {"s": 1.0, "ms": 1e-3, "us": 1e-6, "ns": 1e-9, "ps": 1e-12, "fs": 1e-15}
 BLOCKS = {"a": ["cpu_side_a", "rd_capture", "link_station"],
-          "b": ["cpu_stub", "reduce_engine", "link_station"]}
+          "b": ["cpu_stub", "reduce_engine", "link_station"],
+          "is": ["cpu_ibex", "rd_capture"],
+          "ia": ["cpu_side_ia", "rd_capture"],
+          "ib": ["cpu_ibex", "reduce_engine"]}
 
 
 def parse_vcd(path, scopes):
@@ -200,7 +203,7 @@ def group_of(identity):
         return "command"
     if pin in ("eng_done", "eng_result", "done", "result", "busy", "rsp_i", "rsp_o"):
         return "result"
-    if pin.startswith("host_") or pin in ("rst_n", "rd_extra"):
+    if pin.startswith("host_") or pin in ("rst_n", "rd_extra", "use_engine"):
         return "host I/O"
     return "other"
 
@@ -247,7 +250,7 @@ def block_power(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("ver", choices=["a", "b"])
+    ap.add_argument("ver", choices=sorted(BLOCKS))
     ap.add_argument("variant")
     ap.add_argument("op", choices=["max", "sum"])
     ap.add_argument("--json")

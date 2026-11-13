@@ -10,13 +10,23 @@
 `ifndef TOP
   `define TOP top_a
 `endif
+// Clock period (ns), matches the design's SDC: 4 ns for the stub designs,
+// 10 ns for the ibex designs (top_is / top_ia / top_ib).
+`ifndef CLK_NS
+  `define CLK_NS 4.0
+`endif
+// Per-scan timeout in cycles. The engine needs ~265 for a full scan; ibex
+// software needs far more (the Makefile raises it for top_is).
+`ifndef SCAN_TIMEOUT
+  `define SCAN_TIMEOUT (4 * (2**AW) + 50)
+`endif
 
 module tb_minmax;
   import minmax_pkg::*;
 
-  // Matches constraint.sdc. gen_sram_model.sh sets the SRAM model's read
-  // delay to 0.4 ns (Liberty clk->dout) so it fits in the cycle.
-  localparam real CLK_PERIOD = 4.0;
+  // gen_sram_model.sh sets the SRAM model's read delay to 0.4 ns (Liberty
+  // clk->dout) so it fits in the cycle.
+  localparam real CLK_PERIOD = `CLK_NS;
 
   logic          clk = 1'b0;
   logic          rst_n;
@@ -88,7 +98,7 @@ module tb_minmax;
     host_start = 1'b1;
     @(negedge clk);
     host_start = 1'b0;
-    while (!host_done && cycles <= 4 * (2**AW) + 50) begin
+    while (!host_done && cycles <= `SCAN_TIMEOUT) begin
       @(negedge clk);
       cycles++;
     end
