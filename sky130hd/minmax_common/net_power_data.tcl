@@ -36,7 +36,7 @@ report_power -digits 6 > $::env(RESULTS_DIR)/top_power_default.rpt
 if { [info exists ::env(NMC_BLOCK_CELLS)] && $::env(NMC_BLOCK_CELLS) ne "" } {
   set block_cells $::env(NMC_BLOCK_CELLS)
 } else {
-  set block_cells {cpu_side_a cpu_stub reduce_engine rd_capture link_station}
+  set block_cells {cpu_side_a cpu_stub reduce_engine rd_capture link_station cpu_ibex cpu_side_ia}
 }
 set scene [lindex [get_scenes] 0]
 

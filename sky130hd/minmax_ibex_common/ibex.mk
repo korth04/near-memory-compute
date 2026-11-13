@@ -4,9 +4,17 @@
 # (lowRISC ibex 77d8010, ORFS's default configuration: RV32IMC, fast
 # multiplier, flop register file, no PMP / icache / writeback stage).
 #
-# ORFS's ibex config also sets ADDER_MAP_FILE, SWAP_ARITH_OPERATORS, CTS
-# clustering, PLACE_DENSITY_LB_ADDON and a FASTROUTE_TCL, all for its 8 ns
-# target. At 10 ns the platform defaults are kept (study policy).
+# No adder mapping (as ORFS's own ibex config: "Adders degrade ibex setup
+# repair"). With the platform's mapping, ibex's fast multiplier becomes
+# ripple chains of fa_1/fa_2 cells that ABC can't restructure: cpu_ibex alone
+# met 10 ns by only 0.07 ns, and cpu_side_ia (ibex + engine) failed by
+# 0.21 ns (TNS -9.7 ns) on instr_rdata_id -> multiplier -> register file,
+# through 12 full adders (2026-11-13). Required, so it is set.
+export ADDER_MAP_FILE :=
+
+# ORFS's ibex config also sets SWAP_ARITH_OPERATORS, CTS clustering,
+# PLACE_DENSITY_LB_ADDON and a FASTROUTE_TCL for its 8 ns target; at 10 ns
+# the platform defaults are kept (study policy).
 IBEX_SRC := $(abspath $(THIS_DIR)/../../../../designs/src/ibex_sv)
 
 IBEX_FILES := $(sort $(wildcard $(IBEX_SRC)/*.sv)) \
