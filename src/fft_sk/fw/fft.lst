@@ -1,0 +1,11 @@
+00000080  20000437  start:     lui   s0, 0x20000
+00000084  000102b7             lui   t0, 0x10
+00000088  30429073             csrrw zero, mie, t0
+0000008c  00042283  poll:      lw    t0, 0(s0)
+00000090  fe02dee3             bge   t0, zero, poll
+00000094  00542823             sw    t0, 16(s0)
+00000098  10500073  eng_wait:  wfi
+0000009c  01442383             lw    t2, 20(s0)
+000000a0  fe03dce3             bge   t2, zero, eng_wait
+000000a4  00042423             sw    zero, 8(s0)
+000000a8  fe5ff06f             jal   zero, poll

@@ -23,6 +23,8 @@ FFT_DIR  := $(abspath ../../fft)
 MINMAX_TB := $(abspath ../../minmax/tb)
 TOP      ?= fsk_top_f0
 TOPS     := fsk_top_f0 fsk_top_f2 fsk_top_f3
+IBEX_TOPS := fsk_top_i0 fsk_top_i2 fsk_top_i3
+IS_IBEX  := $(filter $(TOP),$(IBEX_TOPS))
 BUILD    := build/$(TOP)
 
 SRAM     := sky130_sram_1rw1r_128x256_8
@@ -49,6 +51,26 @@ RTL := $(PKGS) \
        $(SRC_DIR)/fsk_near_f3.sv \
        $(SRC_DIR)/fsk_top_f3.sv
 
+# ibex versions: 10 ns clock, the ibex sources (vendored, many lint warnings of
+# their own: lint-ibex shows only warnings in this study's files), the ROM and
+# the ibex block and tops.
+IBEX_DIR := $(FLOW_DIR)/designs/src/ibex_sv
+IBEX_RTL := $(IBEX_DIR)/ibex_pkg.sv \
+            $(filter-out $(IBEX_DIR)/ibex_pkg.sv,$(sort $(wildcard $(IBEX_DIR)/*.sv))) \
+            $(IBEX_DIR)/syn/rtl/prim_clock_gating.v
+IBEX_INC := -I$(IBEX_DIR)/vendor/lowrisc_ip/prim/rtl
+RTL_IBEX := $(SRC_DIR)/fsk_rom.sv \
+            $(SRC_DIR)/fsk_cpu_ibex.sv \
+            $(SRC_DIR)/fsk_cpu_side_i0.sv \
+            $(SRC_DIR)/fsk_top_i0.sv \
+            $(SRC_DIR)/fsk_cpu_side_i2.sv \
+            $(SRC_DIR)/fsk_top_i2.sv \
+            $(SRC_DIR)/fsk_top_i3.sv
+DEFS := $(if $(IS_IBEX),-DCLK_NS=10.0)
+# fsk_pkg first (file-scope imports), then ibex, then everything else
+SIM_RTL := $(if $(IS_IBEX),$(IBEX_RTL) $(RTL) $(RTL_IBEX),$(RTL))
+SIM_INC := $(if $(IS_IBEX),$(IBEX_INC))
+
 TB := tb_fsk.sv
 
 .PHONY: lint sim sim-iverilog vcd io-log all-tops clean gls $(BUILD)/tb.vvp
@@ -71,11 +93,17 @@ $(BUILD)/sram_stub.sv: $(SRAM_V)
 LINT_FLAGS := --lint-only -Wall -DSYNTHESIS -Wno-DECLFILENAME -Wno-IMPORTSTAR -Wno-PINCONNECTEMPTY
 
 lint: $(BUILD)/sram_stub.sv
+ifeq ($(IS_IBEX),)
 	verilator $(LINT_FLAGS) --top-module $(TOP) $(RTL) $(BUILD)/sram_stub.sv
+else
+	@out=$$(verilator $(LINT_FLAGS) -Wno-fatal -Wno-UNUSEDPARAM --top-module $(TOP) $(IBEX_INC) \
+	  $(SIM_RTL) $(BUILD)/sram_stub.sv 2>&1 | grep -E '^%(Warning|Error)' | grep -v 'ibex_sv/'); \
+	if [ -n "$$out" ]; then echo "$$out"; exit 1; fi; echo "lint $(TOP): clean (ibex's own warnings not shown)"
+endif
 
-$(BUILD)/verilator/Vtb_fsk: $(RTL) $(TB) $(SRAM_SIM)
+$(BUILD)/verilator/Vtb_fsk: $(SIM_RTL) $(RTL_IBEX) $(TB) $(SRAM_SIM)
 	verilator --binary --timing -j 0 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD \
-	  --top-module tb_fsk +define+TOP=$(TOP) --trace -Mdir $(BUILD)/verilator $(RTL) $(SRAM_SIM) $(TB)
+	  --top-module tb_fsk +define+TOP=$(TOP) $(DEFS) $(SIM_INC) --trace -Mdir $(BUILD)/verilator $(SIM_RTL) $(SRAM_SIM) $(TB)
 
 sim: $(BUILD)/verilator/Vtb_fsk
 	$(BUILD)/verilator/Vtb_fsk
@@ -122,7 +150,7 @@ GLS_NETS  = $(RES)/$(NICK)/$(VARIANT)/6_final.v \
 gls: $(SRAM_SIM)
 	@mkdir -p $(GLS)
 	python3 $(MINMAX_TB)/gen_cell_models.py $(LIB) $(GLS)/cells.v $(GLS_NETS)
-	iverilog -g2012 -DTOP=$(TOP) -s tb_fsk -o $(GLS)/tb.vvp \
+	iverilog -g2012 -DTOP=$(TOP) $(DEFS) -s tb_fsk -o $(GLS)/tb.vvp \
 	  $(PKGS) $(GLS)/cells.v $(GLS_NETS) $(SRAM_SIM) $(TB)
 	vvp -n $(GLS)/tb.vvp +vcd=$(GLS)/loop.vcd +io_log=$(GLS)/io.log > $(GLS)/sim.log
 	@grep -E "^(PASS|FAIL):" $(GLS)/sim.log

@@ -32,7 +32,10 @@
 module tb_fsk;
   import fsk_pkg::*;
 
-  localparam real CLK_PERIOD = 4.0;      // matches the study clock
+`ifndef CLK_NS
+  `define CLK_NS 4.0                    // the study clock for the stub
+`endif
+  localparam real CLK_PERIOD = `CLK_NS;  // ibex versions: 10 ns (-DCLK_NS=10.0)
   localparam real PI         = 3.14159265358979323846;
   localparam int  MAX_ERR    = 4;        // float check tolerance, LSBs
 
@@ -295,6 +298,10 @@ module tb_fsk;
     end
     void'($urandom(seed));
 
+    // A falling edge, so two-state simulators also apply the asynchronous
+    // reset (ibex's privilege level resets to machine mode, not to 0).
+    rst_n      = 1'b1;
+    #1;
     rst_n      = 1'b0;
     host_start = 1'b0;
     host_loop  = 1'b0;

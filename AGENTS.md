@@ -427,6 +427,59 @@ choices and tradeoffs, and don't just produce files.
 - Porting to ibex later: ibex needs a store path to the SRAM, a larger ROM, and likely a real RISC-V
   toolchain (software FFT is too big for fw/asm.py).
 
+## Sleeping CPU (min/max, 2026-11-15)
+- The polling firmware kept ibex clocked for the whole engine run (~70 nJ of ~81 per scan, independent of
+  placement), which hid the wire effect. Now: cpu_ibex wires eng_flag_q (engine done) to ibex's fast interrupt 0;
+  fw/minmax.s enables it in mie (mstatus.MIE stays 0, so no trap) and executes wfi in the engine wait loop;
+  ibex's own clock gate (prim_clock_gating, inside ibex_core) stops the core clock meanwhile. RTL: 37/37 in all
+  three tops; core sleeps ~259 of ~293 cycles per full scan. IS never sleeps (software loop), keeps the old netlist
+  (its ROM/irq wire differ slightly; is_s1000 rebuilt as a check).
+- Testbench bug found: rst_n started at 0 with no falling edge, so two-state Verilator never applied ibex's async
+  reset (privilege level stayed U, mie access illegal). tb_minmax now starts rst_n at 1 for 1 time unit.
+- Polling-version results kept in results/runs_polling/ (all 15 layouts). New results overwrite results/runs/.
+- Energy per scan excl. SRAM, max op (nJ): IA 49.6 / 50.8 / 51.1 / 52.7 at 250/500/1000/2000 um; IB 48.1 / 48.1 /
+  48.7 at 500/1000/2000; IB gap sweep at 1000 um 48.1 / 48.9 / 50.1 / 51.2 (gap 20/250/500/750). IB saves 5.4%,
+  5.8%, 7.5% vs IA at 500/1000/2000 um. Blocks 46.7 (IA) vs 46.4 (IB): the polling-era "split overhead" is gone.
+  (Polling: 78-84 nJ, IB no better than IA.) ib_s250 top: GPL-0307 divergence; rerun with MAX_PLACE_STEP_COEF=1.02
+  (platform default 1.05, valid 1.00-1.20), via run_variant.sh's optional 5th argument, top level only.
+  Done: ib_s250 = 48.10 nJ (IA 49.64: IB saves 3.1%); both ops pass GLS, cross-check 0, crossing setup +3.8 ns.
+  is_s1000 rebuilt on the new netlist: 1130.1 nJ vs 1155.9 polling-era (2% apart from block rebuild/placement).
+
+## Stockham FFT on ibex: design note (2026-11-15)
+- Correction to the earlier plan: ibex needs NO store path to the SRAM for the engine variants. The stub's host
+  port already loads the input and reads results (host_we / host_re -> SRAM port 0 through fsk_port0_mux), and the
+  testbench does that. What the CPU does in the FFT is only control: take a command, start the engine, wait, report
+  done. Exactly the IA/IB job in min/max. A store path and a bigger ROM are only needed for a SOFTWARE FFT baseline.
+- New block fsk_cpu_ibex = fsk_cpu_stub with its launch logic replaced by ibex: same ports (host_*, eng_start/src/
+  dst/done, sram_*0), the host load/read-back path kept as is, plus the cpu_ibex machinery (ROM, MMIO mailbox: CMD
+  [start, loop, src, dst], ENG_CMD, ENG_STAT) and the sleeping wfi wait. Loop mode (host_loop) is done in firmware:
+  re-issue the command when done. One firmware of ~25 instructions fits the 128-word ROM.
+- Variants: same three as the stub, now with a real CPU. F0 = ibex + whole engine in one CPU-side block (+ the
+  port-0 station next to the SRAM); F2 = ibex + multiplier far, core near; F3 = engine next to the SRAM, ibex alone
+  on the CPU side. fsk_near_f2/f3, fsk_p0_station, fsk_port0_mux, fsk_mul2, fsk_core are reused unchanged.
+- Clock: ONE clock for everything, 10 ns (ibex needs ~8.7 ns). The engine met 4 ns, so it has slack at 10 ns and
+  its energy per cycle is not comparable with the 4 ns stub numbers (different cell sizing); compare ibex variants
+  with each other and with ibex min/max, and rerun the stub at 10 ns if a stub-vs-ibex comparison is wanted. A second
+  (faster) engine clock would need a clock-domain crossing; not worth it.
+- What a real CPU adds: ibex's own energy (awake only ~30 of ~670 cycles per FFT if it sleeps), the control latency
+  (~30 cycles, ~5%), its area (~170k um^2 block, F0's CPU-side block grows to ~600+ um on a side) and its clock tree.
+  Cycles per FFT 636 -> ~670; time per FFT = cycles x 10 ns.
+- RTL done (2026-11-15): src/fft_sk/{fsk_cpu_ibex, fsk_rom (generated from fw/fft.s, 11 instructions, minmax/fw/asm.py
+  --module fsk_rom), fsk_cpu_side_i0/i2, fsk_top_i0/i2/i3}; tb: `make lint|sim TOP=fsk_top_i0|i2|i3` (10 ns,
+  ibex sources). Lint clean; all three pass 19/19 checks (Verilator), loop-mode period 649 cycles per FFT (636 + 13
+  of firmware/wake latency). Icarus RTL sim and the I/O-log checker not run for the ibex tops; the sleep itself was
+  not probed in this design (same wfi/irq mechanism as min/max, where it was). No layouts or ORFS configs yet.
+- ORFS setup (2026-11-15): sky130hd/fsk_i0|i2|i3 (+ blocks), fsk_common/{block_ibex.mk, top_ibex.mk (10 ns SDC),
+  run_variant_ibex.sh, run_sweep_ibex.sh, post.sh, analyze.py, analyze_variant.sh, run_overnight.sh}. Synthesized
+  cell areas (um^2): cpu_side_i0 384k (~1000 um square at 40% utilization), cpu_side_i2 291k, fsk_cpu_ibex 138k,
+  near_f3 243k (~780 um: F3 needs separation >= ~900), near_f2 110k, p0_station 10.6k. FSK_CPU_ROOM 1300/1100/800.
+  Sweep: i0 250/500/1000/2000, i2 750/1000/2000, i3 1000/2000 (750 um for F3 dropped). Overnight run started
+  2026-11-15 22:11 (results/fsk_overnight.log); analysis scripts were NOT tested before launch.
+- Open: (1) a software FFT baseline (IS counterpart) needs a store path, a ~200-word ROM with a twiddle table and
+  likely a RISC-V compiler; not planned until the engine variants are done. (2) The stub Stockham layouts (4 ns) are
+  not run yet and fsk analysis scripts (derived from fft_common) are missing; both are needed for any FFT result.
+  (3) Sweep points: F0 250/500/1000/2000, F2 750/1000/2000, F3 750/1000/2000 (as the stub; F2/F3 blocks are large).
+
 ## Open decisions (user's call; logged 2026-10-25, none decided yet)
 1. (DECIDED 2026-11-01, see Closed items.)
 2. Test data patterns: random data is the worst case (~50% toggle rate). Sorted, correlated or sparse data toggle
