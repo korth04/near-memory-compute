@@ -473,12 +473,41 @@ choices and tradeoffs, and don't just produce files.
   run_variant_ibex.sh, run_sweep_ibex.sh, post.sh, analyze.py, analyze_variant.sh, run_overnight.sh}. Synthesized
   cell areas (um^2): cpu_side_i0 384k (~1000 um square at 40% utilization), cpu_side_i2 291k, fsk_cpu_ibex 138k,
   near_f3 243k (~780 um: F3 needs separation >= ~900), near_f2 110k, p0_station 10.6k. FSK_CPU_ROOM 1300/1100/800.
-  Sweep: i0 250/500/1000/2000, i2 750/1000/2000, i3 1000/2000 (750 um for F3 dropped). Overnight run started
-  2026-11-15 22:11 (results/fsk_overnight.log); analysis scripts were NOT tested before launch.
+  Overnight run started 2026-11-15 22:11 (results/fsk_overnight.log); analysis scripts were NOT tested before launch
+  (they had bugs, fixed 2026-11-16: see "Stockham FFT: near gap 25 um and analysis fixes"). Final sweep points are
+  in that section; the 2026-11-15 sweep (i2 750/1000/2000, i3 1000/2000 at gap 20) is superseded.
 - Open: (1) a software FFT baseline (IS counterpart) needs a store path, a ~200-word ROM with a twiddle table and
-  likely a RISC-V compiler; not planned until the engine variants are done. (2) The stub Stockham layouts (4 ns) are
-  not run yet and fsk analysis scripts (derived from fft_common) are missing; both are needed for any FFT result.
-  (3) Sweep points: F0 250/500/1000/2000, F2 750/1000/2000, F3 750/1000/2000 (as the stub; F2/F3 blocks are large).
+  likely a RISC-V compiler; not planned until the engine variants are done. (2) Possibly rerun the stub at 10 ns
+  for a stub-vs-ibex comparison.
+
+## Stockham FFT: near gap 25 um and analysis fixes (2026-11-16)
+- Near-gap decision (user): the near block sits 25 um above the SRAM in every Stockham F2/F3 layout, stub and ibex.
+  At 20 um four ibex layouts (i3 1000/2000, i2 750/1000) failed detailed placement (DPL-0033: cells that cannot
+  be legalized). Mechanism: timing-driven placement/repair puts repeater buffers for the SRAM crossing nets into
+  the narrow channel between the SRAM top edge and the near block; a few cells end up with no legal site. Marginal,
+  not distance dependent. It is not fully explained why ibex F2/F3 are hit and the stub and F0 are not (the 10 ns
+  clock changes buffering; unverified). The user asked to change only if 25 um works for all, then redo the rest:
+  gate = all five ibex F2/F3 g25 layouts (i2 750/1000/2000, i3 1000/2000) built and analyzed. GATE PASSED.
+  g30/g40/g60 for i3_s1000 also legalize; they were not analyzed (not needed).
+- Final sweep, 16 layouts at gap 25 um, 4 separations per variant: F2 (stub and ibex) 750/1000/1500/2000; F3
+  (stub and ibex) 1000/1250/1500/2000 (650 and 900 dropped at the user's request). F0 and I0 (no near block,
+  no gap) stay 250/500/1000/2000. The 20 um layouts (stub F2/F3 all points, i2_s2000_g20) are kept as extra data
+  points, not part of the sweep. Blocks are deterministic, so block results are copied to new variant names.
+- Scripts (fsk_common): run_variant.sh (stub), run_variant_ibex.sh, run_sweep_*.sh, post.sh, analyze.py,
+  analyze_variant.sh, summarize_fsk.py (results/fsk/summary.csv), run_overnight*.sh. Queue scripts used for the
+  25 um set were scratch (/tmp/gated25.sh, /tmp/extra25.sh), not committed.
+- Analysis bugs fixed (before the fixes, results are wrong; layouts analyzed earlier were redone):
+  1. analyze_variant.sh compared the Icarus GLS io.log with the Verilator RTL log; the two use different random
+     inputs, so every check failed. Now only the layout's own io.log goes through check_fsk.py (bit-exact vs the
+     Python model, numpy error bound, input preserved).
+  2. net_power_data.tcl skipped the SRAM instance by its hardcoded 64x256 macro name; with the 128x256 SRAM the
+     read data (dout1) was charged as a crossing net, giving an absurd ~1.8 W. Now skips any
+     sky130_sram_* ref_name (also fixes minmax's script). i0_s1000 and i0_s250 were redone after this.
+- Status (2026-11-16 13:30): ibex g25 layouts built and analyzed (i2 750/1000/2000, i3 1000/2000), stub F2/F3 g25
+  rebuilds finished, their analysis and the six extra layouts (1250/1500 um) are queued. No energy comparison
+  between 25 um and 20 um layouts yet; do not quote FSK numbers from summary.csv before the queue is finished.
+- A hung `openroad -exit where.tcl` container (diagnostic query on the failed i3_s1000_g20 ODB, idle 5 h) was
+  killed. results/where.tcl is the query script (illegal-cell locations).
 
 ## Open decisions (user's call; logged 2026-10-25, none decided yet)
 1. (DECIDED 2026-11-01, see Closed items.)

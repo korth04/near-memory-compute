@@ -108,7 +108,7 @@ foreach net [get_nets *] {
   lappend signal_nets [list $net $id]
   foreach d $drivers {
     set inst [get_cells -of_objects $d]
-    if { [is_block_pin $d] || [get_property $inst ref_name] eq "sky130_sram_1rw1r_64x256_8" } { continue }
+    if { [is_block_pin $d] || [string match "sky130_sram_*" [get_property $inst ref_name]] } { continue }
     lappend active_cells [list $inst $id $name]
   }
 }
