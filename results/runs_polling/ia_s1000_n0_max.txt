@@ -1,0 +1,13 @@
+ia_s1000_n0 op=max: 1172 cycles of 10.00 ns, 4 scans, 293.0 cycles/scan in the window, 293.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        352   83.99mm  10.59pF   1.49pF  0.435   742.7uW   104.8uW   427.6uW    3.736
+read request      18   17.11mm   1.88pF   0.52pF  0.194    57.9uW    16.6uW    14.5uW    0.261
+host I/O         293   47.61mm   8.07pF   2.25pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            164  127.98mm  16.18pF   5.43pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1364.1 uW    3.997 nJ/scan
+clock tree (top)                   239.1 uW    0.700 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                25650.0 uW   75.155 nJ/scan   (annotated 64009, unannotated 71)
+TOTAL excl. SRAM                 27253.2 uW   79.852 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.524 nJ/scan
+cross-check: 1354 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

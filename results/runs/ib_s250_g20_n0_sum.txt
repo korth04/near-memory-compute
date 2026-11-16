@@ -1,0 +1,16 @@
+ib_s250_g20_n0 op=sum: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        204   15.72mm   2.89pF   0.79pF  0.298   190.3uW    37.0uW    82.0uW    0.903
+read request      18    6.81mm   0.93pF   0.33pF  0.195    29.7uW    10.9uW    13.5uW    0.158
+host I/O         297   50.57mm   8.70pF   2.14pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+result            42   11.34mm   2.35pF   0.53pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+command           19    3.53mm   0.69pF   0.15pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164   63.24mm   7.90pF   2.25pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     363.6 uW    1.062 nJ/scan
+clock tree (top)                   226.6 uW    0.662 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   12757.7 uW   37.253 nJ/scan   (annotated 62544, unannotated 120)
+block reduce_engine               3440.5 uW   10.046 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 16788.4 uW   49.022 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1127 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

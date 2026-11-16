@@ -28,6 +28,11 @@
 //                              [8:0] engine result[RW-1:32]
 //   0x2000_0018  ENG_RES  (R)  engine result[31:0]
 //
+// While the engine runs the firmware executes wfi: ibex stops its own clock
+// (its built-in clock gate) until the engine's done flag, wired to fast
+// interrupt 0, wakes it. Interrupts are enabled in mie but not globally
+// (mstatus.MIE = 0), so waking just continues after the wfi.
+//
 // Everything that crosses the block boundary is registered here, as in
 // cpu_stub: SRAM request and returning data, engine command and response,
 // host pins.
@@ -83,6 +88,7 @@ module cpu_ibex (
   // ---- ibex ----------------------------------------------------------------
   // Partial address decode and no byte enables (all accesses are words), so
   // some address bits and data_be are unused on purpose.
+  logic        eng_flag_q;   // engine done since the last ENG_CMD (fast interrupt 0)
   logic        instr_req, instr_gnt, instr_rvalid;
   logic [31:0] instr_rdata;
   logic        data_req, data_gnt, data_rvalid, data_we;
@@ -117,7 +123,7 @@ module cpu_ibex (
     .irq_software_i (1'b0),
     .irq_timer_i    (1'b0),
     .irq_external_i (1'b0),
-    .irq_fast_i     (15'h0),
+    .irq_fast_i     ({14'h0, eng_flag_q}),  // engine done: wakes wfi
     .irq_nm_i       (1'b0),
     .debug_req_i    (1'b0),
     .fetch_enable_i (1'b1),
@@ -232,7 +238,6 @@ module cpu_ibex (
   logic [LW-1:0] eng_len_q;
   logic          eng_done_q;
   logic [RW-1:0] eng_result_q;
-  logic          eng_flag_q;
   logic [RW-1:0] eng_res_q;
   logic          eng_cmd_wr;
 

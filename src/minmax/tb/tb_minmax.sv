@@ -130,6 +130,10 @@ module tb_minmax;
     loop_op = (op_arg == "sum") ? OP_SUM : OP_MAX;
     void'($urandom(seed));
 
+    // A falling edge, so two-state simulators also apply the asynchronous
+    // reset (ibex's privilege level resets to machine mode, not to 0).
+    rst_n      = 1'b1;
+    #1;
     rst_n      = 1'b0;
     host_start = 1'b0;
     host_op    = OP_MAX;

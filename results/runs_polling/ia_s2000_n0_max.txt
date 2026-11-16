@@ -1,0 +1,14 @@
+ia_s2000_n0 op=max: 1172 cycles of 10.00 ns, 4 scans, 293.0 cycles/scan in the window, 293.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        149  147.36mm  17.84pF   0.53pF  0.435  1251.6uW    37.5uW    99.9uW    4.070
+read request      25   26.11mm   2.91pF   0.58pF  0.209    99.2uW    18.3uW    24.0uW    0.415
+other              1    1.01mm   0.11pF   0.01pF  2.000    37.0uW     2.6uW    45.4uW    0.249
+host I/O         293   52.68mm   8.67pF   2.25pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            208  205.49mm  26.38pF   5.86pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1615.6 uW    4.734 nJ/scan
+clock tree (top)                   337.0 uW    0.987 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                25650.0 uW   75.155 nJ/scan   (annotated 64009, unannotated 71)
+TOTAL excl. SRAM                 27602.6 uW   80.876 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.524 nJ/scan
+cross-check: 1052 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

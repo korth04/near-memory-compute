@@ -5,8 +5,10 @@
 # Serves host commands forever: poll CMD until a command is pending, then
 #   use_engine = 0: reduce in software, loading each 32-bit element from the
 #                   SRAM window (two loads per 64-bit word)
-#   use_engine = 1: write the command to ENG_CMD, poll ENG_STAT until done,
-#                   read the engine's result
+#   use_engine = 1: write the command to ENG_CMD, sleep in wfi until the
+#                   engine's done flag raises fast interrupt 0 (ibex gates
+#                   the core clock meanwhile), check ENG_STAT, read the
+#                   engine's result
 # and report the 41-bit result through RES_LO / RES_HI (RES_HI completes the
 # command; in loop mode the hardware keeps it pending, so it runs again).
 #
@@ -18,6 +20,9 @@
 start:
         lui   s0, 0x20000          # MMIO base
         lui   s1, 0x10000          # SRAM window base
+        lui   t0, 0x10             # mie bit 16 = fast interrupt 0 = engine done
+        csrrw zero, mie, t0        # enabled; mstatus.MIE stays 0, so no trap:
+                                   # the interrupt only wakes wfi
 poll:
         lw    t0, 0(s0)            # CMD
         bge   t0, zero, poll       # bit 31 (pending) clear: keep polling
@@ -66,6 +71,7 @@ report:
 engine:
         sw    t0, 16(s0)           # ENG_CMD (op/base/len in CMD's layout)
 eng_wait:
+        wfi                        # sleep (core clock gated) until engine done
         lw    t2, 20(s0)           # ENG_STAT
         bge   t2, zero, eng_wait   # bit 31 (done) clear: keep polling
         lw    a2, 24(s0)           # ENG_RES

@@ -1,0 +1,14 @@
+is_s1000_n0 op=max: 18504 cycles of 10.00 ns, 4 scans, 4626.0 cycles/scan in the window, 4626.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        464   78.96mm   9.56pF   1.89pF  0.027    42.5uW     8.4uW    36.7uW    4.051
+read request      18   16.17mm   1.69pF   0.18pF  0.037    10.1uW     1.0uW     2.6uW    0.636
+host I/O         294   52.46mm   9.02pF   2.11pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    4.34mm   0.66pF   0.43pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164  130.50mm  16.46pF   2.34pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     101.3 uW    4.687 nJ/scan
+clock tree (top)                   215.6 uW    9.975 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24113.1 uW 1115.472 nJ/scan   (annotated 62544, unannotated 120)
+TOTAL excl. SRAM                 24430.1 uW 1130.135 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  845.050 nJ/scan
+cross-check: 1664 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

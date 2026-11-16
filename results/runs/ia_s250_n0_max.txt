@@ -1,0 +1,13 @@
+ia_s250_n0 op=max: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        296   34.46mm   4.85pF   1.26pF  0.434   340.6uW    88.5uW   318.5uW    2.183
+read request      18    9.76mm   1.21pF   0.19pF  0.195    42.1uW     6.2uW    13.7uW    0.181
+host I/O         293   45.41mm   7.58pF   3.18pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            164   63.21mm   7.93pF   3.28pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     809.7 uW    2.364 nJ/scan
+clock tree (top)                   213.5 uW    0.624 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                15977.0 uW   46.653 nJ/scan   (annotated 68077, unannotated 121)
+TOTAL excl. SRAM                 17000.3 uW   49.641 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1242 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

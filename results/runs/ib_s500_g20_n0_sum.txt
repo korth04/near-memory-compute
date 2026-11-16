@@ -1,0 +1,16 @@
+ib_s500_g20_n0 op=sum: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        205   18.98mm   3.42pF   0.80pF  0.299   189.0uW    37.1uW    82.6uW    0.901
+read request      18    6.79mm   0.86pF   0.33pF  0.195    27.0uW    10.9uW    13.4uW    0.150
+host I/O         298   56.90mm   9.49pF   2.12pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+result            42   21.74mm   2.90pF   0.53pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+command           19    8.27mm   1.02pF   0.15pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164   82.83mm  10.61pF   2.34pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     360.3 uW    1.052 nJ/scan
+clock tree (top)                   218.6 uW    0.638 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   12757.7 uW   37.253 nJ/scan   (annotated 62544, unannotated 120)
+block reduce_engine               3440.5 uW   10.046 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 16777.3 uW   48.990 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1131 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

@@ -1,0 +1,16 @@
+ib_s2000_g20_n0 op=max: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        205   26.19mm   4.36pF   0.80pF  0.299   186.3uW    37.2uW    82.6uW    0.894
+read request      18    9.60mm   1.24pF   0.33pF  0.195    41.1uW    10.9uW    13.8uW    0.192
+result            44   84.74mm   9.65pF   0.54pF  0.000     0.2uW     0.0uW     0.0uW    0.001
+command           19   36.78mm   4.43pF   0.15pF  0.000     0.2uW     0.0uW     0.0uW    0.001
+host I/O         297   69.57mm  10.99pF   2.12pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            246  205.78mm  26.56pF   3.14pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     372.5 uW    1.088 nJ/scan
+clock tree (top)                   420.5 uW    1.228 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   12745.3 uW   37.216 nJ/scan   (annotated 62544, unannotated 120)
+block reduce_engine               3137.3 uW    9.161 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 16675.5 uW   48.693 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1297 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

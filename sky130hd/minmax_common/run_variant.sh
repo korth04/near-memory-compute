@@ -22,6 +22,12 @@ sep=$2
 gap=${3:-20}
 [[ $gap == - ]] && gap=20
 stations=${4:-0}
+# Optional 5th argument: ORFS MAX_PLACE_STEP_COEF for this layout (default
+# unset = platform default). Only for a top level whose global placement
+# diverges (GPL-0307), e.g. ib at 250 um after the sleeping-CPU change.
+step=${5:-}
+extra=()
+[[ -n $step ]] && extra=(MAX_PLACE_STEP_COEF=$step)
 
 case $ver in
   a|is|ia) variant=${ver}_s${sep}_n${stations} ;;
@@ -34,6 +40,6 @@ log_dir=/work/logs/sky130hd/minmax_${ver}/${variant}
 mkdir -p "$log_dir"
 
 make DESIGN_CONFIG=$cfg FLOW_VARIANT=$variant \
-  MINMAX_SEPARATION=$sep MINMAX_ENGINE_GAP=$gap MINMAX_STATIONS=$stations \
+  MINMAX_SEPARATION=$sep MINMAX_ENGINE_GAP=$gap MINMAX_STATIONS=$stations "${extra[@]}" \
   > "$log_dir/run.log" 2>&1
 echo "minmax: $variant done"

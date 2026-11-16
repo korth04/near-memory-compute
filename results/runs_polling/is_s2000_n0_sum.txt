@@ -1,0 +1,15 @@
+is_s2000_n0 op=sum: 18528 cycles of 10.00 ns, 4 scans, 4632.0 cycles/scan in the window, 4632.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        356  141.13mm  17.75pF   1.30pF  0.027    78.8uW     5.8uW    24.2uW    5.039
+other              1    1.01mm   0.11pF   0.01pF  2.000    36.1uW     2.8uW    45.3uW    3.903
+read request      25   23.94mm   2.53pF   0.28pF  0.031    13.7uW     1.5uW     3.6uW    0.871
+host I/O         294   61.05mm   9.70pF   1.25pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    4.57mm   0.62pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            238  205.05mm  26.84pF   2.66pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     211.9 uW    9.814 nJ/scan
+clock tree (top)                   335.3 uW   15.530 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24913.9 uW 1154.011 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 25461.0 uW 1179.356 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  846.146 nJ/scan
+cross-check: 1612 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

@@ -1,0 +1,13 @@
+ia_s500_n0 op=sum: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        424   50.54mm   6.66pF   1.88pF  0.434   468.7uW   132.0uW   531.1uW    3.305
+read request      18   12.00mm   1.24pF   0.19pF  0.195    42.4uW     6.2uW    13.6uW    0.181
+host I/O         293   54.61mm   8.95pF   3.17pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            164   83.76mm  10.93pF   3.37pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1194.1 uW    3.487 nJ/scan
+clock tree (top)                   222.1 uW    0.648 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                16311.8 uW   47.630 nJ/scan   (annotated 68077, unannotated 121)
+TOTAL excl. SRAM                 17727.9 uW   51.766 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1498 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

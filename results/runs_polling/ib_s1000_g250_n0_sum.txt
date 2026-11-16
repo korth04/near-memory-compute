@@ -1,0 +1,16 @@
+ib_s1000_g250_n0 op=sum: 1172 cycles of 10.00 ns, 4 scans, 293.0 cycles/scan in the window, 293.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        318   29.42mm   3.96pF   1.25pF  0.346   275.8uW    68.5uW   243.0uW    1.721
+read request      18    8.85mm   0.99pF   0.34pF  0.194    30.9uW    10.9uW    13.5uW    0.162
+result            42   26.54mm   3.20pF   0.44pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+command           19   11.08mm   1.42pF   0.29pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+host I/O         297   51.92mm   9.08pF   1.28pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164  123.11mm  15.42pF   1.84pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     642.8 uW    1.884 nJ/scan
+clock tree (top)                   289.6 uW    0.848 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24023.2 uW   70.388 nJ/scan   (annotated 62708, unannotated 35)
+block reduce_engine               3435.8 uW   10.067 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 28391.4 uW   83.187 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.524 nJ/scan
+cross-check: 1355 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle
