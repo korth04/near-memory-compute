@@ -1,0 +1,16 @@
+i0_s2000: 2596 cycles of 10.00 ns, 4 FFTs, 649.0 cycles/FFT in the window, 649.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            467  436.32mm  63.23pF   6.01pF  0.354  3731.5uW   345.4uW   374.7uW   28.891
+read data        767  316.17mm  48.65pF   2.99pF  0.397  3126.7uW   191.9uW   693.3uW   26.037
+read request      24   26.68mm   3.60pF   0.38pF  0.178   106.3uW    12.0uW    16.3uW    0.874
+other              1    1.10mm   0.15pF   0.01pF  2.000    48.9uW     2.8uW    45.4uW    0.631
+host I/O         608   61.95mm  10.94pF  19.41pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0      1292  765.09mm 106.32pF  11.34pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    8695.3 uW   56.433 nJ/FFT
+clock tree (top)                   666.8 uW    4.327 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_cpu_side_i0            61692.8 uW  400.386 nJ/FFT   (annotated 157389, unannotated 220)
+block fsk_p0_station              2709.9 uW   17.587 nJ/FFT   (annotated 4438, unannotated 19)
+TOTAL excl. SRAM                 73764.7 uW  478.733 nJ/FFT
+SRAM (Liberty, fixed/edge)       35859.3 uW  232.727 nJ/FFT
+cross-check: 5176 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

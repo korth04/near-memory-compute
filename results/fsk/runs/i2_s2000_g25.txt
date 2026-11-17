@@ -1,0 +1,19 @@
+i2_s2000_g25: 2596 cycles of 10.00 ns, 4 FFTs, 649.0 cycles/FFT in the window, 649.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+multiplier       156  231.09mm  29.18pF   3.99pF  0.362  1696.7uW   236.3uW    16.4uW   12.652
+write            308  158.49mm  24.75pF   3.26pF  0.342  1328.3uW   179.6uW   409.9uW   12.447
+read data        369   43.48mm   9.25pF   1.76pF  0.394   588.6uW   112.4uW   259.3uW    6.232
+other              1    1.15mm   0.14pF   0.01pF  2.000    45.2uW     2.8uW    45.5uW    0.607
+read request      18   10.62mm   1.34pF   0.26pF  0.178    42.3uW     7.2uW    13.0uW    0.406
+command           17   28.77mm   3.62pF   0.11pF  0.000     0.1uW     0.0uW     0.0uW    0.001
+done               1    1.63mm   0.22pF   0.01pF  0.003     0.1uW     0.0uW     0.0uW    0.001
+host I/O         608  104.38mm  18.93pF   4.02pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0      1211  591.98mm  84.42pF  23.61pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    4983.8 uW   32.345 nJ/FFT
+clock tree (top)                   642.7 uW    4.171 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_near_f2                29410.7 uW  190.875 nJ/FFT   (annotated 38617, unannotated 976)
+block fsk_cpu_side_i2            37494.1 uW  243.337 nJ/FFT   (annotated 126689, unannotated 2988)
+TOTAL excl. SRAM                 72531.3 uW  470.728 nJ/FFT
+SRAM (Liberty, fixed/edge)       35859.3 uW  232.727 nJ/FFT
+cross-check: 4207 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

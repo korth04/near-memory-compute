@@ -1,0 +1,15 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,1.3033,3.2646,4.5679,2.000,2.9146,0.3501,0.4613,0.4532,0.5441,-0.1238,2,u_sram/dout1[79],u_near/sram_dout1[48],sram_dout1[48];net1984;net1983
+read_data,min,1.8373,2.9318,1.0945,2.000,2.9302,0.0017,0.4613,0.4688,0.5441,0.4504,0,u_sram/dout1[24],u_near/sram_dout1[103],sram_dout1[103]
+read_req,max,0.5381,3.6929,4.2310,0.000,3.4177,0.2752,0.5441,2.8736,0.4960,0.1650,1,u_near/sram_addr1[6],u_sram/addr1[1],sram_addr1[6];net1956
+read_req,min,2.1067,2.6507,0.5440,0.000,2.3831,0.2676,0.5441,1.8390,0.4960,-0.0520,1,u_near/sram_csb1,u_sram/csb1,sram_csb1;net1953
+write,max,0.5545,3.9448,4.4993,0.000,3.5989,0.3459,0.5441,3.0548,0.7643,0.1650,1,u_near/sram_web0,u_sram/web0,sram_web0;net1824
+write,min,1.8789,2.6912,0.8123,0.000,2.4732,0.2181,0.5441,1.9290,0.7643,-0.0520,1,u_near/sram_din0[36],u_sram/din0[91],sram_din0[36];net1895
+command,max,2.0340,2.3919,4.4259,0.000,2.3846,0.0073,0.6926,1.6920,0.5441,0.0182,0,u_cpu/eng_dst[1],u_near/dst_base[1],eng_dst[1]
+command,min,1.0458,2.2882,1.2424,0.000,2.2809,0.0073,0.6926,1.5883,0.5441,0.5983,0,u_cpu/eng_src[0],u_near/src_base[0],eng_src[0]
+done,max,1.8315,2.7670,4.5985,0.000,2.7573,0.0097,0.5441,2.2132,0.6926,-0.0059,0,u_near/done,u_cpu/eng_done,eng_done
+done,min,1.8255,2.6939,0.8684,0.000,2.6842,0.0097,0.5441,2.1401,0.6926,0.0758,0,u_near/done,u_cpu/eng_done,eng_done
+cpu_port0,max,1.2544,2.4477,3.7021,0.000,2.4419,0.0059,0.6926,1.7493,0.5441,0.7420,0,u_cpu/sram_din0[46],u_near/cpu_din0[46],cpu_din0[46]
+cpu_port0,min,1.1996,2.3142,1.1147,0.000,2.3033,0.0109,0.6926,1.6107,0.5441,0.4705,0,u_cpu/sram_web0,u_near/cpu_web0,cpu_web0
+cpu_readback,max,1.5023,2.7923,4.2946,0.000,2.7831,0.0092,0.5441,2.2390,0.6926,0.2980,0,u_near/cpu_dout0[74],u_cpu/sram_dout0[74],cpu_dout0[74]
+cpu_readback,min,1.9325,2.6375,0.7050,0.000,2.6293,0.0083,0.5441,2.0851,0.6926,-0.0876,0,u_near/cpu_dout0[23],u_cpu/sram_dout0[23],cpu_dout0[23]

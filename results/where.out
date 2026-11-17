@@ -1,0 +1,19 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+MACRO u_cpu    x    355.6..   945.9  y   1692.5..  2282.9
+MACRO u_near   x    259.9..  1041.7  y    712.6..  1494.5
+MACRO u_sram   x     79.9..  1221.6  y     60.0..   692.5
+CELL wire1836  sky130_fd_sc_hd__buf_4       x    631.6 y    701.8  status PLACED
+CELL wire1851  sky130_fd_sc_hd__buf_4       x    642.6 y    701.8  status PLACED
+CELL wire1885  sky130_fd_sc_hd__buf_4       x    645.4 y    701.8  status PLACED
+CELL wire1965  sky130_fd_sc_hd__buf_6       x    635.7 y    696.3  status PLACED
+CELL wire2065  sky130_fd_sc_hd__buf_6       x    634.3 y    701.8  status PLACED
+CELL wire2371  sky130_fd_sc_hd__buf_6       x    638.5 y    701.8  status PLACED
+CELL wire2418  sky130_fd_sc_hd__buf_6       x    631.6 y    696.3  status PLACED
+CELL wire2436  sky130_fd_sc_hd__buf_6       x    648.1 y    701.8  status PLACED
+CELL wire2263  sky130_fd_sc_hd__buf_6       x    625.6 y    699.0  status PLACED
+CELL wire2252  sky130_fd_sc_hd__buf_6       x    640.8 y    704.5  status PLACED
+CELL wire2249  sky130_fd_sc_hd__buf_6       x    640.8 y    699.0  status PLACED
+CELL wire1839  sky130_fd_sc_hd__buf_4       x    645.4 y    699.0  status PLACED

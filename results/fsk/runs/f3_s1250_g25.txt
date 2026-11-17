@@ -1,0 +1,17 @@
+f3_s1250_g25: 2544 cycles of 4.00 ns, 4 FFTs, 636.0 cycles/FFT in the window, 636.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            374  138.98mm  21.97pF   3.82pF  0.287  2987.5uW   420.9uW  1019.6uW   11.265
+read data        283   46.34mm   9.78pF   1.03pF  0.406  1592.6uW   170.4uW   385.1uW    5.465
+read request      18    9.57mm   1.29pF   0.31pF  0.181    96.5uW    20.0uW    31.8uW    0.377
+host I/O         610  182.31mm  34.84pF   2.56pF  0.000     0.2uW     0.0uW     0.0uW    0.000
+command           17    8.54mm   1.20pF   0.22pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+done               1    0.52mm   0.07pF   0.01pF  0.003     0.1uW     0.0uW     0.0uW    0.000
+cpu port 0       538  273.80mm  40.91pF   5.85pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    6724.8 uW   17.108 nJ/FFT
+clock tree (top)                   762.1 uW    1.939 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_near_f3               127630.3 uW  324.692 nJ/FFT   (annotated 79280, unannotated 3703)
+block fsk_cpu_stub                5862.5 uW   14.914 nJ/FFT   (annotated 4435, unannotated 4)
+TOTAL excl. SRAM                140979.7 uW  358.652 nJ/FFT
+SRAM (Liberty, fixed/edge)       89588.6 uW  227.913 nJ/FFT
+cross-check: 2659 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

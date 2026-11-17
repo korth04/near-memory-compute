@@ -1,0 +1,15 @@
+f0_s500: 2544 cycles of 4.00 ns, 4 FFTs, 636.0 cycles/FFT in the window, 636.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            450  209.39mm  31.17pF   4.80pF  0.360  4491.4uW   706.8uW   936.7uW   15.607
+read data        607  124.47mm  21.38pF   2.34pF  0.405  3495.9uW   383.3uW  1217.3uW   12.966
+read request      18   14.92mm   2.25pF   0.19pF  0.181   181.7uW    12.7uW    34.5uW    0.582
+host I/O         626   77.91mm  13.38pF   9.86pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0      1262  316.27mm  48.61pF  12.42pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                   11460.3 uW   29.155 nJ/FFT
+clock tree (top)                   812.8 uW    2.068 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_cpu_side_f0           124486.7 uW  316.694 nJ/FFT   (annotated 79356, unannotated 89)
+block fsk_p0_station              6920.8 uW   17.607 nJ/FFT   (annotated 4458, unannotated 16)
+TOTAL excl. SRAM                143680.5 uW  365.523 nJ/FFT
+SRAM (Liberty, fixed/edge)       89588.6 uW  227.913 nJ/FFT
+cross-check: 4784 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

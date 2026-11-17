@@ -1,0 +1,15 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,1.3090,3.7981,5.1071,2.000,3.4605,0.3376,1.0200,0.4405,1.0833,-0.1238,2,u_sram/dout1[79],u_near/sram_dout1[48],sram_dout1[48];net2288;net2287
+read_data,min,1.8394,3.4731,1.6337,2.000,3.4717,0.0014,1.0200,0.4517,1.0833,0.4504,0,u_sram/dout1[24],u_near/sram_dout1[103],sram_dout1[103]
+read_req,max,0.6238,4.2139,4.8377,0.000,3.9497,0.2642,1.0833,2.8664,1.1027,0.1650,1,u_near/sram_addr1[6],u_sram/addr1[1],sram_addr1[6];net1960
+read_req,min,2.0340,3.1848,1.1507,0.000,2.9214,0.2634,1.0833,1.8381,1.1027,-0.0520,1,u_near/sram_csb1,u_sram/csb1,sram_csb1;net1957
+write,max,0.4093,4.5316,4.9408,0.000,4.1651,0.3664,1.0833,3.0819,1.2058,0.1650,1,u_near/sram_web0,u_sram/web0,sram_web0;net1828
+write,min,1.9808,3.2346,1.2538,0.000,3.0148,0.2198,1.0833,1.9315,1.2058,-0.0520,1,u_near/sram_din0[36],u_sram/din0[91],sram_din0[36];net1899
+command,max,1.9857,2.9807,4.9664,0.000,2.3605,0.6202,0.9814,1.3791,1.0833,0.0169,1,u_cpu/eng_start,u_near/start,eng_start;net2258
+command,min,0.9559,2.7278,1.7719,0.000,2.3696,0.3582,0.9814,1.3882,1.0833,0.5887,1,u_cpu/eng_dst[7],u_near/dst_base[7],eng_dst[7];net2267
+done,max,1.4100,3.4772,4.8873,0.000,2.9564,0.5208,1.0833,1.8731,0.9814,-0.0059,1,u_near/done,u_cpu/eng_done,eng_done;net1975
+done,min,2.1948,3.3520,1.1572,0.000,2.9369,0.4151,1.0833,1.8536,0.9814,0.0758,1,u_near/done,u_cpu/eng_done,eng_done;net1975
+cpu_port0,max,1.3531,2.8882,4.2413,0.000,2.5398,0.3484,0.9814,1.5584,1.0833,0.7420,1,u_cpu/sram_din0[46],u_near/cpu_din0[46],cpu_din0[46];net2180
+cpu_port0,min,1.0852,2.7390,1.6538,0.000,2.3342,0.4047,0.9814,1.3529,1.0833,0.4705,1,u_cpu/sram_web0,u_near/cpu_web0,cpu_web0;net2120
+cpu_readback,max,0.9533,3.8085,4.7618,0.000,3.1338,0.6747,1.0833,2.0505,0.9814,0.1196,1,u_near/cpu_dout0[52],u_cpu/sram_dout0[52],cpu_dout0[52];net2028
+cpu_readback,min,2.3260,3.2538,0.9278,0.000,2.9101,0.3437,1.0833,1.8268,0.9814,-0.1536,1,u_near/cpu_dout0[82],u_cpu/sram_dout0[82],cpu_dout0[82];net1995

@@ -1,0 +1,15 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,1.3012,3.2663,4.5675,2.000,2.9079,0.3584,0.4586,0.4492,0.5437,-0.1238,2,u_sram/dout1[79],u_near/sram_dout1[48],sram_dout1[48];net2051;net2050
+read_data,min,1.8208,2.9149,1.0941,2.000,2.9134,0.0015,0.4586,0.4548,0.5437,0.4504,0,u_sram/dout1[24],u_near/sram_dout1[103],sram_dout1[103]
+read_req,max,0.5090,3.7219,4.2309,0.000,3.4149,0.3070,0.5437,2.8711,0.4959,0.1650,1,u_near/sram_addr1[6],u_sram/addr1[1],sram_addr1[6];net1957
+read_req,min,2.0967,2.6406,0.5439,0.000,2.3787,0.2618,0.5437,1.8350,0.4959,-0.0520,1,u_near/sram_csb1,u_sram/csb1,sram_csb1;net1954
+write,max,0.5085,3.9573,4.4657,0.000,3.6653,0.2919,0.5437,3.1216,0.7307,0.1650,1,u_near/sram_web0,u_sram/web0,sram_web0;net1825
+write,min,1.9170,2.6957,0.7787,0.000,2.4829,0.2128,0.5437,1.9392,0.7307,-0.0520,1,u_near/sram_din0[46],u_sram/din0[81],sram_din0[46];net1885
+command,max,1.7366,2.6892,4.4258,0.000,2.6554,0.0339,0.7279,1.9275,0.5437,0.0179,0,u_cpu/eng_dst[2],u_near/dst_base[2],eng_dst[2]
+command,min,1.1891,2.4311,1.2420,0.000,2.4114,0.0196,0.7279,1.6835,0.5437,0.5983,0,u_cpu/eng_src[0],u_near/src_base[0],eng_src[0]
+done,max,1.7088,2.9250,4.6337,0.000,2.8950,0.0300,0.5437,2.3513,0.7279,-0.0059,0,u_near/done,u_cpu/eng_done,eng_done
+done,min,1.9184,2.8221,0.9037,0.000,2.7922,0.0300,0.5437,2.2484,0.7279,0.0758,0,u_near/done,u_cpu/eng_done,eng_done
+cpu_port0,max,1.1867,2.5150,3.7017,0.000,2.2539,0.2611,0.7279,1.5260,0.5437,0.7420,1,u_cpu/sram_din0[46],u_near/cpu_din0[46],cpu_din0[46];net2012
+cpu_port0,min,1.3790,2.4933,1.1142,0.000,2.4661,0.0272,0.7279,1.7382,0.5437,0.4705,0,u_cpu/sram_web0,u_near/cpu_web0,cpu_web0
+cpu_readback,max,1.2451,3.2036,4.4487,0.000,3.1670,0.0366,0.5437,2.6232,0.7279,0.1792,0,u_near/cpu_dout0[74],u_cpu/sram_dout0[74],cpu_dout0[74]
+cpu_readback,min,2.0191,2.6933,0.6743,0.000,2.6724,0.0209,0.5437,2.1287,0.7279,-0.1536,0,u_near/cpu_dout0[82],u_cpu/sram_dout0[82],cpu_dout0[82]

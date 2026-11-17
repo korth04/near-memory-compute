@@ -1,0 +1,22 @@
+extras start Mon Nov 16 13:52:13 PST 2026
+built i3_s1250_g25 exit 0
+built i2_s1500_g25 exit 0
+built i3_s1500_g25 exit 0
+built f2_s1500_g25 exit 0
+built f3_s1250_g25 exit 0
+built f3_s1500_g25 exit 0
+extra builds done Mon Nov 16 16:15:14 PST 2026
+16:15 analyzing i2_s1500_g25
+fsk analyze: i2_s1500_g25 done
+16:25 analyzing i3_s1250_g25
+fsk analyze: i3_s1250_g25 done
+16:31 analyzing i3_s1500_g25
+fsk analyze: i3_s1500_g25 done
+16:38 analyzing f2_s1500_g25
+fsk analyze: f2_s1500_g25 done
+16:43 analyzing f3_s1250_g25
+fsk analyze: f3_s1250_g25 done
+16:47 analyzing f3_s1500_g25
+fsk analyze: f3_s1500_g25 done
+30 layouts -> nmc-study/results/fsk/summary.csv
+EXTRA25 DONE Mon Nov 16 16:51:55 PST 2026

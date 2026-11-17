@@ -1,0 +1,18 @@
+f3_s1500_g25: 2544 cycles of 4.00 ns, 4 FFTs, 636.0 cycles/FFT in the window, 636.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            462  140.09mm  22.61pF   4.64pF  0.233  3039.0uW   420.9uW  1020.4uW   11.398
+read data        283   46.45mm   9.59pF   1.03pF  0.405  1561.5uW   170.2uW   384.9uW    5.385
+other              3    4.36mm   0.58pF   0.03pF  2.000   469.1uW    26.1uW   274.9uW    1.959
+read request      18    9.58mm   1.33pF   0.31pF  0.181   101.4uW    20.0uW    31.9uW    0.390
+host I/O         610  184.92mm  34.62pF   2.79pF  0.000     0.2uW     0.0uW     0.0uW    0.001
+command           31   12.78mm   1.74pF   0.26pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+done               2    0.77mm   0.10pF   0.02pF  0.003     0.1uW     0.0uW     0.0uW    0.000
+cpu port 0       663  342.23mm  50.87pF   5.58pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    7520.8 uW   19.133 nJ/FFT
+clock tree (top)                  1241.5 uW    3.158 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_near_f3               127630.3 uW  324.692 nJ/FFT   (annotated 79280, unannotated 3703)
+block fsk_cpu_stub                5862.5 uW   14.914 nJ/FFT   (annotated 4435, unannotated 4)
+TOTAL excl. SRAM                142255.1 uW  361.897 nJ/FFT
+SRAM (Liberty, fixed/edge)       89588.6 uW  227.913 nJ/FFT
+cross-check: 3121 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

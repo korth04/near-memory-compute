@@ -1,0 +1,15 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,4.0063,6.7655,10.7718,5.000,5.9734,0.7921,0.5068,0.4666,0.6024,-0.2694,5,u_sram/dout1[119],u_near/sram_dout1[8],sram_dout1[8];net2022;net2021;net2020;net2019;net2018
+read_data,min,4.7988,5.9747,1.1759,5.000,5.9730,0.0017,0.5068,0.4662,0.6024,0.4735,0,u_sram/dout1[26],u_near/sram_dout1[101],sram_dout1[101]
+read_req,max,5.6353,4.6498,10.2851,0.000,4.3008,0.3490,0.6024,3.6984,0.5501,0.1650,1,u_near/sram_addr1[1],u_sram/addr1[6],sram_addr1[1];net1821
+read_req,min,2.7678,3.3659,0.5981,0.000,2.9336,0.4322,0.6024,2.3313,0.5501,-0.0520,1,u_near/sram_csb1,u_sram/csb1,sram_csb1;net1813
+write,max,5.6539,4.8142,10.4680,0.000,4.4701,0.3441,0.6024,3.8677,0.7330,0.1650,1,u_near/sram_wmask0[11],u_sram/wmask0[4],sram_wmask0[11];net1681
+write,min,2.0942,2.8753,0.7810,0.000,2.6524,0.2228,0.6024,2.0500,0.7330,-0.0520,1,u_near/sram_din0[73],u_sram/din0[54],sram_din0[73];net1714
+command,max,7.8746,3.0982,10.9727,0.000,3.0902,0.0079,0.8127,2.2775,0.6024,-0.4704,0,u_cpu/eng_dst[3],u_near/dst_base[3],eng_dst[3]
+command,min,1.6252,2.8586,1.2334,0.000,2.8548,0.0038,0.8127,2.0421,0.6024,0.5310,0,u_cpu/eng_start,u_near/start,eng_start
+done,max,8.6045,2.6847,11.2893,0.000,2.6798,0.0050,0.6024,2.0774,0.8127,-0.5766,0,u_near/done,u_cpu/eng_done,eng_done
+done,min,1.0736,2.6304,1.5568,0.000,2.6254,0.0050,0.6024,2.0231,0.8127,0.6441,0,u_near/done,u_cpu/eng_done,eng_done
+cpu_port0,max,6.5768,3.4624,10.0393,0.000,3.4366,0.0258,0.8127,2.6239,0.6024,0.4631,0,u_cpu/sram_din0[80],u_near/cpu_din0[80],cpu_din0[80]
+cpu_port0,min,2.0344,3.2078,1.1734,0.000,3.1841,0.0238,0.8127,2.3713,0.6024,0.4710,0,u_cpu/sram_web0,u_near/cpu_web0,cpu_web0
+cpu_readback,max,7.9633,3.0005,10.9638,0.000,2.9921,0.0084,0.6024,2.3898,0.8127,-0.2511,0,u_near/cpu_dout0[90],u_cpu/sram_dout0[90],cpu_dout0[90]
+cpu_readback,min,1.3183,2.7157,1.3974,0.000,2.7093,0.0063,0.6024,2.1070,0.8127,0.4846,0,u_near/cpu_dout0[27],u_cpu/sram_dout0[27],cpu_dout0[27]

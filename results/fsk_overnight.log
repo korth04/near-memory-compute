@@ -1,0 +1,16 @@
+start Sun Nov 15 22:11:02 PST 2026
+BUILD FAILED: i3 1000 20
+23:37 analyzing i0_s1000
+i0_s1000: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s1000_check.txt)
+BUILD FAILED: i2 1000 20
+00:44 analyzing i0_s250
+i0_s250: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s250_check.txt)
+01:27 analyzing i0_s500
+i0_s500: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s500_check.txt)
+BUILD FAILED: i2 750 20
+BUILD FAILED: i3 2000 20
+03:11 analyzing i2_s2000_g20
+i2_s2000_g20: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i2_s2000_g20_check.txt)
+03:23 analyzing i0_s2000
+i0_s2000: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s2000_check.txt)
+ALL DONE Mon Nov 16 03:27:52 PST 2026

@@ -503,9 +503,39 @@ choices and tradeoffs, and don't just produce files.
   2. net_power_data.tcl skipped the SRAM instance by its hardcoded 64x256 macro name; with the 128x256 SRAM the
      read data (dout1) was charged as a crossing net, giving an absurd ~1.8 W. Now skips any
      sky130_sram_* ref_name (also fixes minmax's script). i0_s1000 and i0_s250 were redone after this.
-- Status (2026-11-16 13:30): ibex g25 layouts built and analyzed (i2 750/1000/2000, i3 1000/2000), stub F2/F3 g25
-  rebuilds finished, their analysis and the six extra layouts (1250/1500 um) are queued. No energy comparison
-  between 25 um and 20 um layouts yet; do not quote FSK numbers from summary.csv before the queue is finished.
+- Status (2026-11-17): all queued layouts built and analyzed: 30 in results/fsk/summary.csv (F0/I0 250/500/1000/
+  2000; F2/F3 stub and ibex at gap 25 um as listed above; plus the 20 um extras). All pass GLS (19 checks), the
+  independent check_fsk.py, and the activity cross-check (mismatch 0). Figures: results/fsk/make_figs.py ->
+  results/fsk/figures/fsk_energy_vs_separation.png, fsk_saving_decomposition.png.
+- Results (energy per FFT excl. SRAM, nJ; stub 4 ns 636 cycles, ibex 10 ns 649 cycles; SRAM 227.9 stub / 232.7 ibex):
+  F0 / F2 / F3 at 1000 um 378.4 / 370.8 / 358.6, at 2000 um 393.6 / 382.8 / 361.5; I0 / I2 / I3 at 1000 um
+  461.0 / 461.1 / 416.8, at 2000 um 478.7 / 470.7 / 420.1. Top-level data wires + repeaters: F0 24.4 -> 55.2 nJ
+  (250 -> 2000 um, ~linear), F2 23.4 (1000) -> 33.7 (2000), F3 17-19 (flat; only commands cross, plus writes to din0
+  on the far edge). Blocks are the bulk (stub F0 334.3, F2 345.2, F3 339.6; ibex I0 418.0, I2 434.2, I3 395.5).
+  25 vs 20 um near gap changes totals by <= ~0.4 nJ (i2_s2000 top-level 32.3 vs 35.0 nJ: repeater count).
+  Stub savings vs F0: F3 5.2% (1000 um), 8.2% (2000 um); F2 2.0%, 2.7%; F2 is no better than F0 at 750 um.
+- CONFOUND in the ibex comparison (found 2026-11-17): blocks that contain ibex (fsk_cpu_side_i0/i2, fsk_cpu_ibex)
+  include minmax_ibex_common/ibex.mk, which sets ADDER_MAP_FILE := (empty; needed for ibex timing, see the
+  minmax cpu_side_ia failure). The engine blocks without ibex (fsk_near_f2/f3, fsk_p0_station) use the platform
+  adder mapping (fa_1/ha_1 cells). So the same engine RTL is mapped differently in I0 (adders as gates: 0 fa_1,
+  more xnor2/maj3/xor2/nand2) than in I3 (2477 fa_1 + 754 ha_1). I0 block has 34.1k combinational cells vs
+  27.6k for I3's near block + ibex block (+24%), combinational energy 101.5 vs ~78 nJ/FFT (the whole 22 nJ gap in
+  blocks; registers and clock tree are equal). Total C of the I0 block 298 pF vs 282 pF. Hence the ibex "block"
+  saving of I3 over I0 (22.5 nJ at every separation) is a synthesis difference, not distance. The distance effect
+  alone (top-level) is 21.8 nJ at 1000 um and 36 nJ at 2000 um, similar to the stub. Inferred from cell mix and
+  power totals; NOT confirmed by a controlled rerun. Fix (not done, user's call): ADDER_MAP_FILE := in all
+  ibex-era blocks (near_f2/f3, p0_station too) and rebuild i2/i3 (8 layouts, I0 unchanged), or accept and state.
+  The stub comparison is clean (all blocks platform mapping; F3 blocks +5.3 nJ over F0 from the extra boundary).
+- Crossing timing (summarize_fsk.py now also writes loop_setup_ns = FFT-loop crossings, host_setup_ns = host
+  load/read-back paths cpu_port0, cpu_readback, which are not in the FFT loop): ibex layouts: all crossing
+  setup >= +3 ns at 10 ns. Stub F3: all positive. Stub F2: loop paths positive (min +0.03 ns f2_s750_g20,
+  otherwise >= +0.20); negative only on cpu_readback (u_near/cpu_dout0 -> CPU side, the CPU reading results
+  back while the engine is idle): -0.06 (750), -0.21 (1500), -0.58 (2000 um, g25), -1.05 (2000 um, g20), a
+  one-cycle 4 ns path over the separation. Stub F0: real loop-path violations, -0.18 .. -0.37 ns: read_req
+  (u_cpu/sram_addr1 -> SRAM addr1) at 250/500/2000 um, eng_write (u_cpu/eng_wr_en -> station) at 1000/2000 um,
+  read_data -0.03 at 1000 um. Not distance driven (also at 250 um): the F0 block's outputs have ~1.7 ns clock-to-pin
+  inside a ~600 um block (see the 2026-10-27 notes). Energy is from zero-delay GLS, so unaffected, but F0 does not
+  meet 4 ns as built; F3/F2 do on the loop. Reported, not fixed.
 - A hung `openroad -exit where.tcl` container (diagnostic query on the failed i3_s1000_g20 ODB, idle 5 h) was
   killed. results/where.tcl is the query script (illegal-cell locations).
 

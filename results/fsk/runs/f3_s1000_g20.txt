@@ -1,0 +1,17 @@
+f3_s1000_g20: 2544 cycles of 4.00 ns, 4 FFTs, 636.0 cycles/FFT in the window, 636.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            308  141.08mm  22.53pF   3.02pF  0.349  3087.7uW   416.3uW   993.4uW   11.441
+read data        283   46.41mm   9.79pF   1.03pF  0.406  1593.4uW   169.7uW   381.3uW    5.455
+read request      18    9.91mm   1.45pF   0.31pF  0.181   123.8uW    20.0uW    32.1uW    0.447
+host I/O         610  182.50mm  34.76pF   2.59pF  0.000     0.2uW     0.0uW     0.0uW    0.001
+command           17    4.38mm   0.67pF   0.22pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+done               1    0.28mm   0.04pF   0.01pF  0.003     0.1uW     0.0uW     0.0uW    0.000
+cpu port 0       538  205.51mm  32.42pF   6.46pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    6818.1 uW   17.345 nJ/FFT
+clock tree (top)                   798.4 uW    2.031 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_near_f3               127630.3 uW  324.692 nJ/FFT   (annotated 79280, unannotated 3703)
+block fsk_cpu_stub                5862.5 uW   14.914 nJ/FFT   (annotated 4435, unannotated 4)
+TOTAL excl. SRAM                141109.3 uW  358.982 nJ/FFT
+SRAM (Liberty, fixed/edge)       89588.6 uW  227.913 nJ/FFT
+cross-check: 2527 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

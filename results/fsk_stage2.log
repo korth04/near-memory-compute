@@ -1,0 +1,31 @@
+stage 1 finished, stage 2 start Mon Nov 16 03:28:43 PST 2026
+03:28 re-trying analysis of i0_s1000
+i0_s1000: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s1000_check.txt)
+03:32 re-trying analysis of i0_s250
+i0_s250: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s250_check.txt)
+03:37 re-trying analysis of i0_s500
+i0_s500: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s500_check.txt)
+03:41 re-trying analysis of i2_s2000_g20
+i2_s2000_g20: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i2_s2000_g20_check.txt)
+03:45 re-trying analysis of i0_s2000
+i0_s2000: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/i0_s2000_check.txt)
+04:54 analyzing f0_s1000
+f0_s1000: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f0_s1000_check.txt)
+05:00 analyzing f3_s1000_g20
+f3_s1000_g20: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f3_s1000_g20_check.txt)
+05:35 analyzing f0_s250
+f0_s250: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f0_s250_check.txt)
+05:44 analyzing f2_s1000_g20
+f2_s1000_g20: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f2_s1000_g20_check.txt)
+06:23 analyzing f0_s500
+f0_s500: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f0_s500_check.txt)
+06:31 analyzing f2_s750_g20
+f2_s750_g20: independent FFT check FAILED (see /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/f2_s750_g20_check.txt)
+08:38 analyzing f3_s2000_g20
+fsk analyze: f3_s2000_g20 done
+08:50 analyzing f2_s2000_g20
+fsk analyze: f2_s2000_g20 done
+09:55 analyzing f0_s2000
+fsk analyze: f0_s2000 done
+12 layouts -> nmc-study/results/fsk/summary.csv
+STAGE 2 DONE Mon Nov 16 10:05:03 PST 2026

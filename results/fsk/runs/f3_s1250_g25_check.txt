@@ -1,0 +1,14 @@
+== /home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/fsk/runs/../io/f3_s1250_g25.log: 10 tests
+   test                              input  kept     peak  max err    rms  bound  in-pl  stock  result
+   impulse                          as def   yes     8192     0.00   0.00  14.14  exact  exact  ok
+   dc                               as def   yes     8192     0.00   0.00  11.66  exact  exact  ok
+   tone bin 5                       as def   yes    16001     1.04   0.12  13.94  exact  exact  ok
+   random                           random   yes    17384     2.13   0.63  17.42  exact  exact  ok
+   random, other buffers            random   yes    18491     2.39   0.66  17.43  exact  exact  ok
+   random full scale                random   yes    25490     2.23   0.64  22.21  exact  exact  ok
+   random, wrapping addresses       random   yes    17826     2.06   0.66  17.03  exact  exact  ok
+   random, in place                 random     -    15785     2.48   0.63  17.37  exact  exact  ok
+   full range (saturating)          as def   yes    46340   108.01  53.09  29.66  exact  exact  saturating (float comparison not applicable)
+   loop mode (5 FFTs)               random   yes    19208     2.60   0.66  17.21  exact  exact  ok
+
+PASS: 1 logs, 0 problems

@@ -1,0 +1,37 @@
+built i3_s2000_g25 exit 0
+built i2_s2000_g25 exit 0
+ibex 25 um builds done Mon Nov 16 11:21:40 PST 2026
+GATE ok: i3_s1000_g25 built
+GATE ok: i2_s750_g25 built
+GATE ok: i2_s1000_g25 built
+GATE ok: i3_s2000_g25 built
+GATE ok: i2_s2000_g25 built
+11:21 analyzing i3_s1000_g25
+fsk analyze: i3_s1000_g25 done
+11:26 analyzing i2_s750_g25
+fsk analyze: i2_s750_g25 done
+11:32 analyzing i2_s1000_g25
+fsk analyze: i2_s1000_g25 done
+11:37 analyzing i3_s2000_g25
+fsk analyze: i3_s2000_g25 done
+11:42 analyzing i2_s2000_g25
+fsk analyze: i2_s2000_g25 done
+19 layouts -> nmc-study/results/fsk/summary.csv
+GATE PASSED: 25 um works for all ibex F2/F3 layouts; rebuilding stub F2/F3 at 25 um
+built f2_s1000_g25 exit 0
+built f3_s1000_g25 exit 0
+built f2_s750_g25 exit 0
+built f3_s2000_g25 exit 0
+built f2_s2000_g25 exit 0
+13:30 analyzing f3_s1000_g25
+fsk analyze: f3_s1000_g25 done
+13:35 analyzing f2_s1000_g25
+fsk analyze: f2_s1000_g25 done
+13:39 analyzing f2_s750_g25
+fsk analyze: f2_s750_g25 done
+13:43 analyzing f3_s2000_g25
+fsk analyze: f3_s2000_g25 done
+13:47 analyzing f2_s2000_g25
+fsk analyze: f2_s2000_g25 done
+24 layouts -> nmc-study/results/fsk/summary.csv
+GATED25 DONE Mon Nov 16 13:51:07 PST 2026

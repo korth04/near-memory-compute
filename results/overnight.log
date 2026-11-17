@@ -1,0 +1,28 @@
+start Sat Nov 14 23:48:31 PST 2026
+minmax: ib_s1000_g20_n0 done
+minmax: ia_s1000_n0 done
+FAILED: ib 250 20 0
+minmax: ia_s250_n0 done
+minmax: ia_s500_n0 done
+minmax: ib_s500_g20_n0 done
+minmax: ia_s2000_n0 done
+minmax: ib_s2000_g20_n0 done
+minmax: ib_s1000_g250_n0 done
+minmax: ib_s1000_g500_n0 done
+minmax: ib_s1000_g750_n0 done
+minmax: is_s1000_n0 done
+ibex sweep: done
+layouts built Sun Nov 15 03:46:07 PST 2026
+minmax analyze: ia_s1000_n0 done
+minmax analyze: ib_s1000_g20_n0 done
+minmax analyze: ia_s250_n0 done
+                                                            ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/kyleo/projects/OpenROAD-flow-scripts/flow/results/sky130hd/minmax_ib/ib_s250_g20_n0/6_final.v'
+make: *** [Makefile:130: gls] Error 1
+minmax analyze: ia_s500_n0 done
+minmax analyze: ib_s500_g20_n0 done
+minmax analyze: ia_s2000_n0 done
+minmax analyze: ib_s2000_g20_n0 done
+minmax analyze: ib_s1000_g250_n0 done
+minmax analyze: ib_s1000_g500_n0 done
+minmax analyze: ib_s1000_g750_n0 done

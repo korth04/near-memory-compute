@@ -1,0 +1,18 @@
+i2_s750_g25: 2596 cycles of 10.00 ns, 4 FFTs, 649.0 cycles/FFT in the window, 649.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            308  153.73mm  23.86pF   3.24pF  0.342  1299.8uW   178.9uW   410.4uW   12.260
+read data        367   43.37mm   9.02pF   1.75pF  0.394   574.0uW   111.9uW   258.9uW    6.132
+multiplier       148   46.25mm   7.16pF   3.94pF  0.360   405.1uW   233.1uW     0.0uW    4.142
+read request      18    9.12mm   1.25pF   0.25pF  0.178    36.8uW     7.2uW    12.3uW    0.365
+command           17    7.57mm   1.24pF   0.11pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+done               1    0.39mm   0.07pF   0.01pF  0.003     0.0uW     0.0uW     0.0uW    0.000
+host I/O         608  102.62mm  18.61pF   4.03pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0      1159  239.30mm  39.92pF  23.30pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    3528.4 uW   22.899 nJ/FFT
+clock tree (top)                   365.3 uW    2.371 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_near_f2                29410.7 uW  190.875 nJ/FFT   (annotated 38617, unannotated 976)
+block fsk_cpu_side_i2            37494.1 uW  243.337 nJ/FFT   (annotated 126689, unannotated 2988)
+TOTAL excl. SRAM                 70798.5 uW  459.482 nJ/FFT
+SRAM (Liberty, fixed/edge)       35859.3 uW  232.727 nJ/FFT
+cross-check: 4081 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

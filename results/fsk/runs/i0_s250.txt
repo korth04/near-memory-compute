@@ -1,0 +1,15 @@
+i0_s250: 2596 cycles of 10.00 ns, 4 FFTs, 649.0 cycles/FFT in the window, 649.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            446  204.32mm  33.44pF   5.96pF  0.353  1900.3uW   341.8uW   356.8uW   16.867
+read data        615   94.11mm  17.71pF   2.67pF  0.396  1135.8uW   170.7uW   556.2uW   12.089
+read request      18   10.98mm   1.76pF   0.36pF  0.178    61.1uW    11.6uW    12.8uW    0.555
+host I/O         608   59.94mm  10.82pF  19.42pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0      1141  271.32mm  47.11pF  10.97pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    4547.1 uW   29.511 nJ/FFT
+clock tree (top)                   352.4 uW    2.287 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fsk_cpu_side_i0            61692.8 uW  400.386 nJ/FFT   (annotated 157389, unannotated 220)
+block fsk_p0_station              2709.9 uW   17.587 nJ/FFT   (annotated 4438, unannotated 19)
+TOTAL excl. SRAM                 69302.1 uW  449.771 nJ/FFT
+SRAM (Liberty, fixed/edge)       35859.3 uW  232.727 nJ/FFT
+cross-check: 4514 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

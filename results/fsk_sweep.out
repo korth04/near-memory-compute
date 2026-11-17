@@ -1,0 +1,10 @@
+FAILED: i3 1000 20
+fsk: i0_s1000 done
+FAILED: i2 1000 20
+fsk: i0_s250 done
+fsk: i0_s500 done
+FAILED: i2 750 20
+FAILED: i3 2000 20
+fsk: i2_s2000_g20 done
+fsk: i0_s2000 done
+fsk sweep: done
