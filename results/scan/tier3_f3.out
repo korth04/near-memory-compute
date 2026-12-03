@@ -1,0 +1,10 @@
+1 points to run (of 1), 1 at a time, 4 cores each; rough estimate 1 h, 1 GB
+preflight: 0 errors, 0 warnings
+12-03 00:30 fft_f3_s6000_g20: building f3_s6000_g20_ds1 
+12-03 00:40 fft_f3_s6000_g20: analyzing f3_s6000_g20_ds1
+12-03 00:42 fft_f3_s6000_g20: NEEDS_STATIONS TIMING_LOOP setup fails on {'command': -0.5734, 'done': -0.4871}; host paths {'cpu_port0': -1.5493, 'cpu_readback': -2.3283}
+summary_minmax.csv: 46 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 33 rows
+12-03 00:42 done: {'NEEDS_STATIONS': 1}

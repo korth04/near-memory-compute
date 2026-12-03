@@ -1,0 +1,22 @@
+5 points to run (of 5), 2 at a time, 4 cores each; rough estimate 1 h, 3 GB
+preflight: 0 errors, 0 warnings
+12-02 23:24 fft_f0st_s2000_g20_n1: building f0st_s2000_n1_ds1 
+12-02 23:24 fft_f0st_s1000_g20_n1: building f0st_s1000_n1_ds1 
+12-02 23:38 fft_f0st_s2000_g20_n1: analyzing f0st_s2000_n1_ds1
+12-02 23:43 fft_f0st_s2000_g20_n1: OK_HOSTWARN  setup WNS -0.332 on host paths only (66 endpoints; groups -)
+12-02 23:43 fft_f0st_s2000_g20_n2: building f0st_s2000_n2_ds1 
+12-02 23:44 fft_f0st_s1000_g20_n1: analyzing f0st_s1000_n1_ds1
+12-02 23:48 fft_f0st_s1000_g20_n1: OK_HOSTWARN  setup WNS -0.058 on host paths only (14 endpoints; groups -)
+12-02 23:48 fft_f0st_s3000_g20_n1: building f0st_s3000_n1_ds1 
+12-03 00:00 fft_f0st_s3000_g20_n1: analyzing f0st_s3000_n1_ds1
+12-03 00:04 fft_f0st_s3000_g20_n1: OK_HOSTWARN  setup WNS -0.691 on host paths only (68 endpoints; groups {'cpu_port0': -0.0285})
+12-03 00:04 fft_f0st_s4000_g20_n2: building f0st_s4000_n2_ds1 
+12-03 00:09 fft_f0st_s2000_g20_n2: analyzing f0st_s2000_n2_ds1
+12-03 00:15 fft_f0st_s2000_g20_n2: OK_HOSTWARN  setup WNS -0.267 on host paths only (54 endpoints; groups -)
+12-03 00:26 fft_f0st_s4000_g20_n2: analyzing f0st_s4000_n2_ds1
+12-03 00:30 fft_f0st_s4000_g20_n2: OK_HOSTWARN  setup WNS -0.752 on host paths only (110 endpoints; groups {'cpu_port0': -0.6517})
+summary_minmax.csv: 46 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 32 rows
+12-03 00:30 done: {'OK_HOSTWARN': 5}

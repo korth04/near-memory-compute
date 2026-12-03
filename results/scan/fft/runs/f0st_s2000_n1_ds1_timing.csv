@@ -1,0 +1,13 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,0.7564,4.1859,4.9423,2.000,3.3479,0.8380,0.9099,0.4380,0.9378,-0.1044,1,u_sram/dout1[8],u_cpu/sram_dout1[55],cpu_dout1[55];net1829
+read_data,min,2.5014,3.8079,1.3065,2.000,3.3478,0.4602,0.9099,0.4379,0.9378,0.2687,1,u_sram/dout1[1],u_cpu/sram_dout1[62],cpu_dout1[62];net1885
+read_req,max,0.7627,3.9630,4.7257,0.000,2.6949,1.2682,0.9378,1.7570,0.9907,0.1650,2,u_cpu/sram_addr1[1],u_sram/addr1[6],cpu_addr1[1];net2122;net2121
+read_req,min,2.4871,3.5258,1.0387,0.000,2.7128,0.8130,0.9378,1.7750,0.9907,-0.0520,2,u_cpu/sram_addr1[7],u_sram/addr1[0],cpu_addr1[7];net2110;net2109
+write,max,2.0319,2.6863,4.7182,0.000,2.4584,0.2280,0.9637,1.4946,0.9832,0.1650,1,u_p0/sram_csb0,u_sram/csb0,sram_csb0;net2034
+write,min,1.3338,2.3650,1.0312,0.000,2.1672,0.1978,0.9637,1.2034,0.9832,-0.0520,1,u_p0/sram_din0[38],u_sram/din0[25],sram_din0[38];net2002
+eng_write,max,0.7967,2.5890,3.3858,0.000,2.1264,0.4627,0.9839,1.1424,0.9637,1.4780,1,u_wst/sram_wr_en,u_p0/eng_wr_en,st_wr_en;net1755
+eng_write,min,1.6084,2.4672,0.8588,0.000,2.1213,0.3459,0.9839,1.1373,0.9637,-0.2050,1,u_wst/sram_wr_data[27],u_p0/eng_wr_data[27],st_wr_data[27];net1800
+cpu_port0,max,0.5205,4.1017,4.6222,0.000,2.9759,1.1258,0.9378,2.0380,0.9637,0.2415,1,u_cpu/cpu_din0[8],u_p0/cpu_din0[8],cpu_din0[8];net2208
+cpu_port0,min,2.1888,3.1509,0.9621,0.000,2.6888,0.4621,0.9378,1.7509,0.9637,-0.1016,1,u_cpu/cpu_web0,u_p0/cpu_web0,cpu_web0;net2206
+cpu_readback,max,1.6834,3.4066,5.0900,0.000,2.3174,1.0892,0.9637,1.3537,0.9378,-0.2522,1,u_p0/cpu_dout0[19],u_cpu/sram_dout0[19],cpu_dout0[19];net2096
+cpu_readback,min,1.4808,2.7208,1.2399,0.000,2.2424,0.4784,0.9637,1.2787,0.9378,0.2021,1,u_p0/cpu_dout0[7],u_cpu/sram_dout0[7],cpu_dout0[7];net2045

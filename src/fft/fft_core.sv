@@ -210,6 +210,27 @@ module fft_core (
   logic          rv1_q, rv_q;
   logic [WW-1:0] rd_q;
 
+  // FFT_RD_VALID: the cycle the word is on sram_rd_data.
+`ifdef FFT_RD_STATION
+  // fft_rq_station registers the read request and fft_rd_station the read
+  // data (fft_top_f0st, FFT_STATIONS=2): the word arrives two cycles later. Only
+  // the valid bit changes; the stage drain follows the writes, so each stage
+  // gets two cycles longer by itself.
+  logic          rvs1_q, rvs2_q;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      rvs1_q <= 1'b0;
+      rvs2_q <= 1'b0;
+    end else begin
+      rvs1_q <= rv1_q;
+      rvs2_q <= rvs1_q;
+    end
+  end
+`define FFT_RD_VALID rvs2_q
+`else
+`define FFT_RD_VALID rv1_q
+`endif
+
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       rv1_q <= 1'b0;
@@ -217,12 +238,13 @@ module fft_core (
       rd_q  <= '0;
     end else begin
       rv1_q <= !csb_q;
-      rv_q  <= rv1_q;
-      if (rv1_q) begin
+      rv_q  <= `FFT_RD_VALID;
+      if (`FFT_RD_VALID) begin
         rd_q <= sram_rd_data;
       end
     end
   end
+`undef FFT_RD_VALID
 
   // ---- gather: words -> butterfly operands ------------------------------------------
   logic           single;              // last stage: both operands in one word

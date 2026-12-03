@@ -1,0 +1,25 @@
+6 points to run (of 6), 1 at a time, 4 cores each; rough estimate 9 h, 12 GB
+preflight: 0 errors, 0 warnings
+12-02 20:48 minmax_is_s6000_g20: building is_s6000_n0_ds1 
+12-02 20:57 minmax_is_s6000_g20: analyzing is_s6000_n0_ds1
+12-02 21:23 minmax_is_s6000_g20: OK  
+12-02 21:24 minmax_ia_s6000_g20: building ia_s6000_n0_ds1 
+12-02 21:38 minmax_ia_s6000_g20: analyzing ia_s6000_n0_ds1
+12-02 21:40 minmax_ia_s6000_g20: OK  
+12-02 21:40 minmax_ib_s6000_g20: building ib_s6000_g20_n0_ds1 
+12-02 21:51 minmax_ib_s6000_g20: analyzing ib_s6000_g20_n0_ds1
+12-02 21:53 minmax_ib_s6000_g20: OK  
+12-02 21:53 minmax_is_s8000_g20: building is_s8000_n0_ds1 
+12-02 22:04 minmax_is_s8000_g20: analyzing is_s8000_n0_ds1
+12-02 22:35 minmax_is_s8000_g20: OK  
+12-02 22:35 minmax_ia_s8000_g20: building ia_s8000_n0_ds1 
+12-02 22:48 minmax_ia_s8000_g20: analyzing ia_s8000_n0_ds1
+12-02 22:50 minmax_ia_s8000_g20: OK  
+12-02 22:50 minmax_ib_s8000_g20: building ib_s8000_g20_n0_ds1 
+12-02 23:03 minmax_ib_s8000_g20: analyzing ib_s8000_g20_n0_ds1
+12-02 23:05 minmax_ib_s8000_g20: OK  
+summary_minmax.csv: 46 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 27 rows
+12-02 23:05 done: {'OK': 6}

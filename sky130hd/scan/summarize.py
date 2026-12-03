@@ -79,7 +79,7 @@ def series(rows, ver, op=None):
 
 # separate tables and figures: different clocks (stub 4 ns, ibex 10 ns), and the
 # software scan is ~20x the energy of the others
-VERS = {"minmax": ("a", "b"), "ibex": ("ia", "ib"), "ibex_sw": ("is",), "fft": ("f0", "f2", "f3")}
+VERS = {"minmax": ("a", "b"), "ibex": ("ia", "ib"), "ibex_sw": ("is",), "fft": ("f0", "f2", "f3", "f0st", "f3st")}
 KEYS = (("E_total_excl_sram_nJ", "total excl. SRAM"), ("E_top_data_nJ", "top-level wires + repeaters"))
 
 

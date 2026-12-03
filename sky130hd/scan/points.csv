@@ -1,6 +1,8 @@
 # Distance scan points. tier,study,ver,sep_um,gap_um,stations,reuse
 # tier 0 reproduction of existing 1000 um layouts   tier 1 interpolation, 250-2000 um
 # tier 2 3-4 mm probe                               tier 3 6-8 mm   tier 4 12-16 mm
+# tier 5 F0 with pipeline stations (stations 1: write; 2: write + read);
+#        F3 with a command station (f3st, stations column unused)
 # gap_um: near block / station above the SRAM; 'series' = SERIES_GAP in scan.py,
 # a number is a deliberate gap-sweep point. stations: starting value.
 # reuse: existing variant taken as the result (not rebuilt); polling:<v> = from
@@ -124,3 +126,10 @@ tier,study,ver,sep_um,gap_um,stations,reuse
 4,fft,f0,16000,series,0,
 4,fft,f2,16000,series,0,
 4,fft,f3,16000,series,0,
+5,fft,f0st,1000,series,1,
+5,fft,f0st,2000,series,1,
+5,fft,f0st,2000,series,2,
+5,fft,f0st,3000,series,1,
+5,fft,f0st,4000,series,2,
+5,fft,f3st,4000,series,1,
+5,fft,f3st,6000,series,1,

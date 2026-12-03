@@ -6,6 +6,8 @@
 #   make vcd TOP=fft_top_f2           Icarus simulation + VCD of the loop window
 #   make io-log TOP=fft_top_f3        Icarus simulation + I/O log (for check_fft.py)
 #   make all-tops                     lint + both simulators, every top
+#   make sim TOP=fft_top_f0st [RDST=1]  F0 with write (and read) stations
+#   make sim TOP=fft_top_f3st         F3 with a command station
 #   make rom                          regenerate ../fft_cos_rom.sv
 #   make gls TOP=fft_top_f3 VARIANT=f3_s1000_g20   gate-level sim of a layout
 #
@@ -21,7 +23,15 @@ SRC_DIR  := $(abspath ..)
 MINMAX_TB := $(abspath ../../minmax/tb)
 TOP      ?= fft_top_f0
 TOPS     := fft_top_f0 fft_top_f2 fft_top_f3
+# fft_top_f0st (F0 with pipeline stations); RDST=1 adds the read station.
+RDST     ?= 0
+ifeq ($(RDST),1)
+DEFS     := -DFFT_RD_STATION
+BUILD    := build/$(TOP)_rdst
+else
+DEFS     :=
 BUILD    := build/$(TOP)
+endif
 
 SRAM     := sky130_sram_1rw1r_64x256_8
 SRAM_V   := $(FLOW_DIR)/platforms/sky130ram/$(SRAM)/$(SRAM).v
@@ -43,7 +53,13 @@ RTL := $(SRC_DIR)/fft_pkg.sv \
        $(SRC_DIR)/fft_cpu_side_f2.sv \
        $(SRC_DIR)/fft_top_f2.sv \
        $(SRC_DIR)/fft_near_f3.sv \
-       $(SRC_DIR)/fft_top_f3.sv
+       $(SRC_DIR)/fft_top_f3.sv \
+       $(SRC_DIR)/fft_wr_station.sv \
+       $(SRC_DIR)/fft_rd_station.sv \
+       $(SRC_DIR)/fft_rq_station.sv \
+       $(SRC_DIR)/fft_top_f0st.sv \
+       $(SRC_DIR)/fft_cmd_station.sv \
+       $(SRC_DIR)/fft_top_f3st.sv
 
 TB := tb_fft.sv
 
@@ -67,18 +83,18 @@ $(BUILD)/sram_stub.sv: $(SRAM_V)
 LINT_FLAGS := --lint-only -Wall -DSYNTHESIS -Wno-DECLFILENAME -Wno-IMPORTSTAR -Wno-PINCONNECTEMPTY
 
 lint: $(BUILD)/sram_stub.sv
-	verilator $(LINT_FLAGS) --top-module $(TOP) $(RTL) $(BUILD)/sram_stub.sv
+	verilator $(LINT_FLAGS) $(DEFS) --top-module $(TOP) $(RTL) $(BUILD)/sram_stub.sv
 
 $(BUILD)/verilator/Vtb_fft: $(RTL) $(TB) $(SRAM_SIM)
 	verilator --binary --timing -j 0 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD \
-	  --top-module tb_fft +define+TOP=$(TOP) --trace -Mdir $(BUILD)/verilator $(RTL) $(SRAM_SIM) $(TB)
+	  --top-module tb_fft $(DEFS) +define+TOP=$(TOP) --trace -Mdir $(BUILD)/verilator $(RTL) $(SRAM_SIM) $(TB)
 
 sim: $(BUILD)/verilator/Vtb_fft
 	$(BUILD)/verilator/Vtb_fft
 
 $(BUILD)/tb.vvp: $(RTL) $(TB) $(SRAM_SIM)
 	@mkdir -p $(BUILD)
-	iverilog -g2012 -DTOP=$(TOP) -s tb_fft -o $@ $(RTL) $(SRAM_SIM) $(TB)
+	iverilog -g2012 -DTOP=$(TOP) $(DEFS) -s tb_fft -o $@ $(RTL) $(SRAM_SIM) $(TB)
 
 sim-iverilog: $(BUILD)/tb.vvp
 	vvp -n $<

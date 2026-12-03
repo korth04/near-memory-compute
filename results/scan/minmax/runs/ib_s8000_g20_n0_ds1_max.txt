@@ -1,0 +1,17 @@
+ib_s8000_g20_n0_ds1 op=max: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+other              4    5.94mm   0.71pF   0.12pF  2.000   229.5uW    38.5uW   179.1uW    1.305
+read data        204   15.07mm   2.72pF   0.79pF  0.298   187.7uW    37.1uW    81.9uW    0.896
+read request      18    6.79mm   0.83pF   0.33pF  0.195    24.5uW    10.9uW    13.4uW    0.143
+result           192  337.06mm  44.19pF   1.52pF  0.000     1.2uW     0.0uW     0.1uW    0.004
+command           82  150.92mm  17.68pF   0.69pF  0.000     1.0uW     0.0uW     0.1uW    0.004
+host I/O         499   55.30mm   9.12pF   2.52pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            410  698.48mm  88.52pF   4.70pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     805.3 uW    2.352 nJ/scan
+clock tree (top)                   928.3 uW    2.711 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   12745.3 uW   37.216 nJ/scan   (annotated 62544, unannotated 120)
+block reduce_engine               3137.3 uW    9.161 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 17616.2 uW   51.439 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 2457 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

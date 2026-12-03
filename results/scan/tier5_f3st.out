@@ -1,0 +1,13 @@
+2 points to run (of 2), 2 at a time, 4 cores each; rough estimate 1 h, 2 GB
+preflight: 0 errors, 0 warnings
+12-03 00:46 fft_f3st_s6000_g20: building f3st_s6000_g20_ds1 
+12-03 00:46 fft_f3st_s4000_g20: building f3st_s4000_g20_ds1 
+12-03 00:57 fft_f3st_s4000_g20: analyzing f3st_s4000_g20_ds1
+12-03 01:00 fft_f3st_s6000_g20: analyzing f3st_s6000_g20_ds1
+12-03 01:00 fft_f3st_s4000_g20: OK_HOSTWARN  setup WNS -0.304 on host paths only (48 endpoints; groups {'cpu_readback': -0.304})
+12-03 01:03 fft_f3st_s6000_g20: OK_HOSTWARN  setup WNS -1.226 on host paths only (130 endpoints; groups {'cpu_port0': -0.2312, 'cpu_readback': -1.2261})
+summary_minmax.csv: 46 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 35 rows
+12-03 01:03 done: {'OK_HOSTWARN': 2}

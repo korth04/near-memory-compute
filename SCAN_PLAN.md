@@ -4,7 +4,10 @@ Status 2026-12-02: approved by the user with two changes (20 um gap everywhere
 and existing layouts reused; ibex min/max IS, IA, IB included). Tiers 0 and 1
 approved to run, then check in. Later the same day the user asked to queue
 tier 2 behind them (`sky130hd/scan/run_after.sh`). Tiers 0-2 finished
-2026-12-02 18:44 (section 11); tiers 3-4 not approved. Progress: `scan.py status`.
+2026-12-02 18:44 (section 11). Tier 3 for ibex (section 12) and pipeline
+stations for F0 and F3 (tier 5, section 13) finished 2026-12-03 01:03, all
+passing. The rest of tiers 3-4 (4 ns designs at 6 mm and beyond, apart from
+F3 at 6000 um) is not approved. Progress: `scan.py status`.
 
 ## 1. Goal
 
@@ -200,3 +203,89 @@ Energy excl. SRAM (nJ per scan / FFT), saving against the CPU-side version:
 
 \* F0 misses loop timing: energy only. A has its capture register from 2000 um.
 
+
+## 12. Tier 3, ibex only (2026-12-02/03)
+
+The user approved ibex IS/IA/IB at 6000 and 8000 um (10 ns has room; the 4 ns
+designs need stations first). All 6 built on the first attempt and are `OK`;
+the thinnest loop margin is IS read data at 8000 um, +1.24 ns.
+
+| Energy excl. SRAM (nJ / scan, max) | 4000 um | 6000 um | 8000 um |
+|---|---|---|---|
+| IA (engine on the CPU side) | 58.69 | 64.33 | 71.93 |
+| IB (engine next to the SRAM) | 49.11 | 50.64 | 51.44 |
+| IB saving | 16% | 21% | 28% |
+| IS (software) | 1178.9 | 1213.8 | 1257.9 |
+
+IS's top-level wires grow from 14 to 55 nJ (4 to 8 mm), small next to its
+~1150 nJ of software work.
+
+## 13. Pipeline stations (tier 5, 2026-12-02/03)
+
+The user approved station RTL for F0 (option 3) and F3 at 6000 um (option 2).
+Rule as before: distance costs register stages, each configuration gets the
+fewest that meet the loop paths. A station is a small hardened block on the
+crossing; the default RTL (every earlier layout) is unchanged: preflight
+compares the default-preprocessed source (`verilator -E`) with `main`.
+
+RTL (`src/fft`), all lint clean, 19/19 checks in Verilator and Icarus,
+`check_fft.py` bit-identical to F0/F3, no same-cycle read/write of one address:
+- `fft_wr_station` (u_wst): engine write register, half way along the write path.
+- `fft_rq_station` (u_rqs, beside u_wst) and `fft_rd_station` (u_rst, at the
+  SRAM's read port): read request and read data registers; `fft_core` takes
+  the read data two cycles later under `FFT_RD_STATION`. 1162 cycles per FFT.
+- `fft_top_f0st` = F0 + u_wst (stations=1) or + all three (stations=2;
+  config `FFT_STATIONS`). 1146 cycles per FFT with 1.
+- `fft_cmd_station` (u_cst) / `fft_top_f3st` = F3 + one register on
+  start/src/dst and one on done, half way between the CPU side and the
+  engine block. 1148 cycles per FFT.
+
+Getting the small blocks through ORFS (trial layouts at 4000 um, not in the
+series): port buffers on every pin (ORFS `buffer_ports`) about double a tiny
+block's area, so the stations use CORE_UTILIZATION 25 (read station failed
+detailed placement at 95% fill); the request station at a square shape was
+too narrow for the met4 straps (PDN-0185), hence aspect 0.5. The read
+request first sat at the SRAM end of the read station (-0.22 ns: the CPU side's
+~1.7 ns clock-to-pin plus 4 mm), so it got its own station half way.
+
+F0 with stations (energy per FFT excl. SRAM, nJ; all `OK_HOSTWARN`: only host
+load/read-back paths miss, as in every earlier F0 layout):
+
+| Separation | F0 (no stations) | F0st | stations | cycles | thinnest loop slack (ns) |
+|---|---|---|---|---|---|
+| 1000 um | 359.3 | 369.1 | write | 1146 | +1.03 read data |
+| 2000 um | 380.1 | 392.2 | write | 1146 | +0.76 read data/request |
+| 2000 um | 380.1 | 407.2 | write + read | 1162 | +0.67 read request (station) |
+| 3000 um | 402.2* | 413.4 | write | 1146 | +0.06 read data |
+| 4000 um | 427.7* | 450.2 | write + read | 1162 | +0.28 engine write |
+
+\* misses loop timing without stations (energy only).
+
+Cost of a station: the write station block is +10.7 nJ per FFT (registers
+clocked every cycle; 73 flops plus port buffers), the read pair another
++9.9 nJ, and 16 more cycles per FFT add +2.9 nJ of SRAM energy (fixed energy
+per clock edge). Top-level wires move by at most 3 nJ either way. So against
+F3 at 4000 um (353.5 nJ) the met-timing F0 costs 450.2 nJ: F3 saves 21.5%,
+compared with 17% against the F0 that misses timing.
+
+F3 with the command station (`f3st`, 1148 cycles per FFT, both `OK_HOSTWARN`):
+
+| Separation | F3 | F3st | loop slack, CPU half / engine half (ns) |
+|---|---|---|---|
+| 4000 um | 353.5 | 355.9 | command +1.31 / +2.13, done +2.08 / +1.04 |
+| 6000 um | 358.6* | 360.4 | command +0.53 / +1.85, done +1.24 / +1.09 |
+
+\* F3 at 6000 um without the station: command -0.57 ns, done -0.49 ns.
+
+The station costs +1.7 nJ per FFT in block energy (18 flops, port buffers,
+clock pins) plus 0.4 nJ of SRAM energy for 2 more cycles. At 6000 um the host
+read-back path misses by 1.23 ns (host I/O, accepted as before). The thinnest
+loop margin in the series is F3st at 4000 um on the SRAM write (+0.004 ns,
+near block to din0 over the macro; F3 at 4000 um had +0.17 ns there): met, but
+placement noise. There is no met-timing F0 at 6000 um to compare with (F0
+would need more stations).
+
+Fits in `trends.txt`: the F0ST line mixes 1 and 2 stations (hence its 10.9 nJ
+residual); read the table instead. F3ST has 2 points, no fit. Still at
+`NEEDS_STATIONS` with no station counterpart at that distance: F0 1750 um
+(the 2000 um F0st point covers that range).

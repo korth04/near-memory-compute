@@ -22,12 +22,12 @@ proc group_index { identity } {
   set pin [lindex [split $identity /] end]
   regsub {\[[0-9]+\]$} $pin {} pin
   switch -regexp -- $pin {
-    {^sram_dout1$}                                    { return 0 }
-    {^(sram_addr1|sram_csb1)$}                        { return 1 }
-    {^(eng_start|eng_src|eng_dst|start|src_base|dst_base)$} { return 2 }
-    {^(eng_done|done)$}                               { return 3 }
+    {^(sram_dout1|sram_rd_data|cpu_rd_data)$}         { return 0 }
+    {^(sram_addr1|sram_csb1|cpu_rd_csb|cpu_rd_addr)$} { return 1 }
+    {^(eng_start|eng_src|eng_dst|start|src_base|dst_base|sram_start|sram_src|sram_dst)$} { return 2 }
+    {^(eng_done|done|sram_done)$}                     { return 3 }
     {^(sram_dout0|cpu_dout0|cpu_csb0|cpu_web0|cpu_wmask0|cpu_addr0|cpu_din0)$} { return 6 }
-    {^(sram_csb0|sram_web0|sram_wmask0|sram_addr0|sram_din0|eng_wr_en|eng_wr_addr|eng_wr_data)$} { return 4 }
+    {^(sram_csb0|sram_web0|sram_wmask0|sram_addr0|sram_din0|eng_wr_en|eng_wr_addr|eng_wr_data|sram_wr_en|sram_wr_addr|sram_wr_data)$} { return 4 }
     {^mul_}                                           { return 5 }
   }
   return -1

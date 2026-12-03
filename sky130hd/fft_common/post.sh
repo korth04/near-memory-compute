@@ -22,18 +22,26 @@ gls=/work/nmc-study/src/fft/tb/build/gls/${variant}
 
 # Block (module) -> instance name at the top level.
 declare -A inst=([fft_cpu_side_f0]=u_cpu [fft_p0_station]=u_p0 [fft_near_f2]=u_near
-                 [fft_cpu_side_f2]=u_cpu [fft_near_f3]=u_near [fft_cpu_stub]=u_cpu)
+                 [fft_cpu_side_f2]=u_cpu [fft_near_f3]=u_near [fft_cpu_stub]=u_cpu
+                 [fft_wr_station]=u_wst [fft_rd_station]=u_rst [fft_rq_station]=u_rqs
+                 [fft_cmd_station]=u_cst)
 case $ver in
   f0) blocks="fft_cpu_side_f0 fft_p0_station" ;;
+  f0st) blocks="fft_cpu_side_f0 fft_p0_station fft_wr_station"      # variant ..._n<stations>
+        stations=1
+        if [[ $variant =~ _n([0-9]+) ]]; then stations=${BASH_REMATCH[1]}; fi
+        [ "$stations" = 2 ] && blocks="$blocks fft_rd_station fft_rq_station"
+        export FFT_STATIONS=$stations ;;
   f2) blocks="fft_near_f2 fft_cpu_side_f2" ;;
   f3) blocks="fft_near_f3 fft_cpu_stub" ;;
-  *) echo "usage: $0 <f0|f2|f3> <variant>" >&2; exit 1 ;;
+  f3st) blocks="fft_near_f3 fft_cpu_stub fft_cmd_station" ;;
+  *) echo "usage: $0 <f0|f0st|f2|f3|f3st> <variant>" >&2; exit 1 ;;
 esac
 
 run() {  # <config> <script> <log stem> [VAR=value ...]
   local cfg=$1 script=$2 stem=$3
   shift 3
-  make DESIGN_CONFIG=$cfg FLOW_VARIANT=$variant RUN_SCRIPT=$script RUN_LOG_NAME_STEM=$stem "$@" run > /dev/null
+  make DESIGN_CONFIG=$cfg FLOW_VARIANT=$variant ${FFT_STATIONS:+FFT_STATIONS=$FFT_STATIONS} RUN_SCRIPT=$script RUN_LOG_NAME_STEM=$stem "$@" run > /dev/null
 }
 
 run $top_cfg $mm/net_power_data.tcl net_power_data NMC_BLOCK_CELLS="$blocks"

@@ -1569,6 +1569,314 @@
    "class": "",
    "detail": "setup WNS -0.404 on host paths only (44 endpoints; groups {'cpu_readback': -0.4037})",
    "extra": []
+  },
+  "minmax_is_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "is_s6000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.2
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s6000_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s6000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 14.1
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s6000_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s6000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.8
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s6000_g20_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s8000_g20": {
+   "attempts": [
+    {
+     "variant": "is_s8000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.9
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s8000_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 8000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s8000_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s8000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 12.4
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s8000_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 8000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s8000_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s8000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 12.4
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s8000_g20_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 8000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f0st_s1000_g20_n1": {
+   "attempts": [
+    {
+     "variant": "f0st_s1000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 19.1
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s1000_n1_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.058 on host paths only (14 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0st_s2000_g20_n1": {
+   "attempts": [
+    {
+     "variant": "f0st_s2000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 13.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s2000_n1_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.332 on host paths only (66 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0st_s2000_g20_n2": {
+   "attempts": [
+    {
+     "variant": "f0st_s2000_n2_ds1",
+     "gap": 20,
+     "stations": 2,
+     "extra": [],
+     "minutes": 26.4
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s2000_n2_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 2,
+   "class": "",
+   "detail": "setup WNS -0.267 on host paths only (54 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0st_s3000_g20_n1": {
+   "attempts": [
+    {
+     "variant": "f0st_s3000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 11.7
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s3000_n1_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.691 on host paths only (68 endpoints; groups {'cpu_port0': -0.0285})",
+   "extra": []
+  },
+  "fft_f0st_s4000_g20_n2": {
+   "attempts": [
+    {
+     "variant": "f0st_s4000_n2_ds1",
+     "gap": 20,
+     "stations": 2,
+     "extra": [],
+     "minutes": 22.1
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s4000_n2_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 2,
+   "class": "",
+   "detail": "setup WNS -0.752 on host paths only (110 endpoints; groups {'cpu_port0': -0.6517})",
+   "extra": []
+  },
+  "fft_f3_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s6000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.4
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "f3_s6000_g20_ds1",
+   "tier": 3,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'command': -0.5734, 'done': -0.4871}; host paths {'cpu_port0': -1.5493, 'cpu_readback': -2.3283}",
+   "extra": []
+  },
+  "fft_f3st_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "f3st_s6000_g20_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 14.5
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f3st_s6000_g20_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f3st",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -1.226 on host paths only (130 endpoints; groups {'cpu_port0': -0.2312, 'cpu_readback': -1.2261})",
+   "extra": []
+  },
+  "fft_f3st_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "f3st_s4000_g20_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 10.9
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f3st_s4000_g20_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f3st",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.304 on host paths only (48 endpoints; groups {'cpu_readback': -0.304})",
+   "extra": []
   }
  }
 }

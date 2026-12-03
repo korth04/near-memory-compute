@@ -17,7 +17,8 @@ case $study in
   minmax) nick=minmax_$ver
           vars=(MINMAX_SEPARATION=$sep MINMAX_ENGINE_GAP=$gap MINMAX_STATIONS=$stations) ;;
   fft)    nick=fft_$ver
-          vars=(FFT_SEPARATION=$sep FFT_NEAR_GAP=$gap) ;;
+          vars=(FFT_SEPARATION=$sep FFT_NEAR_GAP=$gap)
+          if [ "$ver" = f0st ]; then vars+=(FFT_STATIONS=$stations); fi ;;
   *) echo "run_layout.sh: unknown study $study" >&2; exit 2 ;;
 esac
 

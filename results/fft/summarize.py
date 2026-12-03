@@ -32,7 +32,7 @@ VER_LABEL = {"f0": "F0: all logic on CPU side (A)",
              "f2": "F2: add/sub near memory, multiplier far",
              "f3": "F3: whole engine near memory (B)"}
 CPU_BLOCKS = {"fft_cpu_side_f0", "fft_cpu_side_f2", "fft_cpu_stub"}
-NEAR_BLOCKS = {"fft_p0_station", "fft_near_f2", "fft_near_f3"}
+NEAR_BLOCKS = {"fft_p0_station", "fft_near_f2", "fft_near_f3", "fft_wr_station", "fft_rd_station", "fft_rq_station", "fft_cmd_station"}
 GROUPS = ["read data", "read request", "write", "multiplier", "command", "done", "cpu port 0", "host I/O", "other"]
 INK, MUTED, GRID = "#1f2328", "#59636e", "#d8dee4"
 
@@ -87,7 +87,7 @@ def row(d):
         k = g.replace(" ", "_").replace("/", "")
         r[f"E_{k}_nJ"] = round(group_energy(d, g), 4)
         r[f"len_{k}_mm"] = round(d["groups"].get(g, {}).get("length_um", 0.0) / 1e3, 3)
-    for g in ("read_data", "read_req", "write", "eng_write", "mul_out", "mul_back", "command", "done",
+    for g in ("read_data", "read_data_st", "read_req", "read_req_st", "write", "eng_write", "mul_out", "mul_back", "command", "command_st", "done", "done_st",
               "cpu_port0", "cpu_readback"):
         r[f"slack_{g}_ns"] = timing(d, g)
     r["wns_setup_ns"] = top.get("timing__setup__ws")

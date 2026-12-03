@@ -1,0 +1,19 @@
+f0st_s4000_n2_ds1: 4648 cycles of 4.00 ns, 4 FFTs, 1162.0 cycles/FFT in the window, 1162.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            456  350.52mm  50.14pF   3.67pF  0.397  8266.0uW   598.4uW  1360.3uW   47.525
+read data        332  284.06mm  41.08pF   2.32pF  0.441  7323.7uW   413.0uW  1320.7uW   42.099
+read request      45   44.33mm   5.11pF   0.57pF  0.196   415.8uW    43.2uW    81.0uW    2.509
+other              1    1.46mm   0.16pF   0.01pF  2.000   132.5uW     6.4uW   113.3uW    1.172
+host I/O         496   31.15mm   4.59pF   5.55pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       777  641.21mm  90.07pF   9.48pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                   20074.2 uW   93.305 nJ/FFT
+clock tree (top)                  1860.2 uW    8.646 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_f0            66417.1 uW  308.707 nJ/FFT   (annotated 41038, unannotated 246)
+block fft_p0_station              4114.0 uW   19.122 nJ/FFT   (annotated 2352, unannotated 0)
+block fft_wr_station              2317.5 uW   10.772 nJ/FFT   (annotated 768, unannotated 0)
+block fft_rd_station              1870.5 uW    8.694 nJ/FFT   (annotated 609, unannotated 0)
+block fft_rq_station               200.1 uW    0.930 nJ/FFT   (annotated 94, unannotated 0)
+TOTAL excl. SRAM                 96853.7 uW  450.176 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  212.127 nJ/FFT
+cross-check: 3462 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

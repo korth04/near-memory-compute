@@ -46,29 +46,33 @@ DUT = mm.DUT
 VDD = mm.VDD
 
 BLOCKS = {"f0": ["fft_cpu_side_f0", "fft_p0_station"],
+          "f0st": ["fft_cpu_side_f0", "fft_p0_station", "fft_wr_station"],   # + read station: _n2
           "f2": ["fft_near_f2", "fft_cpu_side_f2"],
-          "f3": ["fft_near_f3", "fft_cpu_stub"]}
+          "f3": ["fft_near_f3", "fft_cpu_stub"],
+          "f3st": ["fft_near_f3", "fft_cpu_stub", "fft_cmd_station"]}
 
 
 def group_of(identity):
     """Functional group of a top-level net, from the block pin (or top-level
     port) it was traced to (same groups as layout_image.tcl)."""
     pin = re.sub(r"\[\d+\]$", "", identity.split("/")[-1])
-    if pin == "sram_dout1":
+    if pin in ("sram_dout1", "sram_rd_data", "cpu_rd_data"):      # incl. fft_rd_station
         return "read data"
-    if pin in ("sram_addr1", "sram_csb1"):
+    if pin in ("sram_addr1", "sram_csb1", "cpu_rd_csb", "cpu_rd_addr"):
         return "read request"
     if pin in ("sram_dout0", "cpu_dout0", "cpu_csb0", "cpu_web0", "cpu_wmask0",
                "cpu_addr0", "cpu_din0"):
         return "cpu port 0"
     if pin in ("sram_csb0", "sram_web0", "sram_wmask0", "sram_addr0", "sram_din0",
-               "eng_wr_en", "eng_wr_addr", "eng_wr_data"):
+               "eng_wr_en", "eng_wr_addr", "eng_wr_data",
+               "sram_wr_en", "sram_wr_addr", "sram_wr_data"):             # fft_wr_station out
         return "write"
     if pin.startswith("mul_"):
         return "multiplier"
-    if pin in ("eng_start", "eng_src", "eng_dst", "start", "src_base", "dst_base"):
+    if pin in ("eng_start", "eng_src", "eng_dst", "start", "src_base", "dst_base",
+               "sram_start", "sram_src", "sram_dst"):                     # fft_cmd_station out
         return "command"
-    if pin in ("eng_done", "done"):
+    if pin in ("eng_done", "done", "sram_done"):
         return "done"
     if pin.startswith("host_") or pin == "rst_n":
         return "host I/O"
@@ -77,7 +81,7 @@ def group_of(identity):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("ver", choices=["f0", "f2", "f3"])
+    ap.add_argument("ver", choices=["f0", "f0st", "f2", "f3", "f3st"])
     ap.add_argument("variant")
     ap.add_argument("--json")
     args = ap.parse_args()
@@ -133,7 +137,8 @@ def main():
 
     fin = mm.finish_report(f"{res}/top_power_default.rpt")
     blocks = {}
-    for b in BLOCKS[args.ver]:
+    names = BLOCKS[args.ver] + (["fft_rd_station", "fft_rq_station"] if args.ver == "f0st" and "_n2" in args.variant else [])
+    for b in names:
         p = f"logs/sky130hd/{nick}_{b}/{args.variant}/power.log"
         if not os.path.exists(p):
             sys.exit(f"missing block power log {p} (run post.sh)")

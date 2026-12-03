@@ -1,0 +1,15 @@
+is_s6000_n0_ds1 op=max: 18504 cycles of 10.00 ns, 4 scans, 4626.0 cycles/scan in the window, 4626.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+other              5    6.01mm   0.67pF   0.17pF  2.000   215.7uW    55.1uW   210.3uW   22.253
+read data        402  398.94mm  48.51pF   1.57pF  0.027   215.6uW     7.0uW    31.8uW   11.769
+read request      35   59.93mm   6.22pF   0.32pF  0.038    39.0uW     1.9uW     6.3uW    2.187
+host I/O         397   50.74mm   9.08pF   1.46pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    0.19mm   0.02pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            319  534.21mm  67.17pF   2.82pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     782.7 uW   36.209 nJ/scan
+clock tree (top)                   786.9 uW   36.404 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24668.9 uW 1141.184 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 26238.6 uW 1213.798 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  845.050 nJ/scan
+cross-check: 2100 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

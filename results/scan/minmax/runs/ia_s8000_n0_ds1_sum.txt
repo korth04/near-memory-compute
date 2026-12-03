@@ -1,0 +1,14 @@
+ia_s8000_n0_ds1 op=sum: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        420  530.69mm  66.92pF   3.78pF  0.434  4715.8uW   265.9uW  1227.1uW   18.129
+other              8   11.52mm   1.29pF   0.16pF  2.000   417.9uW    50.8uW   330.0uW    2.332
+read request      46   79.36mm   8.19pF   0.44pF  0.191   257.5uW    13.9uW    55.1uW    0.953
+host I/O         551   45.74mm   7.76pF   3.60pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            410  698.37mm  89.47pF   5.73pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    7334.1 uW   21.415 nJ/scan
+clock tree (top)                  1322.0 uW    3.860 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                16311.8 uW   47.630 nJ/scan   (annotated 68077, unannotated 121)
+TOTAL excl. SRAM                 24967.9 uW   72.906 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 2570 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

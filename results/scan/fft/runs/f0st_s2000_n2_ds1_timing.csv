@@ -1,0 +1,17 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,0.7836,3.8036,4.5872,2.000,3.2683,0.5353,0.8717,0.3966,0.8951,0.2079,3,u_sram/dout1[1],u_rst/sram_rd_data[62],sram_dout1[62];net2076;net2075;net2074
+read_data,min,2.4359,3.3124,0.8766,2.000,3.3118,0.0006,0.8717,0.4401,0.8951,-0.1186,0,u_sram/dout1[29],u_rst/sram_rd_data[34],sram_dout1[34]
+read_req,max,1.6409,3.0247,4.6656,0.000,2.6357,0.3891,0.9160,1.7196,0.9306,0.1650,1,u_rqs/sram_addr1[3],u_sram/addr1[4],sram_addr1[3];net1703
+read_req,min,1.5942,2.5728,0.9786,0.000,2.1857,0.3871,0.9160,1.2697,0.9306,-0.0520,1,u_rqs/sram_addr1[7],u_sram/addr1[0],sram_addr1[7];net1699
+write,max,1.7450,2.9491,4.6941,0.000,2.5969,0.3522,0.9417,1.6552,0.9591,0.1650,1,u_p0/sram_din0[62],u_sram/din0[1],sram_din0[62];net1721
+write,min,1.3677,2.3749,1.0071,0.000,2.1635,0.2113,0.9417,1.2218,0.9591,-0.0520,1,u_p0/sram_din0[34],u_sram/din0[29],sram_din0[34];net1752
+eng_write,max,0.8202,2.5435,3.3637,0.000,2.2449,0.2987,0.8750,1.3699,0.9417,1.4780,1,u_wst/sram_wr_en,u_p0/eng_wr_en,st_wr_en;net1497
+eng_write,min,1.7002,2.4661,0.7658,0.000,2.1170,0.3490,0.8750,1.2421,0.9417,-0.2759,1,u_wst/sram_wr_data[22],u_p0/eng_wr_data[22],st_wr_data[22];net1547
+read_data_st,max,1.9415,3.1763,5.1178,0.000,2.2188,0.9575,0.8951,1.3237,0.9849,-0.2329,1,u_rst/cpu_rd_data[24],u_cpu/sram_dout1[24],cpu_dout1[24];net1681
+read_data_st,min,1.3200,2.6238,1.3038,0.000,2.0671,0.5567,0.8951,1.1719,0.9849,0.2189,1,u_rst/cpu_rd_data[18],u_cpu/sram_dout1[18],cpu_dout1[18];net1688
+read_req_st,max,0.6716,3.8762,4.5478,0.000,3.3840,0.4922,0.9849,2.3991,0.9160,0.2682,1,u_cpu/sram_csb1,u_rqs/cpu_rd_csb,cpu_csb1;net1853
+read_req_st,min,2.7396,3.5907,0.8510,0.000,3.0859,0.5047,0.9849,2.1010,0.9160,-0.1650,1,u_cpu/sram_csb1,u_rqs/cpu_rd_csb,cpu_csb1;net1853
+cpu_port0,max,0.1872,4.4351,4.6223,0.000,3.3669,1.0682,0.9849,2.3820,0.9417,0.2194,1,u_cpu/cpu_din0[5],u_p0/cpu_din0[5],cpu_din0[5];net1952
+cpu_port0,min,2.4493,3.3893,0.9401,0.000,2.8501,0.5393,0.9849,1.8651,0.9417,-0.1016,1,u_cpu/cpu_web0,u_p0/cpu_web0,cpu_web0;net1943
+cpu_readback,max,1.2684,3.4884,4.7568,0.000,2.7403,0.7481,0.9417,1.7986,0.9849,0.1281,1,u_p0/cpu_dout0[42],u_cpu/sram_dout0[42],cpu_dout0[42];net1816
+cpu_readback,min,1.6638,2.9754,1.3116,0.000,2.4343,0.5411,0.9417,1.4926,0.9849,0.2267,1,u_p0/cpu_dout0[1],u_cpu/sram_dout0[1],cpu_dout0[1];net1841

@@ -25,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections import Counter
@@ -37,7 +38,7 @@ import failsafe
 TAG = "ds1"          # series name, in every new variant; bump if blocks or gap change
 SERIES_GAP = 20      # um, near block / station above the SRAM (as the existing layouts)
 IMAGE_ID = "8fd11bc91927"   # openroad/orfs:latest used by the study
-TIMEOUT = {0: "3h", 1: "3h", 2: "5h", 3: "10h", 4: "18h"}
+TIMEOUT = {0: "3h", 1: "3h", 2: "5h", 3: "10h", 4: "18h", 5: "5h"}   # 5: station series
 MIN_FREE_GB = 30     # never launch with less than this free (WSL disk or C:)
 
 HERE = Path(__file__).resolve().parent
@@ -59,22 +60,28 @@ BLOCKS = {
                "ia": {"cpu_side_ia": "ia_s1000_n0"},
                "ib": {"cpu_ibex": "ib_s1000_g20_n0", "reduce_engine": "ib_s1000_g20_n0"}},
     "fft": {"f0": {"fft_cpu_side_f0": "f0_s1000", "fft_p0_station": "f0_s1000"},
+            # F0 with pipeline stations: F0's blocks copied (the CPU side only
+            # without the read station, which changes it); None = ORFS builds it
+            "f0st": {"fft_cpu_side_f0": "f0:f0_s1000", "fft_p0_station": "f0:f0_s1000",
+                     "fft_wr_station": None, "fft_rd_station": None, "fft_rq_station": None},
             "f2": {"fft_near_f2": "f2_s1000_g20", "fft_cpu_side_f2": "f2_s1000_g20"},
-            "f3": {"fft_near_f3": "f3_s1000_g20", "fft_cpu_stub": "f3_s1000_g20"}},
+            "f3": {"fft_near_f3": "f3_s1000_g20", "fft_cpu_stub": "f3_s1000_g20"},
+            # F3 with a command station: F3's blocks copied
+            "f3st": {"fft_near_f3": "f3:f3_s1000_g20", "fft_cpu_stub": "f3:f3_s1000_g20", "fft_cmd_station": None}},
 }
 # Block that sits in the gap above the SRAM, and its height (um) from the
 # existing layouts. IS / IA have none without the capture register.
 GAP_BLOCK = {("minmax", "a"): ("rd_capture", 58.6), ("minmax", "b"): ("reduce_engine", 202.6),
              ("minmax", "ib"): ("reduce_engine", 202.6),
-             ("fft", "f0"): ("fft_p0_station", 63.6), ("fft", "f2"): ("fft_near_f2", 381.3),
-             ("fft", "f3"): ("fft_near_f3", 558.5)}
+             ("fft", "f0"): ("fft_p0_station", 63.6), ("fft", "f0st"): ("fft_p0_station", 63.6), ("fft", "f2"): ("fft_near_f2", 381.3),
+             ("fft", "f3"): ("fft_near_f3", 558.5), ("fft", "f3st"): ("fft_near_f3", 558.5)}
 # A reproduction must land this close to the existing layout (relative).
 REPRO_TOL = {"total_excl_sram": 0.005, "top_data": 0.03}
 # Crossing interfaces (timing.tcl group names). LOOP: used every cycle of the
 # measured kernel, must meet timing. HOST: input load / result read-back,
 # reported but accepted, as in the existing results.
 LOOP_GROUPS = {"minmax": {"read_data", "read_data_cap", "read_req", "command", "result"},
-               "fft": {"read_data", "read_req", "write", "eng_write", "mul_out", "mul_back", "command", "done"}}
+               "fft": {"read_data", "read_data_st", "read_req", "read_req_st", "write", "eng_write", "mul_out", "mul_back", "command", "command_st", "done", "done_st"}}
 HOST_GROUPS = {"minmax": {"write"}, "fft": {"cpu_port0", "cpu_readback"}}
 
 DONE = {"OK", "OK_HOSTWARN", "NEEDS_STATIONS"}   # not rebuilt
@@ -102,6 +109,8 @@ class Point:
         self.gap = int(r["gap_um"]) if self.sweep_gap else SERIES_GAP
         self.stations = int(r["stations"])
         self.id = f"{self.study}_{self.ver}_s{self.sep}_g{self.gap}"
+        if self.ver == "f0st":                        # 2000 um is built with 1 and with 2
+            self.id += f"_n{self.stations}"
         how, _, ref = (r["reuse"] or "").rpartition(":")
         self.repro = ref if how == "repro" else ""
         self.reuse = "" if self.repro else ref
@@ -128,7 +137,12 @@ class Point:
                 base += f"_g{gap}"
             base += f"_n{stations}"
         else:
-            base = f"f0_s{self.sep}" if self.ver == "f0" else f"{self.ver}_s{self.sep}_g{gap}"
+            if self.ver == "f0":
+                base = f"f0_s{self.sep}"
+            elif self.ver == "f0st":
+                base = f"f0st_s{self.sep}_n{stations}"
+            else:
+                base = f"{self.ver}_s{self.sep}_g{gap}"
         v = f"{base}_{TAG}"
         if probe:
             v += f"_probe{gap}"
@@ -240,10 +254,21 @@ def block_dirs(study, ver, block, variant):
     return {s: FLOW / s / "sky130hd" / f"{study}_{ver}_{block}" / variant for s in SUB}
 
 
+def copied_blocks(p, stations):
+    """(block, (source version, source variant)) for the blocks this point copies."""
+    for b, src in BLOCKS[p.study][p.ver].items():
+        if src is None:                                   # new block, ORFS hardens it
+            continue
+        if (b, stations) == ("rd_capture", 0) or (p.ver, b, stations) == ("f0st", "fft_cpu_side_f0", 2):
+            continue                                      # not used / differs with this setting
+        ver, _, variant = src.rpartition(":")
+        yield b, (ver or p.ver, variant)
+
+
 def missing_blocks(p, stations):
     out = []
-    for b, src in BLOCKS[p.study][p.ver].items():
-        res = block_dirs(p.study, p.ver, b, src)["results"]
+    for b, src in copied_blocks(p, stations):
+        res = block_dirs(p.study, src[0], b, src[1])["results"]
         need = [f"{b}.lef", f"{b}_typ.lib", "6_final.v", "6_final.gds", "6_final.odb", "6_final.spef"]
         out += [str(res / f) for f in need if not (res / f).exists()]
     return out
@@ -251,10 +276,8 @@ def missing_blocks(p, stations):
 
 def seed_blocks(p, variant, stations):
     """Copy the existing blocks to this variant (ORFS then treats them as built)."""
-    for b, source in BLOCKS[p.study][p.ver].items():
-        if b == "rd_capture" and stations == 0:
-            continue
-        src, dst = block_dirs(p.study, p.ver, b, source), block_dirs(p.study, p.ver, b, variant)
+    for b, (ver, source) in copied_blocks(p, stations):
+        src, dst = block_dirs(p.study, ver, b, source), block_dirs(p.study, p.ver, b, variant)
         for s in SUB:
             if src[s].is_dir():
                 # copy2 keeps timestamps; block intermediates (1_*..5_*) aren't
@@ -303,6 +326,7 @@ def analysis_jsons(p, variant):
 def violating_endpoints(p, variant, stations):
     cmd = ["util/docker_shell", "make", f"DESIGN_CONFIG=/work/nmc-study/sky130hd/{p.nick}/config.mk",
            f"FLOW_VARIANT={variant}", f"MINMAX_STATIONS={stations}",
+           *([f"FFT_STATIONS={stations}"] if p.ver == "f0st" else []),
            "RUN_SCRIPT=/work/nmc-study/sky130hd/fft_common/violators.tcl", "RUN_LOG_NAME_STEM=violators", "run"]
     if sh(cmd, OUT / "logs" / f"{variant}_violators.out", stagger=True) != 0:
         return None
@@ -555,6 +579,24 @@ def estimate(points, jobs, do_prune):
     return mins / 60, gb
 
 
+def same_default_source(path):
+    """True if a changed .sv file preprocesses (no defines) to the same code as
+    on main, i.e. the change is all inside `ifdef or comments."""
+    def code(text):
+        with tempfile.NamedTemporaryFile("w", suffix=".sv") as fh:
+            fh.write(text)
+            fh.flush()
+            r = subprocess.run(["verilator", "-E", "-P", fh.name], capture_output=True, text=True)
+        if r.returncode:
+            return None
+        return " ".join(re.sub(r"//[^\n]*|/\*.*?\*/", " ", r.stdout, flags=re.S).split())
+    old = subprocess.run(["git", "-C", str(STUDY), "show", f"main:{path}"], capture_output=True, text=True)
+    if old.returncode or not (STUDY / path).exists():
+        return False
+    a = code(old.stdout)
+    return a is not None and a == code((STUDY / path).read_text())
+
+
 def preflight(points, jobs, do_prune):
     errs, warns = [], []
     if shutil.which("docker") is None or subprocess.run(["docker", "info"], capture_output=True).returncode:
@@ -590,10 +632,12 @@ def preflight(points, jobs, do_prune):
     need = jobs * max((2.0 * max(1.0, p.scale()) for p in points), default=0)
     if avail < need:
         warns.append(f"memory: {avail:.1f} GB available, rough need {need:.1f} GB with {jobs} jobs")
-    changed = subprocess.run(["git", "-C", str(STUDY), "diff", "--name-only", "main", "--", "src", ":(glob)sky130hd/*/config.mk",
+    changed = subprocess.run(["git", "-C", str(STUDY), "diff", "--name-only", "--diff-filter=a", "main", "--", "src",
+                              ":(exclude)src/*/tb/*", ":(glob)sky130hd/*/config.mk",
                               ":(glob)sky130hd/*/*/config.mk", ":(glob)sky130hd/**/macros.tcl",
                               ":(glob)sky130hd/*_common/*.mk", ":(glob)sky130hd/*_common/*.sdc",
                               ":(glob)sky130hd/*_common/*pdn.tcl"], capture_output=True, text=True).stdout.split()
+    changed = [f for f in changed if not (f.endswith(".sv") and same_default_source(f))]
     if changed:
         errs.append(f"layout inputs differ from main, new points couldn't join the existing ones: {changed}")
     branch = subprocess.run(["git", "-C", str(STUDY), "branch", "--show-current"],
@@ -653,7 +697,7 @@ def main():
         record_reused(points)
     todo = pending(points, args.retry_failed)
     jobs = args.jobs
-    if any(p.tier >= 3 for p in todo):
+    if any(p.tier in (3, 4) for p in todo):
         jobs = 1                                     # large dies: one at a time
     hours, gb = estimate(todo, jobs, do_prune)
     print(f"{len(todo)} points to run (of {len(points)}), {jobs} at a time, {args.cores} cores each; "
@@ -664,7 +708,7 @@ def main():
                   f"limit {TIMEOUT[p.tier]}")
         preflight(todo, jobs, do_prune)
         return 0
-    if any(p.tier >= 3 for p in todo) and not args.allow_unstationed:
+    if any(p.tier in (3, 4) for p in todo) and not args.allow_unstationed:
         sys.exit("tiers 3-4 need pipeline stations (not written yet, see SCAN_PLAN.md); "
                  "--allow-unstationed runs them anyway for an energy-only look")
     pilot_in_run = [p for p in todo if p.tier == 0]

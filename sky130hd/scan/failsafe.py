@@ -25,6 +25,9 @@ PATTERNS = [
     ("CONGESTION", r"GRT-0116|GRT-0118|GRT-0119", "global route congestion"),
     ("ROUTE", r"ERROR DRT-\d{4}", "detailed route failed"),
     ("CRASH", r"Signal 11 received|Segmentation fault", "tool crash"),
+    # last: a hardened block's abstract target failed (its own log says why)
+    ("BLOCK_BUILD", r"results/sky130hd/[^/\s]+/[^/\s]+/[^/\s]+_typ\.lib\] Error",
+     "a hardened block failed to build (see that block's logs)"),
 ]
 
 
@@ -87,5 +90,6 @@ def next_action(cls, history):
         "CONGESTION": "routing congestion: needs a look at the congestion map",
         "ROUTE": "detailed route: needs a look",
         "TIMEOUT": "wall-time limit: raise it in scan.py or investigate a hang",
+        "BLOCK_BUILD": "block build failed: look at the block's logs (e.g. its size or shape)",
     }
     return ("stop", reasons.get(cls, "no automatic rule for " + cls))
