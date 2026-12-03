@@ -1,0 +1,15 @@
+is_s4000_n0_ds1 op=max: 18504 cycles of 10.00 ns, 4 scans, 4626.0 cycles/scan in the window, 4626.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        305  270.00mm  34.32pF   0.93pF  0.027   152.8uW     4.1uW    17.3uW    8.060
+other              1    1.48mm   0.17pF   0.01pF  2.000    54.6uW     2.8uW    45.3uW    4.754
+read request      36   41.98mm   4.35pF   0.26pF  0.037    26.0uW     1.6uW     4.2uW    1.471
+host I/O         295   50.92mm   8.97pF   1.26pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    0.19mm   0.03pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            326  369.41mm  47.93pF   2.28pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     308.8 uW   14.285 nJ/scan
+clock tree (top)                   506.0 uW   23.408 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24668.9 uW 1141.184 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 25483.7 uW 1178.878 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  845.050 nJ/scan
+cross-check: 1710 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

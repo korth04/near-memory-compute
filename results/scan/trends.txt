@@ -1,0 +1,20 @@
+Linear fit of energy vs separation (met-timing points only, series gap).
+A max residual that is large next to slope x range means the trend isn't a straight line.
+
+minmax A   total excl. SRAM                3.284 nJ/mm  +   13.477 nJ   max residual 1.186  (10 points, 250-4000 um)
+minmax A   top-level wires + repeaters     2.371 nJ/mm  +    1.329 nJ   max residual 0.672  (10 points, 250-4000 um)
+minmax B   total excl. SRAM                0.311 nJ/mm  +   13.345 nJ   max residual 0.476  (10 points, 250-4000 um)
+minmax B   top-level wires + repeaters     0.085 nJ/mm  +    1.077 nJ   max residual 0.081  (10 points, 250-4000 um)
+ibex_sw IS  total excl. SRAM                7.281 nJ/mm  + 1150.188 nJ   max residual 3.979  (10 points, 250-4000 um)
+ibex_sw IS  top-level wires + repeaters     3.555 nJ/mm  +    1.062 nJ   max residual 2.257  (10 points, 250-4000 um)
+ibex IA  total excl. SRAM                2.315 nJ/mm  +   48.715 nJ   max residual 0.931  (10 points, 250-4000 um)
+ibex IA  top-level wires + repeaters     2.092 nJ/mm  +    1.591 nJ   max residual 0.884  (10 points, 250-4000 um)
+ibex IB  total excl. SRAM                0.365 nJ/mm  +   47.868 nJ   max residual 0.432  (10 points, 250-4000 um)
+ibex IB  top-level wires + repeaters     0.101 nJ/mm  +    0.968 nJ   max residual 0.083  (10 points, 250-4000 um)
+fft F0  total excl. SRAM               19.394 nJ/mm  +  341.694 nJ   max residual 3.902  (7 points, 250-2000 um)
+fft F0  top-level wires + repeaters    17.593 nJ/mm  +   11.792 nJ   max residual 3.915  (7 points, 250-2000 um)
+fft F0  not in the fit: 1750 (NEEDS_STATIONS), 3000 (NEEDS_STATIONS), 4000 (NEEDS_STATIONS)
+fft F2  total excl. SRAM               12.395 nJ/mm  +  345.759 nJ   max residual 2.530  (9 points, 500-4000 um)
+fft F2  top-level wires + repeaters    11.169 nJ/mm  +    8.067 nJ   max residual 3.009  (9 points, 500-4000 um)
+fft F3  total excl. SRAM                1.827 nJ/mm  +  347.028 nJ   max residual 1.206  (8 points, 750-4000 um)
+fft F3  top-level wires + repeaters     0.448 nJ/mm  +   13.676 nJ   max residual 1.346  (8 points, 750-4000 um)

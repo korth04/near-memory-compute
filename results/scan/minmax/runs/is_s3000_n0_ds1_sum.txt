@@ -1,0 +1,15 @@
+is_s3000_n0_ds1 op=sum: 18528 cycles of 10.00 ns, 4 scans, 4632.0 cycles/scan in the window, 4632.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        397  205.22mm  25.97pF   1.63pF  0.027   115.2uW     7.2uW    31.9uW    7.150
+other              1    1.24mm   0.15pF   0.01pF  2.000    49.6uW     2.6uW    45.3uW    4.517
+read request      27   32.98mm   3.38pF   0.24pF  0.037    19.3uW     1.4uW     3.4uW    1.115
+host I/O         294   51.17mm   9.29pF   1.23pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    0.22mm   0.03pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            246  287.33mm  35.69pF   2.06pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     276.0 uW   12.782 nJ/scan
+clock tree (top)                   415.8 uW   19.260 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24913.9 uW 1154.011 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 25605.6 uW 1186.054 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  846.146 nJ/scan
+cross-check: 1714 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

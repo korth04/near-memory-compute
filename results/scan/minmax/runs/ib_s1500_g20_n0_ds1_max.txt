@@ -1,0 +1,16 @@
+ib_s1500_g20_n0_ds1 op=max: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        205   14.96mm   2.75pF   0.80pF  0.299   191.1uW    37.1uW    82.6uW    0.908
+read request      18    6.83mm   1.08pF   0.33pF  0.195    35.6uW    11.0uW    13.6uW    0.176
+result            42   63.75mm   7.40pF   0.53pF  0.000     0.2uW     0.0uW     0.0uW    0.001
+command           19   27.28mm   3.03pF   0.15pF  0.000     0.2uW     0.0uW     0.0uW    0.000
+host I/O         298   48.81mm   8.73pF   2.14pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            245  164.74mm  20.59pF   3.12pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                     371.4 uW    1.085 nJ/scan
+clock tree (top)                   289.7 uW    0.846 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   12745.3 uW   37.216 nJ/scan   (annotated 62544, unannotated 120)
+block reduce_engine               3137.3 uW    9.161 nJ/scan   (annotated 6648, unannotated 0)
+TOTAL excl. SRAM                 16543.7 uW   48.308 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 1293 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

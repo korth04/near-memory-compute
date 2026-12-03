@@ -1,0 +1,16 @@
+b_s1500_g20_n0_ds1 op=sum: 1052 cycles of 4.00 ns, 4 scans, 263.0 cycles/scan in the window, 263.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        129   20.60mm   3.50pF   0.40pF  0.481   686.8uW    78.7uW   191.2uW    1.006
+read request      18    8.69mm   1.16pF   0.16pF  0.216   106.2uW    13.6uW    38.8uW    0.167
+command           38   28.46mm   3.75pF   0.16pF  0.000     0.7uW     0.0uW     0.0uW    0.001
+result            84   63.03mm   8.94pF   0.41pF  0.000     0.7uW     0.0uW     0.0uW    0.001
+host I/O         294   50.00mm   7.74pF   1.06pF  0.000     0.2uW     0.0uW     0.1uW    0.000
+write            246  181.31mm  24.65pF   1.82pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1117.1 uW    1.175 nJ/scan
+clock tree (top)                   637.9 uW    0.671 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_stub                    3255.6 uW    3.425 nJ/scan   (annotated 2172, unannotated 0)
+block reduce_engine               8861.9 uW    9.323 nJ/scan   (annotated 6748, unannotated 0)
+TOTAL excl. SRAM                 13872.4 uW   14.594 nJ/scan
+SRAM (Liberty, fixed/edge)       45638.4 uW   48.012 nJ/scan
+cross-check: 1257 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

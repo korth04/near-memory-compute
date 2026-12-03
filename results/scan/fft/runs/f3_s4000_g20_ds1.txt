@@ -1,0 +1,18 @@
+f3_s4000_g20_ds1: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            246   71.53mm  10.41pF   2.25pF  0.250  1216.7uW   178.0uW   384.2uW    8.154
+read data        158   19.93mm   4.07pF   0.68pF  0.446   732.2uW   122.3uW   229.2uW    4.968
+other              1    1.37mm   0.16pF   0.01pF  2.000   128.5uW     6.4uW   113.3uW    1.138
+read request      18    9.52mm   1.52pF   0.21pF  0.199   124.4uW    15.4uW    36.8uW    0.810
+done               3    3.64mm   0.37pF   0.04pF  0.002     0.3uW     0.0uW     0.1uW    0.002
+command           51   62.97mm   8.02pF   0.47pF  0.000     0.3uW     0.0uW     0.0uW    0.002
+host I/O         357   93.44mm  14.52pF   1.36pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       698  546.97mm  76.50pF   4.78pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    3288.2 uW   15.073 nJ/FFT
+clock tree (top)                  1414.2 uW    6.483 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f3                68703.5 uW  314.937 nJ/FFT   (annotated 40655, unannotated 782)
+block fft_cpu_stub                3702.7 uW   16.973 nJ/FFT   (annotated 2497, unannotated 3)
+TOTAL excl. SRAM                 77108.5 uW  353.465 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 2513 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

@@ -19,7 +19,8 @@ top_cfg=/work/nmc-study/sky130hd/minmax_${ver}/config.mk
 gls=/work/nmc-study/src/minmax/tb/build/gls/${variant}
 # The station count changes BLOCKS (which abstract Liberty files are read),
 # so it must match the flow run; it is encoded in the variant name.
-stations=${variant##*_n}
+[[ $variant =~ _n([0-9]+) ]] || { echo "post.sh: no _n<stations> in $variant" >&2; exit 1; }
+stations=${BASH_REMATCH[1]}
 
 # Block (module) -> instance name at the top level.
 declare -A inst=([cpu_side_a]=u_cpu [cpu_stub]=u_cpu [reduce_engine]=u_eng [rd_capture]=u_cap

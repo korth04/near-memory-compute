@@ -1,0 +1,18 @@
+f2_s1250_g20_ds1: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            164   60.04mm   9.71pF   1.31pF  0.376  1397.2uW   182.1uW   389.3uW    9.024
+multiplier       150   70.36mm   9.50pF   0.78pF  0.410  1580.7uW   129.5uW   198.0uW    8.747
+read data        126   16.00mm   3.08pF   0.45pF  0.445   555.4uW    81.4uW   144.7uW    3.582
+read request      18    7.61mm   1.05pF   0.17pF  0.199    83.2uW    13.3uW    35.2uW    0.603
+done               2    0.96mm   0.13pF   0.01pF  0.002     0.1uW     0.0uW     0.0uW    0.001
+command           34   15.73mm   1.98pF   0.12pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+host I/O         337   39.52mm   5.14pF   1.54pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       420  187.43mm  26.52pF   8.88pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    4790.1 uW   21.958 nJ/FFT
+clock tree (top)                   734.8 uW    3.368 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f2                37855.0 uW  173.527 nJ/FFT   (annotated 20776, unannotated 368)
+block fft_cpu_side_f2            35388.1 uW  162.219 nJ/FFT   (annotated 24017, unannotated 240)
+TOTAL excl. SRAM                 78767.9 uW  361.072 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 1876 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

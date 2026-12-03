@@ -1,0 +1,14 @@
+is_s1250_n0_ds1 op=sum: 18528 cycles of 10.00 ns, 4 scans, 4632.0 cycles/scan in the window, 4632.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        228   94.21mm  11.77pF   0.76pF  0.027    52.4uW     3.4uW    12.0uW    3.143
+read request      18   17.24mm   1.75pF   0.21pF  0.037     9.6uW     1.3uW     2.6uW    0.624
+host I/O         294   51.00mm   8.88pF   1.26pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    0.13mm   0.02pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164  143.62mm  18.44pF   1.84pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                      81.3 uW    3.767 nJ/scan
+clock tree (top)                   246.7 uW   11.428 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24913.9 uW 1154.011 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 25241.9 uW 1169.206 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  846.146 nJ/scan
+cross-check: 1192 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

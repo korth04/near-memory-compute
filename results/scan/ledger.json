@@ -1,0 +1,1574 @@
+{
+ "tag": "ds1",
+ "series_gap": 20,
+ "points": {
+  "minmax_a_s250_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "a_s250_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_a_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "a_s500_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_a_s1000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s1000_n0",
+   "detail": "existing layout: setup WNS -0.00528311, loop groups met",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_a_s2000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s2000_n1",
+   "detail": "existing layout: setup WNS -0.0190594, loop groups met",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 1,
+   "reused": true
+  },
+  "minmax_b_s250_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s250_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s500_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s1000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s1000_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s2000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "b_s2000_g20_n0",
+   "detail": "existing layout: setup WNS -0.0143812, loop groups met",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_is_s250_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "is_s250_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_is_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "is_s500_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_is_s1000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "is_s1000_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_is_s2000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "is_s2000_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ia_s250_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ia_s250_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ia_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ia_s500_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ia_s1000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ia_s1000_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ia_s2000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ia_s2000_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s250_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s250_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s500_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s1000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s1000_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s2000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s2000_g20_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f0_s250_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s250",
+   "detail": "existing layout: setup WNS -0.0927392, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f0_s500_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s500",
+   "detail": "existing layout: setup WNS -0.0708964, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f0_s1000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s1000",
+   "detail": "existing layout: setup WNS -0.0867741, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f0_s2000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s2000",
+   "detail": "existing layout: setup WNS -0.392725, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f2_s500_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "f2_s500_g20",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f2_s1000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "f2_s1000_g20",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f2_s2000_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "f2_s2000_g20",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f3_s750_g20": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "f3_s750_g20",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f3_s1000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f3_s1000_g20",
+   "detail": "existing layout: setup WNS -0.170556, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "fft_f3_s2000_g20": {
+   "attempts": [],
+   "status": "OK_HOSTWARN",
+   "variant": "f3_s2000_g20",
+   "detail": "existing layout: setup WNS -0.0102363, loop groups met",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s1000_g250": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s1000_g250_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1000,
+   "gap": 250,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s1000_g500": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s1000_g500_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1000,
+   "gap": 500,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_b_s1000_g750": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "b_s1000_g750_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1000,
+   "gap": 750,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s1000_g250": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s1000_g250_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1000,
+   "gap": 250,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s1000_g500": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s1000_g500_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1000,
+   "gap": 500,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_ib_s1000_g750": {
+   "attempts": [],
+   "status": "OK",
+   "variant": "ib_s1000_g750_n0",
+   "detail": "existing layout",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1000,
+   "gap": 750,
+   "stations": 0,
+   "reused": true
+  },
+  "minmax_a_s1000_g20_repro": {
+   "attempts": [
+    {
+     "variant": "a_s1000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.0
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s1000_n0_ds1",
+   "tier": 0,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.005 on host paths only (1 endpoints; groups -)",
+   "extra": []
+  },
+  "minmax_ib_s1000_g20_repro": {
+   "attempts": [
+    {
+     "variant": "ib_s1000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.9
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s1000_g20_n0_ds1",
+   "tier": 0,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f0_s1000_g20_repro": {
+   "attempts": [
+    {
+     "variant": "f0_s1000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.0
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s1000_ds1",
+   "tier": 0,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.087 on host paths only (19 endpoints; groups -)",
+   "extra": []
+  },
+  "minmax_a_s750_g20": {
+   "attempts": [
+    {
+     "variant": "a_s750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 3.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.041 on host paths only (2 endpoints; groups -)",
+   "extra": []
+  },
+  "minmax_a_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "a_s1250_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 3.4
+    }
+   ],
+   "status": "OK",
+   "variant": "a_s1250_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_a_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "a_s1500_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.8
+    }
+   ],
+   "status": "OK",
+   "variant": "a_s1500_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_a_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "a_s1750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.1
+    }
+   ],
+   "status": "OK",
+   "variant": "a_s1750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_b_s750_g20": {
+   "attempts": [
+    {
+     "variant": "b_s750_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.4
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s750_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_b_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "b_s1250_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.5
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s1250_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_b_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "b_s1500_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.9
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s1500_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_b_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "b_s1750_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.2
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s1750_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s750_g20": {
+   "attempts": [
+    {
+     "variant": "is_s750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 5.4
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "is_s1250_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.2
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s1250_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "is_s1500_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.1
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s1500_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "is_s1750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.6
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s1750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s750_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 3.6
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s1250_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.4
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s1250_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s1500_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.8
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s1500_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s1750_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.0
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s1750_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s750_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s750_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.7
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s750_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s1250_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.8
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s1250_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s1500_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.7
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s1500_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s1750_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 4.9
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s1750_g20_n0_ds1",
+   "tier": 1,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f0_s750_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s750_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 11.9
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s750_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.055 on host paths only (10 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s1250_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.5
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s1250_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.202 on host paths only (48 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s1500_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 15.1
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0_s1500_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.158 on host paths only (49 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f0_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s1750_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 15.3
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "f0_s1750_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'eng_write': -0.1465}; host paths ok",
+   "extra": []
+  },
+  "fft_f2_s750_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.5
+    }
+   ],
+   "status": "OK",
+   "variant": "f2_s750_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f2_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s1250_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 5.9
+    }
+   ],
+   "status": "OK",
+   "variant": "f2_s1250_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f2_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s1500_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 11.7
+    }
+   ],
+   "status": "OK",
+   "variant": "f2_s1500_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f2_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s1750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.9
+    }
+   ],
+   "status": "OK",
+   "variant": "f2_s1750_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f3_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s1250_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.9
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f3_s1250_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.144 on host paths only (5 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_f3_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s1500_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 20.4
+    }
+   ],
+   "status": "OK",
+   "variant": "f3_s1500_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f3_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s1750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 16.5
+    }
+   ],
+   "status": "OK",
+   "variant": "f3_s1750_g20_ds1",
+   "tier": 1,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_a_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "a_s3000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 5.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s3000_n1_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.232 on host paths only (8 endpoints; groups {'write': -0.0865})",
+   "extra": []
+  },
+  "minmax_b_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "b_s3000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.1
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s3000_g20_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "is_s3000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.1
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s3000_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s3000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.0
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s3000_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s3000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.3
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s3000_g20_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f0_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s3000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 11.8
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "f0_s3000_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'eng_write': -0.1983}; host paths ok",
+   "extra": []
+  },
+  "fft_f2_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s3000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 5.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f2_s3000_g20_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.064 on host paths only (14 endpoints; groups {'cpu_readback': -0.0626})",
+   "extra": []
+  },
+  "fft_f3_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s3000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f3_s3000_g20_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.161 on host paths only (17 endpoints; groups {'cpu_readback': -0.1157})",
+   "extra": []
+  },
+  "minmax_a_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "a_s4000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 5.3
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "a_s4000_n1_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.241 on host paths only (7 endpoints; groups {'write': -0.1123})",
+   "extra": []
+  },
+  "minmax_b_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "b_s4000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.6
+    }
+   ],
+   "status": "OK",
+   "variant": "b_s4000_g20_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_is_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "is_s4000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.4
+    }
+   ],
+   "status": "OK",
+   "variant": "is_s4000_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "is",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ia_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "ia_s4000_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.8
+    }
+   ],
+   "status": "OK",
+   "variant": "ia_s4000_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "ia",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "minmax_ib_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "ib_s4000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.2
+    }
+   ],
+   "status": "OK",
+   "variant": "ib_s4000_g20_n0_ds1",
+   "tier": 2,
+   "study": "minmax",
+   "ver": "ib",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_f0_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "f0_s4000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 12.1
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "f0_s4000_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f0",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'read_data': -0.2539, 'eng_write': -0.8148}; host paths {'cpu_port0': -0.3486}",
+   "extra": []
+  },
+  "fft_f2_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "f2_s4000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.6
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f2_s4000_g20_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f2",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -1.240 on host paths only (127 endpoints; groups {'cpu_port0': -1.2399, 'cpu_readback': -1.117})",
+   "extra": []
+  },
+  "fft_f3_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "f3_s4000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.6
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f3_s4000_g20_ds1",
+   "tier": 2,
+   "study": "fft",
+   "ver": "f3",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "setup WNS -0.404 on host paths only (44 endpoints; groups {'cpu_readback': -0.4037})",
+   "extra": []
+  }
+ }
+}

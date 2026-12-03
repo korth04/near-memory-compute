@@ -15,7 +15,8 @@ ver=$1
 variant=$2
 flow=$(pwd)
 here=$(dirname "$(readlink -f "$0")")
-out=$flow/nmc-study/results/runs
+# NMC_OUT (absolute path) redirects the outputs (the distance scan).
+out=${NMC_OUT:-$flow/nmc-study/results/runs}
 mkdir -p "$out"
 
 for op in max sum; do

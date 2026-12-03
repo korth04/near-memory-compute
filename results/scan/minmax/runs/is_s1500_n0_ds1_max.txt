@@ -1,0 +1,14 @@
+is_s1500_n0_ds1 op=max: 18504 cycles of 10.00 ns, 4 scans, 4626.0 cycles/scan in the window, 4626.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        186  109.27mm  13.73pF   0.68pF  0.027    61.0uW     3.0uW    10.0uW    3.427
+read request      18   19.49mm   2.07pF   0.21pF  0.037    11.4uW     1.3uW     2.7uW    0.710
+host I/O         294   51.16mm   9.07pF   1.27pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+result            42    0.17mm   0.02pF   0.33pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+write            164  164.19mm  21.35pF   1.84pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                      89.4 uW    4.137 nJ/scan
+clock tree (top)                   255.3 uW   11.808 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_ibex                   24668.9 uW 1141.184 nJ/scan   (annotated 62708, unannotated 35)
+TOTAL excl. SRAM                 25013.6 uW 1157.130 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW  845.050 nJ/scan
+cross-check: 1108 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

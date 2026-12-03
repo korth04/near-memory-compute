@@ -54,7 +54,8 @@ proc is_buffer_inst { inst } {
 # RTL identity of a net: a hardened-block pin on it, else search forward
 # through buffers, else backward through buffers, else a top-level port.
 proc net_identity { net { depth 0 } { dir both } } {
-  if { $depth > 64 } { return "" }
+  # (repeater chains grow with distance: 64 was enough up to 2 mm only)
+  if { $depth > 512 } { return "" }
   set port ""
   foreach pin [get_pins -quiet -of_objects $net] {
     if { [is_block_pin $pin] } { return [get_full_name $pin] }

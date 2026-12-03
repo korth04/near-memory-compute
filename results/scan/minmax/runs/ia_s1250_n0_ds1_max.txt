@@ -1,0 +1,13 @@
+ia_s1250_n0_ds1 op=max: 1168 cycles of 10.00 ns, 4 scans, 292.0 cycles/scan in the window, 292.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        149   98.20mm  13.06pF   0.63pF  0.434   920.8uW    44.0uW   103.0uW    3.118
+read request      18   18.75mm   2.08pF   0.19pF  0.195    66.3uW     6.2uW    14.3uW    0.254
+host I/O         293   61.36mm   9.54pF   3.16pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+write            164  145.20mm  18.53pF   3.38pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1154.7 uW    3.372 nJ/scan
+clock tree (top)                   223.5 uW    0.653 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_ia                15977.0 uW   46.653 nJ/scan   (annotated 68077, unannotated 121)
+TOTAL excl. SRAM                 17355.3 uW   50.677 nJ/scan
+SRAM (Liberty, fixed/edge)       18267.4 uW   53.341 nJ/scan
+cross-check: 948 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

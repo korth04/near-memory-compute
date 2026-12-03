@@ -1,0 +1,9 @@
+group,check,slack,arrival,required,launch_edge,start_arrival,wire_delay,src_latency,clk_to_q,tgt_latency,margin,n_repeaters,startpoint,endpoint,nets
+read_data,max,0.8047,4.0821,4.8868,2.000,3.5022,0.5799,1.0941,0.4081,1.1196,0.1328,4,u_sram/dout1[63],u_cap/rd_data_i[0],sram_dout1[0];net1815;net1814;net1813;net1401
+read_data,min,2.3907,3.5297,1.1390,2.000,3.5291,0.0006,1.0941,0.4350,1.1196,-0.0806,0,u_sram/dout1[32],u_cap/rd_data_i[31],sram_dout1[31]
+read_data_cap,max,0.4345,4.3972,4.8318,0.000,2.6023,1.7950,1.1196,1.4826,1.1294,0.1976,2,u_cap/rd_data_o[16],u_cpu/sram_dout1[16],rd_data[16];net1791;net1790
+read_data_cap,min,2.2225,3.2993,1.0769,0.000,2.3837,0.9156,1.1196,1.2641,1.1294,-0.1525,2,u_cap/rd_data_o[25],u_cpu/sram_dout1[25],rd_data[25];net1771;net1770
+read_req,max,0.0058,4.8789,4.8848,0.000,3.0969,1.7820,1.1294,1.9676,1.1498,0.1650,3,u_cpu/sram_addr1[3],u_sram/addr1[4],sram_addr1[3];net1644;net1643;net1642
+read_req,min,3.0305,4.2283,1.1978,0.000,3.0771,1.1512,1.1294,1.9477,1.1498,-0.0520,3,u_cpu/sram_addr1[7],u_sram/addr1[0],sram_addr1[7];net1632;net1631;net1630
+write,max,-0.1123,5.0142,4.9019,0.000,2.8607,2.1535,1.1294,1.7313,1.1669,0.1650,3,u_cpu/sram_din0[11],u_sram/din0[52],sram_din0[11];net1617;net1616;net1615
+write,min,2.7509,3.9658,1.2149,0.000,2.8545,1.1113,1.1294,1.7252,1.1669,-0.0520,3,u_cpu/sram_din0[45],u_sram/din0[18],sram_din0[45];net1506;net1505;net1504

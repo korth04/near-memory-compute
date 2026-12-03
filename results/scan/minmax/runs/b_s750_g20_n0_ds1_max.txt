@@ -1,0 +1,16 @@
+b_s750_g20_n0_ds1 op=max: 1052 cycles of 4.00 ns, 4 scans, 263.0 cycles/scan in the window, 263.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        129   20.73mm   3.48pF   0.40pF  0.481   681.1uW    78.7uW   191.3uW    1.001
+read request      18    8.71mm   1.13pF   0.16pF  0.216    91.2uW    13.6uW    38.5uW    0.151
+result            66   31.90mm   4.58pF   0.37pF  0.000     0.4uW     0.0uW     0.0uW    0.000
+host I/O         294   48.81mm   7.70pF   1.05pF  0.000     0.2uW     0.0uW     0.1uW    0.000
+command           24   14.36mm   1.97pF   0.13pF  0.000     0.2uW     0.0uW     0.0uW    0.000
+write            167  120.66mm  16.32pF   1.64pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1095.5 uW    1.152 nJ/scan
+clock tree (top)                   524.0 uW    0.551 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_stub                    3255.6 uW    3.425 nJ/scan   (annotated 2172, unannotated 0)
+block reduce_engine               8029.9 uW    8.447 nJ/scan   (annotated 6748, unannotated 0)
+TOTAL excl. SRAM                 12904.9 uW   13.576 nJ/scan
+SRAM (Liberty, fixed/edge)       45638.4 uW   48.012 nJ/scan
+cross-check: 1035 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

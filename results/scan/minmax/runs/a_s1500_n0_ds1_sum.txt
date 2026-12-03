@@ -1,0 +1,13 @@
+a_s1500_n0_ds1 op=sum: 1052 cycles of 4.00 ns, 4 scans, 263.0 cycles/scan in the window, 263.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        345  114.59mm  14.27pF   1.77pF  0.481  2787.7uW   345.4uW  1433.8uW    4.804
+read request      27   22.02mm   2.47pF   0.18pF  0.216   228.6uW    15.9uW    50.1uW    0.310
+host I/O         293   28.75mm   4.38pF   1.07pF  0.000     0.1uW     0.0uW     0.1uW    0.000
+write            246  182.74mm  23.16pF   1.92pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    4861.7 uW    5.115 nJ/scan
+clock tree (top)                   564.4 uW    0.594 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_a                 12610.1 uW   13.266 nJ/scan   (annotated 9035, unannotated 3)
+TOTAL excl. SRAM                 18036.2 uW   18.974 nJ/scan
+SRAM (Liberty, fixed/edge)       45638.4 uW   48.012 nJ/scan
+cross-check: 1522 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

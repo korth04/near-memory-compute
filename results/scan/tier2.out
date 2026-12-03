@@ -1,0 +1,55 @@
+16 points to run (of 16), 2 at a time, 4 cores each; rough estimate 5 h, 17 GB
+preflight: 0 errors, 0 warnings
+12-02 16:55 minmax_a_s3000_g20: building a_s3000_n1_ds1 
+12-02 16:55 minmax_b_s3000_g20: building b_s3000_g20_n0_ds1 
+12-02 17:00 minmax_a_s3000_g20: analyzing a_s3000_n1_ds1
+12-02 17:01 minmax_a_s3000_g20: OK_HOSTWARN  setup WNS -0.232 on host paths only (8 endpoints; groups {'write': -0.0865})
+12-02 17:01 minmax_is_s3000_g20: building is_s3000_n0_ds1 
+12-02 17:02 minmax_b_s3000_g20: analyzing b_s3000_g20_n0_ds1
+12-02 17:03 minmax_b_s3000_g20: OK  
+12-02 17:03 minmax_ia_s3000_g20: building ia_s3000_n0_ds1 
+12-02 17:09 minmax_is_s3000_g20: analyzing is_s3000_n0_ds1
+12-02 17:22 minmax_ia_s3000_g20: analyzing ia_s3000_n0_ds1
+12-02 17:22 minmax_is_s3000_g20: OK  
+12-02 17:22 minmax_ib_s3000_g20: building ib_s3000_g20_n0_ds1 
+12-02 17:23 minmax_ia_s3000_g20: OK  
+12-02 17:23 fft_f0_s3000_g20: building f0_s3000_ds1 
+12-02 17:29 minmax_ib_s3000_g20: analyzing ib_s3000_g20_n0_ds1
+12-02 17:30 minmax_ib_s3000_g20: OK  
+12-02 17:30 fft_f2_s3000_g20: building f2_s3000_g20_ds1 
+12-02 17:35 fft_f0_s3000_g20: analyzing f0_s3000_ds1
+12-02 17:38 fft_f2_s3000_g20: analyzing f2_s3000_g20_ds1
+12-02 17:38 fft_f0_s3000_g20: NEEDS_STATIONS TIMING_LOOP setup fails on {'eng_write': -0.1983}; host paths ok
+12-02 17:38 fft_f3_s3000_g20: building f3_s3000_g20_ds1 
+12-02 17:42 fft_f2_s3000_g20: OK_HOSTWARN  setup WNS -0.064 on host paths only (14 endpoints; groups {'cpu_readback': -0.0626})
+12-02 17:42 minmax_a_s4000_g20: building a_s4000_n1_ds1 
+12-02 17:47 minmax_a_s4000_g20: analyzing a_s4000_n1_ds1
+12-02 17:48 minmax_a_s4000_g20: OK_HOSTWARN  setup WNS -0.241 on host paths only (7 endpoints; groups {'write': -0.1123})
+12-02 17:48 minmax_b_s4000_g20: building b_s4000_g20_n0_ds1 
+12-02 17:48 fft_f3_s3000_g20: analyzing f3_s3000_g20_ds1
+12-02 17:52 fft_f3_s3000_g20: OK_HOSTWARN  setup WNS -0.161 on host paths only (17 endpoints; groups {'cpu_readback': -0.1157})
+12-02 17:52 minmax_is_s4000_g20: building is_s4000_n0_ds1 
+12-02 17:54 minmax_b_s4000_g20: analyzing b_s4000_g20_n0_ds1
+12-02 17:55 minmax_b_s4000_g20: OK  
+12-02 17:55 minmax_ia_s4000_g20: building ia_s4000_n0_ds1 
+12-02 18:00 minmax_is_s4000_g20: analyzing is_s4000_n0_ds1
+12-02 18:13 minmax_ia_s4000_g20: analyzing ia_s4000_n0_ds1
+12-02 18:13 minmax_is_s4000_g20: OK  
+12-02 18:13 minmax_ib_s4000_g20: building ib_s4000_g20_n0_ds1 
+12-02 18:14 minmax_ia_s4000_g20: OK  
+12-02 18:14 fft_f0_s4000_g20: building f0_s4000_ds1 
+12-02 18:20 minmax_ib_s4000_g20: analyzing ib_s4000_g20_n0_ds1
+12-02 18:21 minmax_ib_s4000_g20: OK  
+12-02 18:21 fft_f2_s4000_g20: building f2_s4000_g20_ds1 
+12-02 18:26 fft_f0_s4000_g20: analyzing f0_s4000_ds1
+12-02 18:30 fft_f0_s4000_g20: NEEDS_STATIONS TIMING_LOOP setup fails on {'read_data': -0.2539, 'eng_write': -0.8148}; host paths {'cpu_port0': -0.3486}
+12-02 18:30 fft_f3_s4000_g20: building f3_s4000_g20_ds1 
+12-02 18:31 fft_f2_s4000_g20: analyzing f2_s4000_g20_ds1
+12-02 18:35 fft_f2_s4000_g20: OK_HOSTWARN  setup WNS -1.240 on host paths only (127 endpoints; groups {'cpu_port0': -1.2399, 'cpu_readback': -1.117})
+12-02 18:41 fft_f3_s4000_g20: analyzing f3_s4000_g20_ds1
+12-02 18:44 fft_f3_s4000_g20: OK_HOSTWARN  setup WNS -0.404 on host paths only (44 endpoints; groups {'cpu_readback': -0.4037})
+summary_minmax.csv: 46 rows
+summary_ibex_sw.csv: 20 rows
+summary_ibex.csv: 46 rows
+summary_fft.csv: 27 rows
+12-02 18:44 done: {'OK_HOSTWARN': 6, 'OK': 8, 'NEEDS_STATIONS': 2}

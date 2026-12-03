@@ -52,3 +52,9 @@ Layout colors (OpenROAD highlight groups):
 
 Unhighlighted grey dots near the die edge are I/O buffers of the testbench pins.
 In F0 the small unlabeled box just above the SRAM is the port-0 station.
+
+## Distance scan (`scan/`, branch data_scans)
+
+Written by `sky130hd/scan/scan.py` (plan and fail-safe rules: `../SCAN_PLAN.md`):
+`ledger.json` (every attempt and outcome), `{minmax,fft}/runs/` (per layout, same
+files as above), `summary_{minmax,fft}.csv`, `trends.txt`, `figures/`.

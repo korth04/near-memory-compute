@@ -1,0 +1,112 @@
+34 points to run (of 70), 2 at a time, 4 cores each; rough estimate 7 h, 22 GB
+preflight: 0 errors, 0 warnings
+12-02 13:07 minmax_a_s1000_g20_repro: building a_s1000_n0_ds1 
+12-02 13:07 minmax_ib_s1000_g20_repro: building ib_s1000_g20_n0_ds1 
+12-02 13:13 minmax_a_s1000_g20_repro: analyzing a_s1000_n0_ds1
+12-02 13:14 minmax_a_s1000_g20_repro: reproduction of a_s1000_n0: total_excl_sram 16.948 vs 16.948 (+0.00%), top_data 4.136 vs 4.136 (+0.00%)
+12-02 13:14 minmax_a_s1000_g20_repro: OK_HOSTWARN  setup WNS -0.005 on host paths only (1 endpoints; groups -)
+12-02 13:14 fft_f0_s1000_g20_repro: building f0_s1000_ds1 
+12-02 13:15 minmax_ib_s1000_g20_repro: analyzing ib_s1000_g20_n0_ds1
+12-02 13:17 minmax_ib_s1000_g20_repro: reproduction of ib_s1000_g20_n0: total_excl_sram 48.127 vs 48.127 (+0.00%), top_data 1.048 vs 1.048 (+0.00%)
+12-02 13:17 minmax_ib_s1000_g20_repro: OK  
+12-02 13:24 fft_f0_s1000_g20_repro: analyzing f0_s1000_ds1
+12-02 13:27 fft_f0_s1000_g20_repro: reproduction of f0_s1000: total_excl_sram 359.338 vs 359.338 (+0.00%), top_data 28.110 vs 28.110 (+0.00%)
+12-02 13:27 fft_f0_s1000_g20_repro: OK_HOSTWARN  setup WNS -0.087 on host paths only (19 endpoints; groups -)
+12-02 13:27 minmax_a_s750_g20: building a_s750_n0_ds1 
+12-02 13:27 minmax_a_s1250_g20: building a_s1250_n0_ds1 
+12-02 13:31 minmax_a_s750_g20: analyzing a_s750_n0_ds1
+12-02 13:31 minmax_a_s1250_g20: analyzing a_s1250_n0_ds1
+12-02 13:31 minmax_a_s750_g20: OK_HOSTWARN  setup WNS -0.041 on host paths only (2 endpoints; groups -)
+12-02 13:31 minmax_a_s1500_g20: building a_s1500_n0_ds1 
+12-02 13:31 minmax_a_s1250_g20: OK  
+12-02 13:31 minmax_a_s1750_g20: building a_s1750_n0_ds1 
+12-02 13:41 minmax_a_s1750_g20: analyzing a_s1750_n0_ds1
+12-02 13:41 minmax_a_s1750_g20: OK  
+12-02 13:41 minmax_b_s750_g20: building b_s750_g20_n0_ds1 
+12-02 13:42 minmax_a_s1500_g20: analyzing a_s1500_n0_ds1
+12-02 13:42 minmax_a_s1500_g20: OK  
+12-02 13:42 minmax_b_s1250_g20: building b_s1250_g20_n0_ds1 
+12-02 13:50 minmax_b_s750_g20: analyzing b_s750_g20_n0_ds1
+12-02 13:50 minmax_b_s750_g20: OK  
+12-02 13:50 minmax_b_s1500_g20: building b_s1500_g20_n0_ds1 
+12-02 13:52 minmax_b_s1250_g20: analyzing b_s1250_g20_n0_ds1
+12-02 13:52 minmax_b_s1250_g20: OK  
+12-02 13:52 minmax_b_s1750_g20: building b_s1750_g20_n0_ds1 
+12-02 13:59 minmax_b_s1500_g20: analyzing b_s1500_g20_n0_ds1
+12-02 13:59 minmax_b_s1500_g20: OK  
+12-02 13:59 minmax_is_s750_g20: building is_s750_n0_ds1 
+12-02 14:02 minmax_b_s1750_g20: analyzing b_s1750_g20_n0_ds1
+12-02 14:02 minmax_b_s1750_g20: OK  
+12-02 14:02 minmax_is_s1250_g20: building is_s1250_n0_ds1 
+12-02 14:05 minmax_is_s750_g20: analyzing is_s750_n0_ds1
+12-02 14:20 minmax_is_s1250_g20: analyzing is_s1250_n0_ds1
+12-02 14:20 minmax_is_s750_g20: OK  
+12-02 14:20 minmax_is_s1500_g20: building is_s1500_n0_ds1 
+12-02 14:36 minmax_is_s1500_g20: analyzing is_s1500_n0_ds1
+12-02 14:36 minmax_is_s1250_g20: OK  
+12-02 14:36 minmax_is_s1750_g20: building is_s1750_n0_ds1 
+12-02 14:50 minmax_is_s1750_g20: analyzing is_s1750_n0_ds1
+12-02 14:50 minmax_is_s1500_g20: OK  
+12-02 14:50 minmax_ia_s750_g20: building ia_s750_n0_ds1 
+12-02 15:04 minmax_ia_s750_g20: analyzing ia_s750_n0_ds1
+12-02 15:04 minmax_is_s1750_g20: OK  
+12-02 15:04 minmax_ia_s1250_g20: building ia_s1250_n0_ds1 
+12-02 15:05 minmax_ia_s750_g20: OK  
+12-02 15:05 minmax_ia_s1500_g20: building ia_s1500_n0_ds1 
+12-02 15:08 minmax_ia_s1250_g20: analyzing ia_s1250_n0_ds1
+12-02 15:10 minmax_ia_s1250_g20: OK  
+12-02 15:10 minmax_ia_s1750_g20: building ia_s1750_n0_ds1 
+12-02 15:10 minmax_ia_s1500_g20: analyzing ia_s1500_n0_ds1
+12-02 15:11 minmax_ia_s1500_g20: OK  
+12-02 15:11 minmax_ib_s750_g20: building ib_s750_g20_n0_ds1 
+12-02 15:16 minmax_ia_s1750_g20: analyzing ia_s1750_n0_ds1
+12-02 15:17 minmax_ib_s750_g20: analyzing ib_s750_g20_n0_ds1
+12-02 15:17 minmax_ia_s1750_g20: OK  
+12-02 15:17 minmax_ib_s1250_g20: building ib_s1250_g20_n0_ds1 
+12-02 15:18 minmax_ib_s750_g20: OK  
+12-02 15:18 minmax_ib_s1500_g20: building ib_s1500_g20_n0_ds1 
+12-02 15:21 minmax_ib_s1250_g20: analyzing ib_s1250_g20_n0_ds1
+12-02 15:23 minmax_ib_s1250_g20: OK  
+12-02 15:23 minmax_ib_s1750_g20: building ib_s1750_g20_n0_ds1 
+12-02 15:26 minmax_ib_s1500_g20: analyzing ib_s1500_g20_n0_ds1
+12-02 15:28 minmax_ib_s1750_g20: analyzing ib_s1750_g20_n0_ds1
+12-02 15:28 minmax_ib_s1500_g20: OK  
+12-02 15:28 fft_f0_s750_g20: building f0_s750_ds1 
+12-02 15:29 minmax_ib_s1750_g20: OK  
+12-02 15:29 fft_f0_s1250_g20: building f0_s1250_ds1 
+12-02 15:38 fft_f0_s1250_g20: analyzing f0_s1250_ds1
+12-02 15:41 fft_f0_s750_g20: analyzing f0_s750_ds1
+12-02 15:41 fft_f0_s1250_g20: OK_HOSTWARN  setup WNS -0.202 on host paths only (48 endpoints; groups -)
+12-02 15:41 fft_f0_s1500_g20: building f0_s1500_ds1 
+12-02 15:45 fft_f0_s750_g20: OK_HOSTWARN  setup WNS -0.055 on host paths only (10 endpoints; groups -)
+12-02 15:45 fft_f0_s1750_g20: building f0_s1750_ds1 
+12-02 15:56 fft_f0_s1500_g20: analyzing f0_s1500_ds1
+12-02 16:00 fft_f0_s1750_g20: analyzing f0_s1750_ds1
+12-02 16:00 fft_f0_s1500_g20: OK_HOSTWARN  setup WNS -0.158 on host paths only (49 endpoints; groups -)
+12-02 16:00 fft_f2_s750_g20: building f2_s750_g20_ds1 
+12-02 16:04 fft_f0_s1750_g20: NEEDS_STATIONS TIMING_LOOP setup fails on {'eng_write': -0.1465}; host paths ok
+12-02 16:04 fft_f2_s1250_g20: building f2_s1250_g20_ds1 
+12-02 16:07 fft_f2_s750_g20: analyzing f2_s750_g20_ds1
+12-02 16:10 fft_f2_s1250_g20: analyzing f2_s1250_g20_ds1
+12-02 16:10 fft_f2_s750_g20: OK  
+12-02 16:10 fft_f2_s1500_g20: building f2_s1500_g20_ds1 
+12-02 16:14 fft_f2_s1250_g20: OK  
+12-02 16:14 fft_f2_s1750_g20: building f2_s1750_g20_ds1 
+12-02 16:22 fft_f2_s1500_g20: analyzing f2_s1500_g20_ds1
+12-02 16:25 fft_f2_s1750_g20: analyzing f2_s1750_g20_ds1
+12-02 16:25 fft_f2_s1500_g20: OK  
+12-02 16:25 fft_f3_s1250_g20: building f3_s1250_g20_ds1 
+12-02 16:28 fft_f2_s1750_g20: OK  
+12-02 16:28 fft_f3_s1500_g20: building f3_s1500_g20_ds1 
+12-02 16:32 fft_f3_s1250_g20: analyzing f3_s1250_g20_ds1
+12-02 16:35 fft_f3_s1250_g20: OK_HOSTWARN  setup WNS -0.144 on host paths only (5 endpoints; groups -)
+12-02 16:35 fft_f3_s1750_g20: building f3_s1750_g20_ds1 
+12-02 16:49 fft_f3_s1500_g20: analyzing f3_s1500_g20_ds1
+12-02 16:52 fft_f3_s1750_g20: analyzing f3_s1750_g20_ds1
+12-02 16:52 fft_f3_s1500_g20: OK  
+12-02 16:55 fft_f3_s1750_g20: OK  
+summary_minmax.csv: 38 rows
+summary_ibex_sw.csv: 16 rows
+summary_ibex.csv: 38 rows
+summary_fft.csv: 21 rows
+12-02 16:55 done: {'OK_HOSTWARN': 16, 'OK': 53, 'NEEDS_STATIONS': 1}

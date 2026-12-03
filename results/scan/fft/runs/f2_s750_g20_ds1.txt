@@ -1,0 +1,18 @@
+f2_s750_g20_ds1: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            164   61.18mm   9.23pF   1.32pF  0.376  1331.2uW   183.3uW   379.0uW    8.680
+read data        143   16.78mm   3.45pF   0.49pF  0.445   621.0uW    88.1uW   181.0uW    4.080
+multiplier        75   32.83mm   4.28pF   0.59pF  0.410   707.6uW    98.1uW     0.0uW    3.693
+read request      18    7.99mm   1.29pF   0.17pF  0.199   104.6uW    13.4uW    34.6uW    0.700
+command           17    7.22mm   0.97pF   0.08pF  0.000     0.1uW     0.0uW     0.0uW    0.000
+done               1    0.46mm   0.07pF   0.00pF  0.002     0.0uW     0.0uW     0.0uW    0.000
+host I/O         337   38.84mm   5.04pF   1.55pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       455  115.30mm  16.31pF   9.06pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    3742.1 uW   17.154 nJ/FFT
+clock tree (top)                   637.5 uW    2.922 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f2                37855.0 uW  173.527 nJ/FFT   (annotated 20776, unannotated 368)
+block fft_cpu_side_f2            35388.1 uW  162.219 nJ/FFT   (annotated 24017, unannotated 240)
+TOTAL excl. SRAM                 77622.6 uW  355.822 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 1794 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

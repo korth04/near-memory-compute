@@ -1,0 +1,13 @@
+a_s1750_n0_ds1 op=max: 1052 cycles of 4.00 ns, 4 scans, 263.0 cycles/scan in the window, 263.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int  nJ/scan
+read data        219  130.27mm  17.75pF   1.28pF  0.483  3461.9uW   250.1uW   960.0uW    4.915
+read request      27   25.04mm   2.83pF   0.18pF  0.216   288.8uW    15.8uW    50.9uW    0.374
+host I/O         293   29.09mm   4.46pF   1.06pF  0.000     0.1uW     0.0uW     0.1uW    0.000
+write            284  203.20mm  26.76pF   2.29pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    5027.5 uW    5.289 nJ/scan
+clock tree (top)                   532.6 uW    0.560 nJ/scan
+leakage (top)                        0.0 uW    0.000 nJ/scan
+block cpu_side_a                 11711.2 uW   12.320 nJ/scan   (annotated 9035, unannotated 3)
+TOTAL excl. SRAM                 17271.3 uW   18.169 nJ/scan
+SRAM (Liberty, fixed/edge)       45638.4 uW   48.012 nJ/scan
+cross-check: 1346 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

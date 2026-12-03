@@ -1,0 +1,15 @@
+f0_s1250_ds1: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            310  142.25mm  19.12pF   2.00pF  0.396  3129.1uW   321.0uW   394.8uW   17.625
+read data        128   96.77mm  13.65pF   0.71pF  0.446  2467.0uW   128.5uW   363.8uW   13.565
+read request      27   19.77mm   2.37pF   0.19pF  0.199   192.3uW    16.6uW    46.1uW    1.169
+host I/O         352   63.04mm  11.38pF   3.16pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       420  234.09mm  30.63pF   3.08pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    7059.3 uW   32.360 nJ/FFT
+clock tree (top)                   729.1 uW    3.342 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_f0            67446.4 uW  309.174 nJ/FFT   (annotated 41333, unannotated 31)
+block fft_p0_station              4129.3 uW   18.929 nJ/FFT   (annotated 2352, unannotated 0)
+TOTAL excl. SRAM                 79364.1 uW  363.805 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 1868 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

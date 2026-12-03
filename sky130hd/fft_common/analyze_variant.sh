@@ -22,8 +22,10 @@ ver=$1
 variant=$2
 flow=$(pwd)
 here=$(dirname "$(readlink -f "$0")")
-out=$flow/nmc-study/results/fft/runs
-mkdir -p "$out"
+# NMC_OUT (absolute path) redirects the outputs (the distance scan); the RTL
+# reference I/O logs always come from results/fft/io.
+out=${NMC_OUT:-$flow/nmc-study/results/fft/runs}
+mkdir -p "$out" "$out/../io"
 
 make -s -C nmc-study/src/fft/tb gls TOP=fft_top_$ver VARIANT=$variant > /dev/null
 log=nmc-study/src/fft/tb/build/gls/$variant/sim.log
@@ -34,7 +36,7 @@ fi
 
 python3 -c "import numpy" 2>/dev/null || { echo "check_fft.py needs numpy on PYTHONPATH" >&2; exit 1; }
 cp "nmc-study/src/fft/tb/build/gls/$variant/io.log" "$out/../io/$variant.log"
-python3 nmc-study/src/fft/tb/check_fft.py "$out/../io/rtl_$ver.log" "$out/../io/$variant.log" \
+python3 nmc-study/src/fft/tb/check_fft.py "$flow/nmc-study/results/fft/io/rtl_$ver.log" "$out/../io/$variant.log" \
   --json "$out/${variant}_check.json" > "$out/${variant}_check.txt" \
   || { echo "$variant: independent FFT check FAILED (see $out/${variant}_check.txt)" >&2; exit 1; }
 
