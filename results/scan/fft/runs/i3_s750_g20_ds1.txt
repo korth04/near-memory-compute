@@ -1,0 +1,17 @@
+i3_s750_g20_ds1: 4636 cycles of 10.00 ns, 4 FFTs, 1159.0 cycles/FFT in the window, 1159.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            172   79.80mm  12.61pF   1.61pF  0.357   717.3uW    93.7uW   214.0uW   11.880
+read data        168   18.07mm   3.63pF   0.61pF  0.440   258.6uW    43.8uW   123.5uW    4.936
+read request      18    9.48mm   1.41pF   0.53pF  0.197    47.7uW    17.4uW    14.5uW    0.923
+host I/O         336   79.63mm  13.99pF   2.75pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+done               1    0.25mm   0.04pF   0.02pF  0.002     0.0uW     0.0uW     0.0uW    0.000
+command           17    5.67mm   0.85pF   0.20pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       482  116.05mm  19.28pF   4.87pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1530.6 uW   17.740 nJ/FFT
+clock tree (top)                   284.2 uW    3.294 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f3                29045.0 uW  336.631 nJ/FFT   (annotated 51840, unannotated 1372)
+block fft_cpu_ibex               10863.2 uW  125.904 nJ/FFT   (annotated 57252, unannotated 72)
+TOTAL excl. SRAM                 41723.0 uW  483.569 nJ/FFT
+SRAM (Liberty, fixed/edge)       18267.4 uW  211.719 nJ/FFT
+cross-check: 1837 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

@@ -1,0 +1,15 @@
+i0_s750_ds1: 4636 cycles of 10.00 ns, 4 FFTs, 1159.0 cycles/FFT in the window, 1159.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+read data        520   62.99mm   8.45pF   2.25pF  0.442   605.7uW   160.8uW   684.4uW   16.816
+write            237  131.25mm  18.09pF   1.75pF  0.384  1180.0uW   112.2uW    79.7uW   15.900
+read request      18   13.57mm   1.55pF   0.16pF  0.197    53.1uW     5.1uW    13.8uW    0.835
+host I/O         340   37.94mm   5.32pF   5.31pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       440  182.05mm  24.26pF   5.98pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    2894.8 uW   33.550 nJ/FFT
+clock tree (top)                   277.5 uW    3.217 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_i0            38104.6 uW  441.633 nJ/FFT   (annotated 107947, unannotated 1061)
+block fft_p0_station              1642.8 uW   19.040 nJ/FFT   (annotated 2340, unannotated 0)
+TOTAL excl. SRAM                 42919.8 uW  497.440 nJ/FFT
+SRAM (Liberty, fixed/edge)       18267.4 uW  211.719 nJ/FFT
+cross-check: 2504 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

@@ -29,7 +29,11 @@
 module tb_fft;
   import fft_pkg::*;
 
+`ifdef FFT_IBEX
+  localparam real CLK_PERIOD = 10.0;     // ibex versions (fft_top_i*)
+`else
   localparam real CLK_PERIOD = 4.0;      // matches the study clock
+`endif
   localparam real PI         = 3.14159265358979323846;
   localparam int  MAX_ERR    = 4;        // float check tolerance, LSBs
 
@@ -50,6 +54,14 @@ module tb_fft;
   int            last_cycles;
 
   always #(CLK_PERIOD / 2) clk = ~clk;
+
+  // Watchdog: a full run is ~35k cycles; the loop-mode waits have no timeout
+  // of their own (a hung gate-level sim once ran for hours).
+  initial begin
+    #(CLK_PERIOD * 200000);
+    $display("FAIL: watchdog, no finish after 200000 cycles");
+    $fatal(1, "watchdog");
+  end
 
   `TOP dut (.*);
 
@@ -279,6 +291,12 @@ module tb_fft;
     end
     void'($urandom(seed));
 
+`ifdef FFT_IBEX
+    // A falling edge, so two-state simulators also apply the asynchronous
+    // reset (ibex's privilege level resets to machine mode, not to 0).
+    rst_n      = 1'b1;
+    #1;
+`endif
     rst_n      = 1'b0;
     host_start = 1'b0;
     host_loop  = 1'b0;

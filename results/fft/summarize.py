@@ -31,7 +31,8 @@ VER_COLOR = {"f0": PALETTE[0], "f2": PALETTE[1], "f3": PALETTE[2]}
 VER_LABEL = {"f0": "F0: all logic on CPU side (A)",
              "f2": "F2: add/sub near memory, multiplier far",
              "f3": "F3: whole engine near memory (B)"}
-CPU_BLOCKS = {"fft_cpu_side_f0", "fft_cpu_side_f2", "fft_cpu_stub"}
+CPU_BLOCKS = {"fft_cpu_side_f0", "fft_cpu_side_f2", "fft_cpu_stub",
+              "fft_cpu_side_i0", "fft_cpu_side_i2", "fft_cpu_ibex"}
 NEAR_BLOCKS = {"fft_p0_station", "fft_near_f2", "fft_near_f3", "fft_wr_station", "fft_rd_station", "fft_rq_station", "fft_cmd_station"}
 GROUPS = ["read data", "read request", "write", "multiplier", "command", "done", "cpu port 0", "host I/O", "other"]
 INK, MUTED, GRID = "#1f2328", "#59636e", "#d8dee4"

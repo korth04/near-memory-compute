@@ -1,0 +1,4 @@
+12-03 09:32 tier6_fft_ibex queued behind pid 275563 (/home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/scan/tier5_f0st1750.out): scan.py run --tier 6
+12-03 10:23 earlier run ended cleanly; starting tier6_fft_ibex
+Terminated                 python3 -u nmc-study/sky130hd/scan/scan.py run "$@" > "$out/$name.out" 2>&1
+12-03 13:30 tier6_fft_ibex finished with exit code 143

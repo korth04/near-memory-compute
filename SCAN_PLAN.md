@@ -7,7 +7,9 @@ tier 2 behind them (`sky130hd/scan/run_after.sh`). Tiers 0-2 finished
 2026-12-02 18:44 (section 11). Tier 3 for ibex (section 12) and pipeline
 stations for F0 and F3 (tier 5, section 13) finished 2026-12-03 01:03, all
 passing. The rest of tiers 3-4 (4 ns designs at 6 mm and beyond, apart from
-F3 at 6000 um) is not approved. Progress: `scan.py status`.
+F3 at 6000 um) is not approved. Stub min/max at 6000/8000 um, F0st at 1750 um
+and the in-place FFT on ibex (tiers 6-7, section 14) finished 2026-12-04.
+Progress: `scan.py status`.
 
 ## 1. Goal
 
@@ -288,4 +290,54 @@ would need more stations).
 Fits in `trends.txt`: the F0ST line mixes 1 and 2 stations (hence its 10.9 nJ
 residual); read the table instead. F3ST has 2 points, no fit. Still at
 `NEEDS_STATIONS` with no station counterpart at that distance: F0 1750 um
-(the 2000 um F0st point covers that range).
+(the 2000 um F0st point covers that range). Added 2026-12-03: f0st_s1750_n1,
+OK_HOSTWARN (loop paths met; -0.34 ns on host ports only).
+
+Stub min/max at 6000 and 8000 um (tier 3, 2026-12-03): all four NEEDS_STATIONS.
+Energy per scan excl. SRAM (nJ), not timing-valid: A 32.99 / 41.36, B 15.74 /
+16.42 (6000 / 8000 um). Failing: A read_data_cap -1.31 / -4.82, read_req -0.08 /
+-2.84 ns; B result -0.22 / -1.07, command - / -0.37 ns. Stations for these: open.
+
+## 14. In-place FFT on ibex (tiers 6-7, 2026-12-03/04)
+
+I0 / I2 / I3 = F0 / F2 / F3 with fft_cpu_stub replaced by ibex (fft_cpu_ibex),
+10 ns clock, 1159 cycles per FFT, no adder mapping in any block (so the
+Stockham adder confound does not recur). Tier 6 (1000 um) hardened the blocks,
+tier 7 copied them. All 27 points OK; every layout passes GLS (19 checks,
+bit-exact) and the activity cross-check.
+
+Energy per FFT excl. SRAM (nJ; SRAM 211.7 in every layout):
+
+| sep um | I0 | I2 | I3 |
+|---|---|---|---|
+| 250 | 485.8 | - | - |
+| 500 | 490.9 | 486.8 | - |
+| 750 | 497.4 | 487.9 | 483.6 |
+| 1000 | 496.7 | 489.9 | 483.7 |
+| 1250 | 496.7 | 493.3 | 486.8 |
+| 1500 | 503.1 | 494.5 | 490.6 |
+| 1750 | 511.2 | 500.4 | 486.7 |
+| 2000 | 516.2 | 500.4 | 485.9 |
+| 3000 | 533.0 | 509.0 | 503.5 |
+| 4000 | 549.1 | 522.9 | 503.3 |
+
+Blocks: I0 460.7, I2 464.7, I3 462.5 nJ (equal within 1%). Top-level data
+wires + repeaters: I0 22 -> 82 nJ (250 -> 4000 um, ~16 nJ/mm); I2 multiplier
+traffic 2.9 -> 33.4 nJ (500 -> 4000), reads/writes flat.
+
+Caveats and fixes:
+- Block timing (user decision 2026-12-04: keep 10 ns, report): fft_cpu_side_i0
+  setup -0.535 ns, fft_cpu_side_i2 -0.218 ns (ibex instr_rdata_id ->
+  multiplier -> register file). scan.py ACCEPTED_BLOCK_MISS. Top-level loop and
+  crossing paths meet 10 ns everywhere. Energy is from zero-delay GLS.
+- GLS: ibex netlists need GLS_FLOP_INIT (un-reset flops start at 0, as in
+  Verilator); without it the first I0 GLS hung for 2 h in loop mode. tb_fft.sv
+  has a 200k-cycle watchdog.
+- Annotation check: unannotated block pins = router antenna diodes (not in the
+  simulated netlist; count matches exactly in every block checked). scan.py
+  subtracts them (antenna_diodes) before the 2% limit.
+- OPEN: I3's write group (near block -> over the SRAM -> din0 on its far edge;
+  does not cross the separation) varies with layout: routed length 80, 80, 94,
+  118, 88, 83, 199, 257 mm at 750 .. 4000 um, energy 11.5 .. 25.9 nJ, i.e.
+  ~0.10-0.15 nJ per routed mm. I2 (same path) stays 64-93 mm. Cause not
+  investigated; it makes I3's curve noisy (+17 nJ at 3-4 mm).

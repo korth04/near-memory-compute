@@ -1877,6 +1877,710 @@
    "class": "",
    "detail": "setup WNS -0.304 on host paths only (48 endpoints; groups {'cpu_readback': -0.304})",
    "extra": []
+  },
+  "minmax_a_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "a_s6000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 9.0
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "a_s6000_n1_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 1,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'read_data_cap': -1.3084, 'read_req': -0.0822}; host paths {'write': -0.643}",
+   "extra": []
+  },
+  "minmax_b_s6000_g20": {
+   "attempts": [
+    {
+     "variant": "b_s6000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.7
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "b_s6000_g20_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 6000,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'result': -0.2208}; host paths {'write': -0.5858}",
+   "extra": []
+  },
+  "minmax_a_s8000_g20": {
+   "attempts": [
+    {
+     "variant": "a_s8000_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 12.8
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "a_s8000_n1_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "a",
+   "sep": 8000,
+   "gap": 20,
+   "stations": 1,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'read_data_cap': -4.8218, 'read_req': -2.8396}; host paths {'write': -3.2749}",
+   "extra": []
+  },
+  "minmax_b_s8000_g20": {
+   "attempts": [
+    {
+     "variant": "b_s8000_g20_n0_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 13.6
+    }
+   ],
+   "status": "NEEDS_STATIONS",
+   "variant": "b_s8000_g20_n0_ds1",
+   "tier": 3,
+   "study": "minmax",
+   "ver": "b",
+   "sep": 8000,
+   "gap": 20,
+   "stations": 0,
+   "class": "TIMING_LOOP",
+   "detail": "setup fails on {'command': -0.3701, 'result': -1.0703}; host paths {'write': -1.1238}",
+   "extra": []
+  },
+  "fft_f0st_s1750_g20_n1": {
+   "attempts": [
+    {
+     "variant": "f0st_s1750_n1_ds1",
+     "gap": 20,
+     "stations": 1,
+     "extra": [],
+     "minutes": 17.4
+    }
+   ],
+   "status": "OK_HOSTWARN",
+   "variant": "f0st_s1750_n1_ds1",
+   "tier": 5,
+   "study": "fft",
+   "ver": "f0st",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 1,
+   "class": "",
+   "detail": "setup WNS -0.338 on host paths only (65 endpoints; groups -)",
+   "extra": []
+  },
+  "fft_i2_s1000_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s1000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 68.4
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s1000_g20_ds1",
+   "tier": 6,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218 (re-checked 12-04 under ACCEPTED_BLOCK_MISS)",
+   "extra": []
+  },
+  "fft_i0_s1000_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s1000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 65.2
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s1000_ds1",
+   "tier": 6,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535 (re-checked 12-04 under ACCEPTED_BLOCK_MISS)",
+   "extra": []
+  },
+  "fft_i3_s1000_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s1000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 34.7
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s1000_g20_ds1",
+   "tier": 6,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 1000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "(re-checked 12-04: antenna diodes excluded from annotation)",
+   "extra": []
+  },
+  "fft_i0_s250_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s250_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.9
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s250_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s500_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s500_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.9
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s500_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s750_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s750_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.9
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s750_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s1250_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.8
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s1250_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s1500_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.4
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s1500_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s1750_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.8
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s1750_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s2000_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s2000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.8
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s2000_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s3000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 12.8
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s3000_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i0_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "i0_s4000_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.6
+    }
+   ],
+   "status": "OK",
+   "variant": "i0_s4000_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i0",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i0 setup -0.535",
+   "extra": []
+  },
+  "fft_i2_s500_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s500_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.0
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s500_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s750_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.3
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s750_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s1250_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.3
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s1250_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s1500_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 6.8
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s1500_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s1750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 11.5
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s1750_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s2000_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s2000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 7.5
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s2000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s3000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 8.6
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s3000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i2_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "i2_s4000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 15.4
+    }
+   ],
+   "status": "OK",
+   "variant": "i2_s4000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i2",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "accepted block miss fft_cpu_side_i2 setup -0.218",
+   "extra": []
+  },
+  "fft_i3_s750_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 13.0
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s750_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "(re-checked 12-04: antenna diodes excluded from annotation)",
+   "extra": []
+  },
+  "fft_i3_s1250_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s1250_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 9.3
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s1250_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 1250,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "(re-checked 12-04: antenna diodes excluded from annotation)",
+   "extra": []
+  },
+  "fft_i3_s1500_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s1500_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 11.6
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s1500_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 1500,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "(re-checked 12-04: antenna diodes excluded from annotation)",
+   "extra": []
+  },
+  "fft_i3_s1750_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s1750_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 16.5
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s1750_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 1750,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_i3_s2000_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s2000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 10.3
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s2000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 2000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_i3_s3000_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s3000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 13.3
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s3000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 3000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
+  },
+  "fft_i3_s4000_g20": {
+   "attempts": [
+    {
+     "variant": "i3_s4000_g20_ds1",
+     "gap": 20,
+     "stations": 0,
+     "extra": [],
+     "minutes": 16.4
+    }
+   ],
+   "status": "OK",
+   "variant": "i3_s4000_g20_ds1",
+   "tier": 7,
+   "study": "fft",
+   "ver": "i3",
+   "sep": 4000,
+   "gap": 20,
+   "stations": 0,
+   "class": "",
+   "detail": "",
+   "extra": []
   }
  }
 }

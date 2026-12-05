@@ -539,6 +539,36 @@ choices and tradeoffs, and don't just produce files.
 - A hung `openroad -exit where.tcl` container (diagnostic query on the failed i3_s1000_g20 ODB, idle 5 h) was
   killed. results/where.tcl is the query script (illegal-cell locations).
 
+## Distance scan (branch data_scans, 2026-12-02 on; plan and results: SCAN_PLAN.md)
+- sky130hd/scan/{scan.py, points.csv, run_after.sh, summarize.py}; ledger results/scan/ledger.json. Tiers: 0 repro,
+  1 every 250 um to 2000, 2 3-4 mm, 3 6-8 mm, 4 12-16 mm, 5 stations (f0st, f3st), 6-7 in-place FFT on ibex.
+- run_after.sh <pid> must be the pid of the scan.py or run_after.sh process itself, never the shell wrapper that
+  launched it (twice a queue skipped or would have, 2026-12-02/03).
+- Stations (tier 5): fft_wr/rq/rd_station + fft_top_f0st (FFT_STATIONS=1|2; fft_core FFT_RD_STATION), fft_cmd_station
+  + fft_top_f3st. See SCAN_PLAN.md 13.
+
+## In-place FFT on ibex (I0, I2, I3; started 2026-12-03, user)
+- Mirrors the Stockham ibex series: src/fft/fft_cpu_ibex.sv (= fsk_cpu_ibex at 64 bits), fft_rom.sv (generated from
+  src/fft_sk/fw/fft.s, identical program), fft_cpu_side_i0/i2, fft_top_i0/i2/i3 (= the fft_*_f0/f2/f3 files with
+  fft_cpu_stub replaced by fft_cpu_ibex). tb: `make lint|sim TOP=fft_top_i0|i2|i3` (10 ns via FFT_IBEX, which also
+  adds the reset falling edge ibex needs; stub sims unchanged).
+- RTL check (2026-12-03): lint clean, 19/19 in Verilator, 1159 cycles per FFT (1146 + 13 firmware/wake), and
+  check_fft.py bit-identical to a Verilator F0 log. Icarus can't parse ibex RTL (as for Stockham), so the GLS
+  check of each layout uses the stub's Icarus log rtl_f0/f2/f3.log as reference (same inputs);
+  results/fft/io/rtl_i*_verilator.log are the Verilator logs.
+- ORFS: sky130hd/fft_i0|i2|i3, fft_common/{block_ibex.mk, top_ibex.mk}. 10 ns, and ADDER_MAP_FILE empty in EVERY
+  block (ibex or not), so the Stockham adder-mapping confound does not recur. FFT_CPU_ROOM 1100/1000/800 (estimates).
+  Near gap 20 um as the in-place stub series.
+- Block timing (DECIDED 2026-12-04, user): keep 10 ns and report the misses. fft_cpu_side_i0 setup -0.535 ns,
+  fft_cpu_side_i2 -0.218 ns (ibex instr_rdata_id -> multiplier -> register file; TNS I0 -77.6 ns). Top-level
+  loop/crossing paths all meet. scan.py ACCEPTED_BLOCK_MISS lets these two through (noted in the ledger detail).
+  Energy is from zero-delay GLS, so it doesn't depend on closing timing (only leakage per FFT scales with period).
+- GLS of ibex netlists needs GLS_FLOP_INIT (gen_cell_models.py, opt-in; the fft tb Makefile sets it for i*):
+  X from un-reset instr_rdata_id reconverges at gate level and ibex never boots in 4-state Icarus
+  (Verilator is 2-state and starts at 0). tb_fft.sv has a 200k-cycle watchdog since 2026-12-03.
+- Scan: tier 6 = i0/i2/i3 at 1000 um (hardens the blocks), tier 7 = 250-2000 by 250 + 3000/4000 (I2 from 500,
+  I3 from 750), blocks copied from tier 6. GAP_BLOCK heights are the stub's until tier 6 measures them.
+
 ## Open decisions (user's call; logged 2026-10-25, none decided yet)
 1. (DECIDED 2026-11-01, see Closed items.)
 2. Test data patterns: random data is the worst case (~50% toggle rate). Sorted, correlated or sparse data toggle

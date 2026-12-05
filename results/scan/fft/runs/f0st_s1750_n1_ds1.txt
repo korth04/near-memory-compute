@@ -1,0 +1,17 @@
+f0st_s1750_n1_ds1: 4584 cycles of 4.00 ns, 4 FFTs, 1146.0 cycles/FFT in the window, 1146.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            456  182.56mm  25.53pF   2.77pF  0.403  4172.4uW   452.5uW   582.8uW   23.872
+read data        302  133.41mm  18.99pF   1.52pF  0.446  3434.1uW   274.2uW  1112.8uW   22.100
+read request      29   24.26mm   3.06pF   0.21pF  0.186   265.6uW    16.6uW    46.1uW    1.505
+other              1    0.93mm   0.11pF   0.01pF  2.000    90.8uW     6.4uW    81.7uW    0.820
+host I/O         376   63.82mm  11.35pF   3.21pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       586  309.18mm  42.03pF   3.66pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                   10536.1 uW   48.298 nJ/FFT
+clock tree (top)                  1175.4 uW    5.388 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_f0            67446.4 uW  309.174 nJ/FFT   (annotated 41333, unannotated 31)
+block fft_p0_station              4129.3 uW   18.929 nJ/FFT   (annotated 2352, unannotated 0)
+block fft_wr_station              2328.9 uW   10.676 nJ/FFT   (annotated 768, unannotated 0)
+TOTAL excl. SRAM                 85616.1 uW  392.464 nJ/FFT
+SRAM (Liberty, fixed/edge)       45638.4 uW  209.207 nJ/FFT
+cross-check: 2821 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

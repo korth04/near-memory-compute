@@ -1,0 +1,16 @@
+i0_s3000_ds1: 4636 cycles of 10.00 ns, 4 FFTs, 1159.0 cycles/FFT in the window, 1159.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            382  295.68mm  39.58pF   2.13pF  0.397  2614.2uW   137.4uW   229.0uW   34.546
+read data        342  206.51mm  27.77pF   1.55pF  0.440  1988.8uW   110.5uW   453.1uW   29.582
+read request      27   33.80mm   4.23pF   0.18pF  0.197   135.1uW     5.8uW    18.7uW    1.850
+other              1    1.29mm   0.16pF   0.01pF  2.000    51.4uW     2.6uW    45.4uW    1.151
+host I/O         340   40.18mm   5.55pF   5.32pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       713  510.39mm  68.90pF   6.67pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    5792.0 uW   67.130 nJ/FFT
+clock tree (top)                   448.9 uW    5.203 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_i0            38104.6 uW  441.633 nJ/FFT   (annotated 107947, unannotated 1061)
+block fft_p0_station              1642.8 uW   19.040 nJ/FFT   (annotated 2340, unannotated 0)
+TOTAL excl. SRAM                 45988.4 uW  533.006 nJ/FFT
+SRAM (Liberty, fixed/edge)       18267.4 uW  211.719 nJ/FFT
+cross-check: 3004 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

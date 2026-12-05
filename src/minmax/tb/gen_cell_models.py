@@ -75,7 +75,12 @@ def model(cell, body):
             clr, pre = attr(sbody, 'clear'), attr(sbody, 'preset')
             if clr and pre and (attr(sbody, 'clear_preset_var1'), attr(sbody, 'clear_preset_var2')) != ('H', 'L'):
                 raise ValueError(f"{cell}: unsupported clear/preset priority")
-            lines.insert(0, f"  reg {q};\n  wire {qn} = ~{q};")
+            # GLS_FLOP_INIT (opt-in): state starts at 0, as in the two-state RTL
+            # sim (Verilator). Needed where X from un-reset flops (ibex's
+            # instr_rdata_id) reconverges in gate-level logic and 4-state sim
+            # cannot resolve it, although valid bits mask it in RTL.
+            lines.insert(0, f"  reg {q};\n  wire {qn} = ~{q};\n"
+                            f"`ifdef GLS_FLOP_INIT\n  initial {q} = 1'b0;\n`endif")
             c = f"({expr(clr)})" if clr else "1'b0"
             p = f"({expr(pre)})" if pre else "1'b0"
             lines.insert(1, f"  wire clr_ = {c};\n  wire pre_ = {p};")

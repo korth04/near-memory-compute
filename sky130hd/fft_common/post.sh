@@ -24,7 +24,8 @@ gls=/work/nmc-study/src/fft/tb/build/gls/${variant}
 declare -A inst=([fft_cpu_side_f0]=u_cpu [fft_p0_station]=u_p0 [fft_near_f2]=u_near
                  [fft_cpu_side_f2]=u_cpu [fft_near_f3]=u_near [fft_cpu_stub]=u_cpu
                  [fft_wr_station]=u_wst [fft_rd_station]=u_rst [fft_rq_station]=u_rqs
-                 [fft_cmd_station]=u_cst)
+                 [fft_cmd_station]=u_cst
+                 [fft_cpu_side_i0]=u_cpu [fft_cpu_side_i2]=u_cpu [fft_cpu_ibex]=u_cpu)
 case $ver in
   f0) blocks="fft_cpu_side_f0 fft_p0_station" ;;
   f0st) blocks="fft_cpu_side_f0 fft_p0_station fft_wr_station"      # variant ..._n<stations>
@@ -35,7 +36,10 @@ case $ver in
   f2) blocks="fft_near_f2 fft_cpu_side_f2" ;;
   f3) blocks="fft_near_f3 fft_cpu_stub" ;;
   f3st) blocks="fft_near_f3 fft_cpu_stub fft_cmd_station" ;;
-  *) echo "usage: $0 <f0|f0st|f2|f3|f3st> <variant>" >&2; exit 1 ;;
+  i0) blocks="fft_cpu_side_i0 fft_p0_station" ;;      # in-place FFT on ibex
+  i2) blocks="fft_near_f2 fft_cpu_side_i2" ;;
+  i3) blocks="fft_near_f3 fft_cpu_ibex" ;;
+  *) echo "usage: $0 <f0|f0st|f2|f3|f3st|i0|i2|i3> <variant>" >&2; exit 1 ;;
 esac
 
 run() {  # <config> <script> <log stem> [VAR=value ...]

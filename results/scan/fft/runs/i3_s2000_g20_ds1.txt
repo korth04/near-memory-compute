@@ -1,0 +1,18 @@
+i3_s2000_g20_ds1: 4636 cycles of 10.00 ns, 4 FFTs, 1159.0 cycles/FFT in the window, 1159.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            179   83.16mm  12.67pF   2.10pF  0.340   701.3uW    93.1uW   212.6uW   11.671
+read data        170   18.11mm   3.66pF   0.62pF  0.440   261.0uW    44.0uW   124.8uW    4.982
+other              2    2.20mm   0.21pF   0.02pF  2.000    69.5uW     7.6uW    63.4uW    1.629
+read request      19   10.03mm   1.41pF   0.54pF  0.186    46.8uW    17.5uW    15.2uW    0.921
+done               1    1.50mm   0.15pF   0.02pF  0.002     0.0uW     0.0uW     0.0uW    0.001
+command           17   26.91mm   2.97pF   0.20pF  0.000     0.0uW     0.0uW     0.0uW    0.001
+host I/O         337   89.36mm  13.97pF   2.77pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       496  293.23mm  36.47pF   4.49pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    1656.9 uW   19.204 nJ/FFT
+clock tree (top)                   358.0 uW    4.149 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_near_f3                29045.0 uW  336.631 nJ/FFT   (annotated 51840, unannotated 1372)
+block fft_cpu_ibex               10863.2 uW  125.904 nJ/FFT   (annotated 57252, unannotated 72)
+TOTAL excl. SRAM                 41923.1 uW  485.888 nJ/FFT
+SRAM (Liberty, fixed/edge)       18267.4 uW  211.719 nJ/FFT
+cross-check: 1891 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

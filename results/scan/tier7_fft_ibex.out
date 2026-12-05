@@ -1,0 +1,94 @@
+24 points to run (of 24), 2 at a time, 4 cores each; rough estimate 5 h, 26 GB
+preflight: 0 errors, 0 warnings
+12-04 11:02 fft_i0_s250_g20: building i0_s250_ds1 
+12-04 11:02 fft_i0_s500_g20: building i0_s500_ds1 
+12-04 11:11 fft_i0_s500_g20: analyzing i0_s500_ds1
+12-04 11:18 fft_i0_s250_g20: analyzing i0_s250_ds1
+12-04 11:18 fft_i0_s500_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 11:18 fft_i0_s750_g20: building i0_s750_ds1 
+12-04 11:26 fft_i0_s750_g20: analyzing i0_s750_ds1
+12-04 11:26 fft_i0_s250_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 11:26 fft_i0_s1250_g20: building i0_s1250_ds1 
+12-04 11:34 fft_i0_s1250_g20: analyzing i0_s1250_ds1
+12-04 11:34 fft_i0_s750_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 11:34 fft_i0_s1500_g20: building i0_s1500_ds1 
+12-04 11:43 fft_i0_s1500_g20: analyzing i0_s1500_ds1
+12-04 11:43 fft_i0_s1250_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 11:43 fft_i0_s1750_g20: building i0_s1750_ds1 
+12-04 11:53 fft_i0_s1750_g20: analyzing i0_s1750_ds1
+12-04 11:53 fft_i0_s1500_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 11:53 fft_i0_s2000_g20: building i0_s2000_ds1 
+12-04 12:00 fft_i0_s2000_g20: analyzing i0_s2000_ds1
+12-04 12:00 fft_i0_s1750_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 12:01 fft_i0_s3000_g20: building i0_s3000_ds1 
+12-04 12:10 fft_i0_s2000_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 12:10 fft_i0_s4000_g20: building i0_s4000_ds1 
+12-04 12:13 fft_i0_s3000_g20: analyzing i0_s3000_ds1
+12-04 12:22 fft_i0_s4000_g20: analyzing i0_s4000_ds1
+12-04 12:22 fft_i0_s3000_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 12:23 fft_i2_s500_g20: building i2_s500_g20_ds1 
+12-04 12:31 fft_i2_s500_g20: analyzing i2_s500_g20_ds1
+12-04 12:31 fft_i0_s4000_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535
+12-04 12:31 fft_i2_s750_g20: building i2_s750_g20_ds1 
+12-04 12:38 fft_i2_s750_g20: analyzing i2_s750_g20_ds1
+12-04 12:38 fft_i2_s500_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 12:38 fft_i2_s1250_g20: building i2_s1250_g20_ds1 
+12-04 12:45 fft_i2_s1250_g20: analyzing i2_s1250_g20_ds1
+12-04 12:45 fft_i2_s750_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 12:45 fft_i2_s1500_g20: building i2_s1500_g20_ds1 
+12-04 12:52 fft_i2_s1500_g20: analyzing i2_s1500_g20_ds1
+12-04 12:52 fft_i2_s1250_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 12:52 fft_i2_s1750_g20: building i2_s1750_g20_ds1 
+12-04 13:00 fft_i2_s1500_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 13:00 fft_i2_s2000_g20: building i2_s2000_g20_ds1 
+12-04 13:03 fft_i2_s1750_g20: analyzing i2_s1750_g20_ds1
+12-04 13:10 fft_i2_s2000_g20: analyzing i2_s2000_g20_ds1
+12-04 13:10 fft_i2_s1750_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 13:10 fft_i2_s3000_g20: building i2_s3000_g20_ds1 
+12-04 13:18 fft_i2_s2000_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 13:18 fft_i2_s4000_g20: building i2_s4000_g20_ds1 
+12-04 13:19 fft_i2_s3000_g20: analyzing i2_s3000_g20_ds1
+12-04 13:27 fft_i2_s3000_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 13:27 fft_i3_s750_g20: building i3_s750_g20_ds1 
+12-04 13:33 fft_i2_s4000_g20: analyzing i2_s4000_g20_ds1
+12-04 13:42 fft_i3_s750_g20: analyzing i3_s750_g20_ds1
+12-04 13:42 fft_i2_s4000_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218
+12-04 13:42 fft_i3_s1250_g20: building i3_s1250_g20_ds1 
+12-04 13:50 fft_i3_s750_g20: REVIEW ANNOTATION block fft_near_f3: annotated 51840, unannotated 1372
+12-04 13:50 fft_i3_s1500_g20: building i3_s1500_g20_ds1 
+12-04 13:51 fft_i3_s1250_g20: analyzing i3_s1250_g20_ds1
+12-04 13:59 fft_i3_s1250_g20: REVIEW ANNOTATION block fft_near_f3: annotated 51840, unannotated 1372
+12-04 13:59 circuit breaker: ANNOTATION seen twice, no new points will start
+12-04 14:02 fft_i3_s1500_g20: analyzing i3_s1500_g20_ds1
+12-04 14:09 fft_i3_s1500_g20: REVIEW ANNOTATION block fft_near_f3: annotated 51840, unannotated 1372
+12-04 14:09 circuit breaker: ANNOTATION seen twice, no new points will start
+summary_minmax.csv: 54 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 36 rows
+summary_fft_ibex.csv: 23 rows
+12-04 14:09 done: {'OK': 17, 'REVIEW': 3, '-': 4}  (breaker)
+12-04 16:16 fft_i3_s1000_g20: OK  (re-checked 12-04: antenna diodes excluded from annotation)
+12-04 16:16 fft_i3_s750_g20: OK  (re-checked 12-04: antenna diodes excluded from annotation)
+12-04 16:16 fft_i3_s1250_g20: OK  (re-checked 12-04: antenna diodes excluded from annotation)
+12-04 16:16 fft_i3_s1500_g20: OK  (re-checked 12-04: antenna diodes excluded from annotation)
+4 points to run (of 24), 2 at a time, 4 cores each; rough estimate 1 h, 5 GB
+preflight: 0 errors, 0 warnings
+12-04 16:16 fft_i3_s2000_g20: building i3_s2000_g20_ds1 12-04 16:16 fft_i3_s1750_g20: building i3_s1750_g20_ds1 
+
+12-04 16:26 fft_i3_s2000_g20: analyzing i3_s2000_g20_ds1
+12-04 16:34 fft_i3_s1750_g20: analyzing i3_s1750_g20_ds1
+12-04 16:34 fft_i3_s2000_g20: OK  
+12-04 16:34 fft_i3_s3000_g20: building i3_s3000_g20_ds1 
+12-04 16:42 fft_i3_s1750_g20: OK  
+12-04 16:42 fft_i3_s4000_g20: building i3_s4000_g20_ds1 
+12-04 16:47 fft_i3_s3000_g20: analyzing i3_s3000_g20_ds1
+12-04 16:56 fft_i3_s3000_g20: OK  
+12-04 16:58 fft_i3_s4000_g20: analyzing i3_s4000_g20_ds1
+12-04 17:06 fft_i3_s4000_g20: OK  
+summary_minmax.csv: 54 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 36 rows
+summary_fft_ibex.csv: 27 rows
+12-04 17:06 done: {'OK': 24}

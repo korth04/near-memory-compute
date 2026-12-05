@@ -1,0 +1,30 @@
+3 points to run (of 3), 2 at a time, 4 cores each; rough estimate 0 h, 3 GB
+preflight: 0 errors, 0 warnings
+12-03 10:23 fft_i2_s1000_g20: building i2_s1000_g20_ds1 
+12-03 10:23 fft_i0_s1000_g20: building i0_s1000_ds1 
+12-03 11:28 fft_i0_s1000_g20: analyzing i0_s1000_ds1
+12-03 13:31 resume: analyzing the built i0, i2
+12-03 13:31 fft_i0_s1000_g20: analyzing i0_s1000_ds1 (built before the restart)
+12-03 13:37 fft_i0_s1000_g20: REVIEW TIMING_BLOCK a hardened block misses timing: {'fft_cpu_side_i0 setup': -0.534979}
+12-03 13:37 fft_i2_s1000_g20: analyzing i2_s1000_g20_ds1 (built before the restart)
+12-03 13:44 fft_i2_s1000_g20: REVIEW TIMING_BLOCK a hardened block misses timing: {'fft_cpu_side_i2 setup': -0.218255}
+12-03 13:44 circuit breaker: TIMING_BLOCK seen twice, no new points will start
+stopping: see above
+usage: scan.py [-h] [--tier TIER [TIER ...]] [--only ONLY [ONLY ...]]
+               [--jobs JOBS] [--cores CORES] [--dry-run] [--no-prune]
+               [--retry-failed] [--skip-gate] [--allow-unstationed]
+               {list,preflight,run,status}
+scan.py: error: run needs --tier (tiers are reviewed one at a time)
+1 points to run (of 1), 2 at a time, 8 cores each; rough estimate 0 h, 1 GB
+preflight: 0 errors, 0 warnings
+12-04 10:19 fft_i3_s1000_g20: building i3_s1000_g20_ds1 
+12-04 10:22 fft_i0_s1000_g20: OK  accepted block miss fft_cpu_side_i0 setup -0.535 (re-checked 12-04 under ACCEPTED_BLOCK_MISS)
+12-04 10:22 fft_i2_s1000_g20: OK  accepted block miss fft_cpu_side_i2 setup -0.218 (re-checked 12-04 under ACCEPTED_BLOCK_MISS)
+12-04 10:54 fft_i3_s1000_g20: analyzing i3_s1000_g20_ds1
+12-04 11:02 fft_i3_s1000_g20: REVIEW ANNOTATION block fft_near_f3: annotated 51840, unannotated 1372
+summary_minmax.csv: 54 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 36 rows
+summary_fft_ibex.csv: 3 rows
+12-04 11:02 done: {'REVIEW': 1}

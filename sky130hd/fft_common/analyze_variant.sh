@@ -36,7 +36,12 @@ fi
 
 python3 -c "import numpy" 2>/dev/null || { echo "check_fft.py needs numpy on PYTHONPATH" >&2; exit 1; }
 cp "nmc-study/src/fft/tb/build/gls/$variant/io.log" "$out/../io/$variant.log"
-python3 nmc-study/src/fft/tb/check_fft.py "$flow/nmc-study/results/fft/io/rtl_$ver.log" "$out/../io/$variant.log" \
+# Reference: the Icarus RTL log of the same top (the GLS is Icarus, and the two
+# simulators draw different random inputs). ibex versions have none (Icarus
+# cannot read ibex), so they use the stub version's: same inputs, and the
+# ibex RTL is bit-identical to it (results/fft/io/rtl_i*_verilator.log).
+ref=$ver; case $ver in i0) ref=f0 ;; i2) ref=f2 ;; i3) ref=f3 ;; esac
+python3 nmc-study/src/fft/tb/check_fft.py "$flow/nmc-study/results/fft/io/rtl_$ref.log" "$out/../io/$variant.log" \
   --json "$out/${variant}_check.json" > "$out/${variant}_check.txt" \
   || { echo "$variant: independent FFT check FAILED (see $out/${variant}_check.txt)" >&2; exit 1; }
 

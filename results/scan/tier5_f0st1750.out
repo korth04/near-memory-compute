@@ -1,0 +1,10 @@
+1 points to run (of 1), 2 at a time, 4 cores each; rough estimate 0 h, 1 GB
+preflight: 0 errors, 0 warnings
+12-03 09:59 fft_f0st_s1750_g20_n1: building f0st_s1750_n1_ds1 
+12-03 10:16 fft_f0st_s1750_g20_n1: analyzing f0st_s1750_n1_ds1
+12-03 10:22 fft_f0st_s1750_g20_n1: OK_HOSTWARN  setup WNS -0.338 on host paths only (65 endpoints; groups -)
+summary_minmax.csv: 54 rows
+summary_ibex_sw.csv: 24 rows
+summary_ibex.csv: 54 rows
+summary_fft.csv: 36 rows
+12-03 10:22 done: {'OK_HOSTWARN': 1}

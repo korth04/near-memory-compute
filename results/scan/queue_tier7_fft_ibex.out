@@ -1,0 +1,3 @@
+12-04 10:22 tier7_fft_ibex queued behind pid 4302 (/home/kyleo/projects/OpenROAD-flow-scripts/flow/nmc-study/results/scan/tier6_fft_ibex.out): scan.py run --tier 7
+12-04 11:02 earlier run ended cleanly; starting tier7_fft_ibex
+12-04 14:09 tier7_fft_ibex finished with exit code 0

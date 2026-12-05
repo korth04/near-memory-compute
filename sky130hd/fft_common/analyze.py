@@ -49,7 +49,11 @@ BLOCKS = {"f0": ["fft_cpu_side_f0", "fft_p0_station"],
           "f0st": ["fft_cpu_side_f0", "fft_p0_station", "fft_wr_station"],   # + read station: _n2
           "f2": ["fft_near_f2", "fft_cpu_side_f2"],
           "f3": ["fft_near_f3", "fft_cpu_stub"],
-          "f3st": ["fft_near_f3", "fft_cpu_stub", "fft_cmd_station"]}
+          "f3st": ["fft_near_f3", "fft_cpu_stub", "fft_cmd_station"],
+          # in-place FFT on ibex (10 ns)
+          "i0": ["fft_cpu_side_i0", "fft_p0_station"],
+          "i2": ["fft_near_f2", "fft_cpu_side_i2"],
+          "i3": ["fft_near_f3", "fft_cpu_ibex"]}
 
 
 def group_of(identity):
@@ -81,7 +85,7 @@ def group_of(identity):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("ver", choices=["f0", "f0st", "f2", "f3", "f3st"])
+    ap.add_argument("ver", choices=["f0", "f0st", "f2", "f3", "f3st", "i0", "i2", "i3"])
     ap.add_argument("variant")
     ap.add_argument("--json")
     args = ap.parse_args()

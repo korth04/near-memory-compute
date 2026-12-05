@@ -8,6 +8,7 @@
 #   make all-tops                     lint + both simulators, every top
 #   make sim TOP=fft_top_f0st [RDST=1]  F0 with write (and read) stations
 #   make sim TOP=fft_top_f3st         F3 with a command station
+#   make sim TOP=fft_top_i0|i2|i3     ibex versions (10 ns, ibex sources)
 #   make rom                          regenerate ../fft_cos_rom.sv
 #   make gls TOP=fft_top_f3 VARIANT=f3_s1000_g20   gate-level sim of a layout
 #
@@ -61,6 +62,27 @@ RTL := $(SRC_DIR)/fft_pkg.sv \
        $(SRC_DIR)/fft_cmd_station.sv \
        $(SRC_DIR)/fft_top_f3st.sv
 
+# ibex versions (mirror src/fft_sk/tb): 10 ns clock (FFT_IBEX), the ibex
+# sources (vendored, many lint warnings of their own: lint shows only warnings
+# in this study's files), the ROM, the ibex block and tops.
+IBEX_TOPS := fft_top_i0 fft_top_i2 fft_top_i3
+IS_IBEX  := $(filter $(TOP),$(IBEX_TOPS))
+IBEX_DIR := $(FLOW_DIR)/designs/src/ibex_sv
+IBEX_RTL := $(IBEX_DIR)/ibex_pkg.sv \
+            $(filter-out $(IBEX_DIR)/ibex_pkg.sv,$(sort $(wildcard $(IBEX_DIR)/*.sv))) \
+            $(IBEX_DIR)/syn/rtl/prim_clock_gating.v
+IBEX_INC := -I$(IBEX_DIR)/vendor/lowrisc_ip/prim/rtl
+RTL_IBEX := $(SRC_DIR)/fft_rom.sv \
+            $(SRC_DIR)/fft_cpu_ibex.sv \
+            $(SRC_DIR)/fft_cpu_side_i0.sv \
+            $(SRC_DIR)/fft_top_i0.sv \
+            $(SRC_DIR)/fft_cpu_side_i2.sv \
+            $(SRC_DIR)/fft_top_i2.sv \
+            $(SRC_DIR)/fft_top_i3.sv
+DEFS     += $(if $(IS_IBEX),-DFFT_IBEX)
+SIM_RTL  := $(if $(IS_IBEX),$(IBEX_RTL) $(RTL) $(RTL_IBEX),$(RTL))
+SIM_INC  := $(if $(IS_IBEX),$(IBEX_INC))
+
 TB := tb_fft.sv
 
 .PHONY: lint sim sim-iverilog vcd io-log all-tops rom clean gls $(BUILD)/tb.vvp
@@ -83,18 +105,24 @@ $(BUILD)/sram_stub.sv: $(SRAM_V)
 LINT_FLAGS := --lint-only -Wall -DSYNTHESIS -Wno-DECLFILENAME -Wno-IMPORTSTAR -Wno-PINCONNECTEMPTY
 
 lint: $(BUILD)/sram_stub.sv
+ifeq ($(IS_IBEX),)
 	verilator $(LINT_FLAGS) $(DEFS) --top-module $(TOP) $(RTL) $(BUILD)/sram_stub.sv
+else
+	@out=$$(verilator $(LINT_FLAGS) -Wno-fatal -Wno-UNUSEDPARAM $(DEFS) --top-module $(TOP) $(IBEX_INC) \
+	  $(SIM_RTL) $(BUILD)/sram_stub.sv 2>&1 | grep -E '^%(Warning|Error)' | grep -v 'ibex_sv/'); \
+	if [ -n "$$out" ]; then echo "$$out"; exit 1; fi; echo "lint $(TOP): clean (ibex's own warnings not shown)"
+endif
 
-$(BUILD)/verilator/Vtb_fft: $(RTL) $(TB) $(SRAM_SIM)
+$(BUILD)/verilator/Vtb_fft: $(SIM_RTL) $(TB) $(SRAM_SIM)
 	verilator --binary --timing -j 0 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD \
-	  --top-module tb_fft $(DEFS) +define+TOP=$(TOP) --trace -Mdir $(BUILD)/verilator $(RTL) $(SRAM_SIM) $(TB)
+	  --top-module tb_fft $(DEFS) +define+TOP=$(TOP) $(SIM_INC) --trace -Mdir $(BUILD)/verilator $(SIM_RTL) $(SRAM_SIM) $(TB)
 
 sim: $(BUILD)/verilator/Vtb_fft
 	$(BUILD)/verilator/Vtb_fft
 
-$(BUILD)/tb.vvp: $(RTL) $(TB) $(SRAM_SIM)
+$(BUILD)/tb.vvp: $(SIM_RTL) $(TB) $(SRAM_SIM)
 	@mkdir -p $(BUILD)
-	iverilog -g2012 -DTOP=$(TOP) $(DEFS) -s tb_fft -o $@ $(RTL) $(SRAM_SIM) $(TB)
+	iverilog -g2012 -DTOP=$(TOP) $(DEFS) $(SIM_INC) -s tb_fft -o $@ $(SIM_RTL) $(SRAM_SIM) $(TB)
 
 sim-iverilog: $(BUILD)/tb.vvp
 	vvp -n $<
@@ -134,7 +162,10 @@ GLS_NETS  = $(RES)/$(NICK)/$(VARIANT)/6_final.v \
 gls: $(SRAM_SIM)
 	@mkdir -p $(GLS)
 	python3 $(MINMAX_TB)/gen_cell_models.py $(LIB) $(GLS)/cells.v $(GLS_NETS)
-	iverilog -g2012 -DTOP=$(TOP) -s tb_fft -o $(GLS)/tb.vvp \
+	# ibex: GLS_FLOP_INIT starts un-reset flops at 0 as Verilator does; without it
+	# X in ibex's instr_rdata_id reconverges in the gate netlist and the core
+	# never boots in 4-state sim (fft_i0 netlist, 2026-12-03).
+	iverilog -g2012 -DTOP=$(TOP) $(if $(IS_IBEX),-DFFT_IBEX -DGLS_FLOP_INIT) -s tb_fft -o $(GLS)/tb.vvp \
 	  $(SRC_DIR)/fft_pkg.sv $(GLS)/cells.v $(GLS_NETS) $(SRAM_SIM) $(TB)
 	vvp -n $(GLS)/tb.vvp +vcd=$(GLS)/loop.vcd +io_log=$(GLS)/io.log > $(GLS)/sim.log
 	@grep -E "^(PASS|FAIL):" $(GLS)/sim.log

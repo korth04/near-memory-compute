@@ -1,0 +1,16 @@
+i0_s1500_ds1: 4636 cycles of 10.00 ns, 4 FFTs, 1159.0 cycles/FFT in the window, 1159.0 in steady state
+group           nets    length   C wire    C pin  a/net   sw wire    sw pin   buf int   nJ/FFT
+write            237  185.97mm  23.80pF   1.75pF  0.384  1562.4uW   112.2uW    79.8uW   20.333
+read data        193  109.31mm  14.37pF   0.75pF  0.443  1028.6uW    54.1uW   167.5uW   14.489
+read request      18   20.32mm   2.21pF   0.16pF  0.197    72.2uW     5.1uW    14.7uW    1.066
+other              1    0.93mm   0.12pF   0.01pF  2.000    38.7uW     2.6uW    32.7uW    0.857
+host I/O         339   38.70mm   5.39pF   5.31pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+cpu port 0       468  291.50mm  37.09pF   6.05pF  0.000     0.0uW     0.0uW     0.0uW    0.000
+top-level data                    3170.6 uW   36.747 nJ/FFT
+clock tree (top)                   485.8 uW    5.631 nJ/FFT
+leakage (top)                        0.0 uW    0.000 nJ/FFT
+block fft_cpu_side_i0            38104.6 uW  441.633 nJ/FFT   (annotated 107947, unannotated 1061)
+block fft_p0_station              1642.8 uW   19.040 nJ/FFT   (annotated 2340, unannotated 0)
+TOTAL excl. SRAM                 43403.8 uW  503.050 nJ/FFT
+SRAM (Liberty, fixed/edge)       18267.4 uW  211.719 nJ/FFT
+cross-check: 1906 nets, worst |a_net - a_rtl| = 0.00e+00 toggles/cycle

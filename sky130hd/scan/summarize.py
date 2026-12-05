@@ -50,7 +50,8 @@ def load():
             r = (mm_sum if p.study == "minmax" else fft_sum).row(d)
             r = {"status": e["status"], "reused": int(bool(p.reuse)), "tier": p.tier, "gap_sweep": int(p.sweep_gap),
                  "die_height_um": round(p.die_height()), "status_detail": e.get("detail", ""), **r}
-            group = {"is": "ibex_sw", "ia": "ibex", "ib": "ibex"}.get(p.ver, p.study)
+            group = {"is": "ibex_sw", "ia": "ibex", "ib": "ibex",
+                     "i0": "fft_ibex", "i2": "fft_ibex", "i3": "fft_ibex"}.get(p.ver, p.study)
             out.append((group, r))
     return out
 
@@ -79,7 +80,8 @@ def series(rows, ver, op=None):
 
 # separate tables and figures: different clocks (stub 4 ns, ibex 10 ns), and the
 # software scan is ~20x the energy of the others
-VERS = {"minmax": ("a", "b"), "ibex": ("ia", "ib"), "ibex_sw": ("is",), "fft": ("f0", "f2", "f3", "f0st", "f3st")}
+VERS = {"minmax": ("a", "b"), "ibex": ("ia", "ib"), "ibex_sw": ("is",), "fft": ("f0", "f2", "f3", "f0st", "f3st"),
+        "fft_ibex": ("i0", "i2", "i3")}
 KEYS = (("E_total_excl_sram_nJ", "total excl. SRAM"), ("E_top_data_nJ", "top-level wires + repeaters"))
 
 
@@ -88,7 +90,7 @@ def trends(data):
              "A max residual that is large next to slope x range means the trend isn't a straight line.", ""]
     for study, rows in data.items():
         for ver in VERS[study]:
-            s = series(rows, ver, None if study == "fft" else "max")
+            s = series(rows, ver, None if study.startswith("fft") else "max")
             ok = [r for r in s if r["status"] in scan.PASSED]
             skipped = [f"{r['sep_um']} ({r['status']})" for r in s if r["status"] not in scan.PASSED]
             for key, label in KEYS:
@@ -110,7 +112,7 @@ def figures(data, plt):
         for ax, (key, label) in zip(axes, KEYS):
             fft_sum.style(ax)
             for i, ver in enumerate(VERS[study]):
-                s = series(rows, ver, None if study == "fft" else "max")
+                s = series(rows, ver, None if study.startswith("fft") else "max")
                 ok = [r for r in s if r["status"] in scan.PASSED]
                 no = [r for r in s if r["status"] not in scan.PASSED]
                 c = fft_sum.PALETTE[i]
@@ -118,7 +120,7 @@ def figures(data, plt):
                 ax.plot([r["sep_um"] / 1000 for r in no], [r[key] for r in no], "o", color=c, mfc="white")
             ax.set_title(label, fontsize=10, loc="left")
             ax.set_xlabel("CPU side to SRAM separation (mm)", fontsize=9)
-            ax.set_ylabel("nJ per FFT" if study == "fft" else "nJ per scan (max)", fontsize=9)
+            ax.set_ylabel("nJ per FFT" if study.startswith("fft") else "nJ per scan (max)", fontsize=9)
             ax.set_ylim(bottom=0)
         axes[0].legend(frameon=False, fontsize=9)
         fig.text(0.99, 0.01, "hollow: loop timing not met or under review", ha="right", fontsize=7)

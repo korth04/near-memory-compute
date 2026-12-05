@@ -37,8 +37,11 @@ import failsafe
 # ---- series settings ------------------------------------------------------
 TAG = "ds1"          # series name, in every new variant; bump if blocks or gap change
 SERIES_GAP = 20      # um, near block / station above the SRAM (as the existing layouts)
+# FFT_CPU_ROOM of the in-place-FFT-on-ibex configs (sky130hd/fft_i*/config.mk)
+FFT_IBEX_ROOM = {"i0": 1100, "i2": 1000, "i3": 800}
 IMAGE_ID = "8fd11bc91927"   # openroad/orfs:latest used by the study
-TIMEOUT = {0: "3h", 1: "3h", 2: "5h", 3: "10h", 4: "18h", 5: "5h"}   # 5: station series
+TIMEOUT = {0: "3h", 1: "3h", 2: "5h", 3: "10h", 4: "18h", 5: "5h",     # 5: station series
+           6: "6h", 7: "6h"}                                          # 6, 7: in-place FFT on ibex
 MIN_FREE_GB = 30     # never launch with less than this free (WSL disk or C:)
 
 HERE = Path(__file__).resolve().parent
@@ -67,14 +70,22 @@ BLOCKS = {
             "f2": {"fft_near_f2": "f2_s1000_g20", "fft_cpu_side_f2": "f2_s1000_g20"},
             "f3": {"fft_near_f3": "f3_s1000_g20", "fft_cpu_stub": "f3_s1000_g20"},
             # F3 with a command station: F3's blocks copied
-            "f3st": {"fft_near_f3": "f3:f3_s1000_g20", "fft_cpu_stub": "f3:f3_s1000_g20", "fft_cmd_station": None}},
+            "f3st": {"fft_near_f3": "f3:f3_s1000_g20", "fft_cpu_stub": "f3:f3_s1000_g20", "fft_cmd_station": None},
+            # in-place FFT on ibex: a new series. Tier 6 (1000 um) hardens the
+            # blocks; tier 7 (every other distance) copies them from there.
+            "i0": {"fft_cpu_side_i0": "i0_s1000_ds1", "fft_p0_station": "i0_s1000_ds1"},
+            "i2": {"fft_near_f2": "i2_s1000_g20_ds1", "fft_cpu_side_i2": "i2_s1000_g20_ds1"},
+            "i3": {"fft_near_f3": "i3_s1000_g20_ds1", "fft_cpu_ibex": "i3_s1000_g20_ds1"}},
 }
 # Block that sits in the gap above the SRAM, and its height (um) from the
 # existing layouts. IS / IA have none without the capture register.
 GAP_BLOCK = {("minmax", "a"): ("rd_capture", 58.6), ("minmax", "b"): ("reduce_engine", 202.6),
              ("minmax", "ib"): ("reduce_engine", 202.6),
              ("fft", "f0"): ("fft_p0_station", 63.6), ("fft", "f0st"): ("fft_p0_station", 63.6), ("fft", "f2"): ("fft_near_f2", 381.3),
-             ("fft", "f3"): ("fft_near_f3", 558.5), ("fft", "f3st"): ("fft_near_f3", 558.5)}
+             ("fft", "f3"): ("fft_near_f3", 558.5), ("fft", "f3st"): ("fft_near_f3", 558.5),
+             # ibex series: stub block heights until tier 6 has built its own
+             ("fft", "i0"): ("fft_p0_station", 63.6), ("fft", "i2"): ("fft_near_f2", 381.3),
+             ("fft", "i3"): ("fft_near_f3", 558.5)}
 # A reproduction must land this close to the existing layout (relative).
 REPRO_TOL = {"total_excl_sram": 0.005, "top_data": 0.03}
 # Crossing interfaces (timing.tcl group names). LOOP: used every cycle of the
@@ -86,6 +97,11 @@ HOST_GROUPS = {"minmax": {"write"}, "fft": {"cpu_port0", "cpu_readback"}}
 
 DONE = {"OK", "OK_HOSTWARN", "NEEDS_STATIONS"}   # not rebuilt
 PASSED = {"OK", "OK_HOSTWARN"}
+# Block timing misses accepted by the user (2026-12-04): keep the 10 ns clock and
+# report them. In-place FFT on ibex, ibex -> multiplier -> register file path
+# (-0.53 ns I0, -0.22 ns I2 when hardened at 1000 um); energy comes from
+# zero-delay GLS, so it does not depend on closing timing.
+ACCEPTED_BLOCK_MISS = {"fft_cpu_side_i0 setup", "fft_cpu_side_i2 setup"}
 
 ledger_lock = threading.Lock()
 launch_lock = threading.Lock()
@@ -123,7 +139,8 @@ class Point:
         return f"{self.study}_{self.ver}"
 
     def die_height(self):
-        room = 700 if self.study == "fft" else (800 if self.ver.startswith("i") else 400)
+        room = (FFT_IBEX_ROOM.get(self.ver, 700) if self.study == "fft"
+                else (800 if self.ver.startswith("i") else 400))
         return 403.035 + self.sep + room
 
     def scale(self):
@@ -137,8 +154,8 @@ class Point:
                 base += f"_g{gap}"
             base += f"_n{stations}"
         else:
-            if self.ver == "f0":
-                base = f"f0_s{self.sep}"
+            if self.ver in ("f0", "i0"):                 # no near block, no gap
+                base = f"{self.ver}_s{self.sep}"
             elif self.ver == "f0st":
                 base = f"f0st_s{self.sep}_n{stations}"
             else:
@@ -262,6 +279,8 @@ def copied_blocks(p, stations):
         if (b, stations) == ("rd_capture", 0) or (p.ver, b, stations) == ("f0st", "fft_cpu_side_f0", 2):
             continue                                      # not used / differs with this setting
         ver, _, variant = src.rpartition(":")
+        if not ver and variant == p.variant(p.gap, stations):
+            continue                                      # the point that hardens them
         yield b, (ver or p.ver, variant)
 
 
@@ -362,6 +381,13 @@ def check_timing(study, runs):
     return loop, host, hold, blocks, d["metrics"].get("top", {}).get("timing__setup__ws")
 
 
+def antenna_diodes(p, block, variant):
+    d = FLOW / "results" / "sky130hd" / f"{p.nick}_{block}" / variant / "6_final.def"
+    if not d.exists():
+        return 0
+    return len(re.findall(r"^\s*-\s+\S+\s+sky130_fd_sc_hd__diode_", d.read_text(errors="ignore"), re.M))
+
+
 def qa(p, variant, stations):
     """(status, class, details) of a built and analyzed layout."""
     runs = [jload(f) for f in analysis_jsons(p, variant)]
@@ -384,13 +410,28 @@ def qa(p, variant, stations):
     for r in runs:
         for name, b in r["blocks"].items():
             a, u = b.get("annotated"), b.get("unannotated")
-            if a is None or u is None or u > 0.02 * (a + u):
-                return "REVIEW", "ANNOTATION", f"block {name}: annotated {a}, unannotated {u}"
+            # Antenna diodes (router-inserted, physical only) are not in the
+            # simulated netlist, so their pins are never annotated. They have no
+            # output and no internal power; their pin cap counts on the net.
+            # Checked 2026-12-04: unannotated == diode count in every block.
+            d = antenna_diodes(p, name, variant)
+            if a is None or u is None or u - d > 0.02 * (a + u):
+                return "REVIEW", "ANNOTATION", f"block {name}: annotated {a}, unannotated {u} ({d} antenna diodes)"
     loop, host, hold, blocks, wns = check_timing(p.study, runs)
     if hold:
         return "REVIEW", "TIMING_HOLD", f"hold violations (no clock period fixes these): {hold}"
+    accepted = {k: v for k, v in blocks.items() if k in ACCEPTED_BLOCK_MISS}
+    blocks = {k: v for k, v in blocks.items() if k not in ACCEPTED_BLOCK_MISS}
     if blocks:
         return "REVIEW", "TIMING_BLOCK", f"a hardened block misses timing: {blocks}"
+    status, cls, detail = qa_top(p, variant, stations, loop, host, wns)
+    if accepted:
+        note = "accepted block miss " + ", ".join(f"{k} {v:.3f}" for k, v in accepted.items())
+        detail = f"{detail}; {note}" if detail else note
+    return status, cls, detail
+
+
+def qa_top(p, variant, stations, loop, host, wns):
     if loop:
         return "NEEDS_STATIONS", "TIMING_LOOP", f"setup fails on {loop}; host paths {host or 'ok'}"
     if wns is not None and wns < 0:
@@ -611,7 +652,10 @@ def preflight(points, jobs, do_prune):
     if any(p.study == "fft" for p in points):
         if subprocess.run([sys.executable, "-c", "import numpy"], env=environment(), capture_output=True).returncode:
             errs.append("numpy not importable (check_fft.py): pip3 install --target ~/nmc-pylib numpy")
-        for v in sorted({p.ver for p in points if p.study == "fft"}):
+        # ibex versions are checked against the stub version's Icarus log
+        # (fft_common/analyze_variant.sh)
+        ref = {"i0": "f0", "i2": "f2", "i3": "f3"}
+        for v in sorted({ref.get(p.ver, p.ver) for p in points if p.study == "fft"}):
             if not (STUDY / "results" / "fft" / "io" / f"rtl_{v}.log").exists():
                 errs.append(f"results/fft/io/rtl_{v}.log missing (make io-log in src/fft/tb)")
     for m in sorted({f for p in points for f in missing_blocks(p, p.stations)}):
