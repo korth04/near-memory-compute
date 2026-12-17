@@ -3,7 +3,7 @@
 
   slide1_experiment.png   the three placements: Far / Split / Near
   slide2_pipeline.png     measurement pipeline strip
-  slide2_layouts.png      routed A and B layouts at 1000 um, crossing nets coloured
+  slide2_layouts.png      routed ibex min/max Far (IA) and Near (IB) layouts at 1000 um, crossing nets coloured
   <set>_distance.png      energy that distance adds, per separation, one line per version
   <set>_saving.png        energy saved by the near-memory versions, excl. and incl. SRAM
   <set>_scale_4mm.png     stacked breakdown at 4 mm, incl. SRAM
@@ -14,6 +14,8 @@ results/runs/*_layout.png.
 Run:  PYTHONPATH=~/nmc-pylib python3 results/talk/make_talk_figs.py
 """
 import csv
+import glob
+import json
 import os
 
 import matplotlib
@@ -151,9 +153,9 @@ def dim_writes(img):
 
 
 def slide2_layouts():
-    imgs = [("A", os.path.join(ROOT, "results/runs/a_s1000_n0_layout.png"), C_BASE,
+    imgs = [("A", os.path.join(ROOT, "results/runs/ia_s1000_n0_layout.png"), C_BASE,
              "Far"),
-            ("B", os.path.join(ROOT, "results/runs/b_s1000_g20_n0_layout.png"), C_NEAR,
+            ("B", os.path.join(ROOT, "results/runs/ib_s1000_g20_n0_layout.png"), C_NEAR,
              "Near")]
     fig, axes = plt.subplots(1, 2, figsize=(10, 8.2), facecolor="#0b0b0b")
     for ax, (ver, path, col, title) in zip(axes, imgs):
@@ -414,8 +416,148 @@ def all_results():
                "i0", ["i3", "i2"], ["i0", "i2", "i3"])
 
 
+# ---------------------------------------------------------------- backup: how energy is computed
+RUNS = os.path.join(ROOT, "results/runs")
+C_UM_MET4 = 1.48128e-16   # F/um, platform wire capacitance before extraction (setRC.tcl)
+
+
+def backup_method():
+    """Four lanes: inputs -> computation -> result bucket."""
+    lanes = [
+        ("Top-level wires\n+ repeaters",
+         "SPEF: C of each net\nVCD: toggles of each net\nLiberty: repeater energy",
+         "Σ ½·C·V²·toggles\n+ Σ E_int·toggles", "per net group"),
+        ("Block logic",
+         "block netlist + SPEF\nVCD at the block's scope",
+         "OpenSTA\nread_vcd + report_power", "per hardened block"),
+        ("Clock tree\n+ leakage",
+         "top-level netlist + SPEF",
+         "OpenSTA report_power\n(clock activity exact)", "top level"),
+        ("SRAM",
+         "OpenRAM Liberty",
+         "fixed energy per\nclock edge × cycles", "reported separately"),
+    ]
+    fig, ax = plt.subplots(figsize=(13.33, 6.2))
+    ax.set_xlim(0, 13.33)
+    ax.set_ylim(0, 6.2)
+    ax.axis("off")
+    cols = [(0.2, 2.5), (3.2, 3.6), (7.3, 3.3), (11.0, 2.15)]   # x, width
+    for i, (h, _) in enumerate(zip(["", "inputs", "computation", "result"], cols)):
+        if h:
+            ax.text(cols[i][0] + cols[i][1] / 2, 5.95, h, ha="center", va="center", fontsize=12,
+                    color=INK2)
+    for r, (name, inputs, calc, out) in enumerate(lanes):
+        y = 4.55 - r * 1.3
+        texts = [name, inputs, calc, out]
+        for c, ((x, w), t) in enumerate(zip(cols, texts)):
+            fc = "#f3f3f3" if c in (1, 3) else "#ffffff"
+            ec = INK2 if c == 2 else AXIS
+            ax.add_patch(FancyBboxPatch((x, y), w, 1.05, boxstyle="round,pad=0,rounding_size=0.08",
+                                        fc=fc, ec=ec, lw=1.4))
+            ax.text(x + w / 2, y + 0.525, t, ha="center", va="center", linespacing=1.25,
+                    fontsize=13 if c == 0 else 11.5, weight="bold" if c in (0, 2) else "normal",
+                    color=INK)
+            if c < 3:
+                x2 = cols[c + 1][0]
+                ax.add_patch(FancyArrowPatch((x + w + 0.03, y + 0.525), (x2 - 0.03, y + 0.525),
+                                             arrowstyle="-|>", mutation_scale=13, color=INK2, lw=1.3))
+    ax.text(6.67, 0.25, "energy per scan  =  Σ power  ×  cycles per scan  ×  clock period",
+            ha="center", va="center", fontsize=14, weight="bold", color=INK)
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(os.path.join(OUT, "backup_energy_method.png"))
+    plt.close(fig)
+
+
+def _run(variant):
+    return json.load(open(os.path.join(RUNS, f"{variant}_max.json")))
+
+
+def backup_example():
+    """One layout pair broken into the computed parts (min/max, stub, 1 mm, max)."""
+    pairs = [("Far", _run("a_s1000_n0")), ("Near", _run("b_s1000_g20_n0"))]
+    parts = [
+        ("block logic", C_BLOCK, lambda d, e: d["blocks_W"] * e),
+        ("clock tree + leakage", C_CLK, lambda d, e: (d["clock_tree_W"] + d["leakage_W"]) * e),
+        ("read data: wire switching", C_WIRE, lambda d, e: d["groups"]["read data"]["sw_wire"] * e),
+        ("read data: pin switching", "#f6b3cf", lambda d, e: d["groups"]["read data"]["sw_pin"] * e),
+        ("read data: repeaters", "#c2477a", lambda d, e: d["groups"]["read data"]["internal"] * e),
+        ("other top-level nets", "#9c9c9c", lambda d, e: sum(
+            g["sw_wire"] + g["sw_pin"] + g["internal"] for k, g in d["groups"].items()
+            if k != "read data") * e),
+    ]
+    fig, ax = plt.subplots(figsize=(10, 3.6))
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for y, (name, d) in enumerate(reversed(pairs)):
+        e = d["period_ns"] * 1e-9 * d["cycles_per_scan"] * 1e9   # W -> nJ per scan
+        left = 0.0
+        for label, c, fn in parts:
+            v = fn(d, e)
+            ax.barh(y, v, left=left, height=0.55, color=c, edgecolor="white", lw=1.5,
+                    label=label if y == 0 else None)
+            left += v
+        ax.text(left + 0.15, y, f"{left:.2f}", va="center", fontsize=12, weight="bold", color=INK)
+    ax.set_yticks([0, 1], [n for n, _ in reversed(pairs)])
+    ax.tick_params(axis="y", labelsize=13, colors=INK)
+    ax.set_xlim(0, 19)
+    ax.set_xlabel("energy (nJ per scan, excl. SRAM)")
+    ax.set_title("Min/max, stub CPU, 1 mm: energy per scan by part", loc="left", fontsize=14,
+                 weight="bold", color=INK, pad=12)
+    h, l = ax.get_legend_handles_labels()
+    ax.legend(h, l, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, fontsize=10.5,
+              handlelength=1.2)
+    fig.subplots_adjust(left=0.08, right=0.72, top=0.84, bottom=0.2)
+    fig.savefig(os.path.join(OUT, "backup_energy_example.png"))
+    plt.close(fig)
+
+
+def backup_model_check():
+    """First-order wire model vs extracted (OpenRCX) wire switching energy, per net group
+    and layout (min/max stub runs, max op). Groups with no switching are left out."""
+    fig, ax = _new(5.6, 5.2)
+    pts = {"Far": [], "Near": []}
+    for p in sorted(glob.glob(os.path.join(RUNS, "[ab]_s*_max.json"))):
+        d = json.load(open(p))
+        role = "Far" if d["ver"] == "a" else "Near"
+        per_scan = d["period_ns"] * 1e-9 * d["cycles_per_scan"]
+        for gname, g in d["groups"].items():
+            if gname not in ("read data", "read request", "command", "result", "write"):
+                continue
+            tool = g["sw_wire"] * per_scan * 1e9
+            model = 0.5 * 1.8 ** 2 * C_UM_MET4 * g["act_len"] / (d["period_ns"] * 1e-9) * per_scan * 1e9
+            if tool > 1e-3 and model > 1e-3:
+                pts[role].append((model, tool))
+    allv = [v for ps in pts.values() for pt in ps for v in pt]
+    lo, hi = min(allv) / 1.5, max(allv) * 1.5
+    ax.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls=(0, (4, 3)), label="model = extraction")
+    for role, c in (("Far", C_BASE), ("Near", C_NEAR)):
+        if pts[role]:
+            xs, ys = zip(*pts[role])
+            ax.scatter(xs, ys, s=36, color=c, edgecolor="white", lw=0.8, label=role, zorder=3)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_xlabel("first-order model (nJ per scan)")
+    ax.set_ylabel("extracted wire C (nJ per scan)")
+    ax.legend(loc="upper left", frameon=False, fontsize=10.5)
+    _title(ax, "Wire energy: model vs extraction")
+    fig.subplots_adjust(left=0.17, right=0.97, top=0.89, bottom=0.13)
+    fig.savefig(os.path.join(OUT, "backup_model_check.png"))
+    plt.close(fig)
+    ratios = sorted(t / m for ps in pts.values() for m, t in ps)
+    return ratios
+
+
+
 if __name__ == "__main__":
     slide1()
     slide2_pipeline()
     slide2_layouts()
     all_results()
+    backup_method()
+    backup_example()
+    r = backup_model_check()
+    print(f"model check: {len(r)} groups, ratio extraction/model median {r[len(r) // 2]:.2f}, "
+          f"range {r[0]:.2f}-{r[-1]:.2f}")

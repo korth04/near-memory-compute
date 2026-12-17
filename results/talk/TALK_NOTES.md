@@ -123,20 +123,32 @@ What each pipeline box does (descriptions and tools removed from the figure):
 
 Points to make:
 - **Why not a spreadsheet model?** Repeater count and wire detours come out of
-  the timing-driven flow. At 1 mm, Far got about 4 repeaters per read bit, while
+  the timing-driven flow. In the stub min/max layouts at 1 mm, Far got about 4 repeaters per read bit, while
   Near with its engine 750 µm from the SRAM got about 1 per bit over a similar
   wire length. Timing slack decides it, which no simple formula predicts.
 - **Checks:**
-  - A first-order wire model (0.148 fF/µm × toggles × length × V²/2) matches
-    the extracted values: median ratio 1.00, range 0.71–1.39 per net group.
+  - A first-order wire model (0.148 fF/µm × toggles × length × V²/2) agrees
+    with the extracted values to within ~30%. The extraction is typically 9%
+    below the model: median ratio 0.91, range 0.71–1.13 over the 22 net groups
+    that carry energy (backup slide).
   - Every routed layout passes functional simulation; the FFT is bit-exact
     against an independent model.
   - The toggle count on every net matches the RTL signal it carries: zero
     mismatches.
 
 About the layout image (caption removed from the figure):
-- These are the routed min/max layouts at 1 mm separation, with the same die and
-  SRAM in both.
+- These are the routed min/max layouts with the ibex CPU at 1 mm separation
+  (repo variants IA and IB). The die and SRAM are the same in both.
+- **The CPU block is essentially the same size** in both: 627.5 µm on a side
+  for Far (ibex + engine) and 605.9 µm for Near (ibex alone, −3.4%). The
+  min/max engine is small next to a real CPU, as it would be in practice. The
+  stub layouts look very different here (240 vs 128 µm), because the stub CPU is
+  almost nothing but the engine. That's why the slide uses the ibex pair.
+- **The green stubs at the bottom of Near's CPU block** are the SRAM read-port
+  inputs of ibex's own load path, which the software version uses. In Near
+  they're tied to 0 (`top_ib.sv`), so they never switch.
+- **Read data in numbers:** Far has 82 mm of routed read-data wire (3.6 nJ per
+  scan); Near has 17 mm (0.9 nJ), almost all between the SRAM and the engine.
 - The u_cpu / u_eng / u_sram labels are the tool's instance names, baked into
   the images.
 - **Green (read data)** runs the full 1 mm in Far and only a few tens of µm in
@@ -146,10 +158,10 @@ About the layout image (caption removed from the figure):
   and they toggle once per scan.
 - **Write (dark red, dimmed)** loads the data before the scans; it carries no
   energy in the measured window.
-- **If asked about the wiggly routing:** the min/max blocks were hardened with
-  default pin placement (pins on all four sides). That adds a near-constant
-  ~10.5 mm to the read bus in both Far and Near. The FFT layouts use pins on the
-  SRAM-facing edge.
+- **Pins:** the ibex blocks shown here have their pins on the SRAM-facing edge,
+  as do the FFT layouts. Only the stub min/max blocks (not shown) were hardened
+  with default pin placement (pins on all four sides). That adds a
+  near-constant ~10.5 mm to their read bus in both Far and Near.
 
 ## Slide 3: min/max results, stub CPU (`minmax_stub_*.png`)
 
@@ -289,6 +301,105 @@ off only beyond ~1 mm.
   - Not yet explained. Without it Near's curve would be about flat.
 - The CPU-side blocks miss 10 ns internally by 0.2–0.5 ns (an ibex multiplier
   path). That doesn't affect the energy, which comes from zero-delay simulation.
+
+## Backup slide: how the energy numbers are computed
+
+Figures: `backup_energy_method.png` (the four parts and their formulas),
+`backup_energy_example.png` (one layout pair broken into those parts),
+`backup_model_check.png` (wire energy, first-order model vs extraction).
+
+**Message:** every number is power from the tools times the time per scan. Wires
+are computed per net from extracted capacitance and the toggles of that exact
+net in a gate-level simulation of the real workload.
+
+**Step 1: one simulation of the routed design.**
+- Gate-level simulation (Icarus) of the final routed netlist: every block's
+  cells plus every top-level repeater, with zero delay.
+- It runs the real workload in loop mode (back-to-back scans or FFTs).
+- The VCD dump covers exactly 4 steady-state scans (1052 cycles at 4 ns for
+  min/max), starting after a warm-up scan.
+- Every layout must pass all functional checks in this simulation before any
+  energy is computed.
+
+**Step 2: four parts, each from its own source (`backup_energy_method.png`):**
+
+| Part | Inputs | Computation | Script |
+|---|---|---|---|
+| Top-level wires + repeaters | C of each net (OpenRCX SPEF), toggles of each net (VCD), each repeater's internal power at activity 1 (Liberty via OpenSTA) | per net ½·C·V²·a/T; per repeater P_int(a=1)·a | `net_power_data.tcl` (C, P_int, RTL identity), `analyze.py` (toggles, sums) |
+| Block logic | each block's netlist + SPEF, the same VCD read at the block's instance scope | OpenSTA `read_vcd` + `report_power`: internal + switching + leakage, including the block's own clock tree and internal wires | `power.tcl` |
+| Clock tree + leakage (top level) | top-level netlist + SPEF | OpenSTA `report_power`: the clock rows (clock activity is exact) and standard-cell leakage | `net_power_data.tcl` |
+| SRAM | OpenRAM Liberty | `report_power` macro row: a fixed energy per clock edge, independent of data | `net_power_data.tcl` |
+
+- a = toggles per clock cycle (rising + falling), T = clock period, V = 1.8 V.
+- **Energy per scan** = Σ power × (window ÷ scans), i.e. power × cycles per scan
+  × clock period. For min/max that's 263 × 4 ns = 1.052 µs.
+
+**Why top-level wires aren't just `report_power` with the VCD:**
+- OpenSTA propagates switching activity from ports and register outputs.
+- Outputs of black boxes (the SRAM, and blocks represented by their abstract
+  timing model) are never reached, so every top-level net they drive would get
+  activity 0.
+- So each top-level net is traced through its repeaters to the block pin or
+  port it carries (the RTL signal name). It is costed with its own extracted
+  C and its own toggle count.
+
+**Two checks that the bookkeeping is right:**
+- **Activity cross-check:** each top-level net's toggle count is compared with
+  the toggle count of the RTL signal it was traced to. Mismatch is 0 in every
+  layout (1530 nets checked in the Far 1 mm example). A wrong trace or name
+  would show up here.
+- **Block annotation:** the VCD covers essentially every internal pin of each
+  block (Far 1 mm: 9035 of 9038 pins annotated). Where this was checked (the
+  FFT ibex blocks), the unannotated pins were exactly the router's antenna
+  diodes, which aren't in the simulated netlist.
+
+**Worked example: min/max, stub CPU, Far at 1 mm, max op
+(`results/runs/a_s1000_n0_max.txt`).**
+
+| Part | Detail | nJ per scan |
+|---|---|---|
+| Read data, top level | 317 nets, 82.3 mm routed; C wire 10.30 pF + C pin 1.65 pF; a ≈ 0.48 per net; wire 2.01 mW, pins 0.32 mW, repeaters 1.29 mW | 3.81 |
+| Read address, top level | 34 nets, 17.5 mm | 0.32 |
+| Command, result, writes, host I/O | wires exist but don't switch in the measured window | 0.00 |
+| Clock tree (top) | | 0.49 |
+| Block logic (CPU side + engine) | 11.71 mW: registers 4.77, clock tree 4.50, combinational 2.43 mW | 12.32 |
+| **Total excl. SRAM** | 16.11 mW × 1.052 µs | **16.95** |
+| SRAM | 45.6 mW, i.e. 183 pJ per clock edge | 48.01 |
+
+- Sanity check by hand: ½ × 10.30 pF × (1.8 V)² × 0.48 / 4 ns ≈ 2.0 mW of
+  read-data wire switching, matching the 2.01 mW above.
+- **Repeaters are 36% of the read-data energy** (1.29 of 3.63 mW) in this
+  layout. That's why a wire-only model isn't enough.
+- **Near at 1 mm:** read data 0.996 nJ (20.8 mm routed); block logic
+  3.43 + 8.45 nJ; total 13.63 nJ.
+- `backup_energy_example.png` shows the two side by side. The whole difference
+  is in the pink read-data segments (wire switching, pin switching,
+  repeaters).
+
+**Model check (`backup_model_check.png`):**
+- Model: ½·V² × 0.148 fF/µm (the platform's met4 wire C before extraction) ×
+  Σ(a × routed length).
+- Compared with ½·V² × extracted wire C × a, per net group and layout (all 11
+  stub min/max layouts, max op).
+- Over the 22 groups that carry energy (read data and read address), the ratio
+  extraction/model has median 0.91, range 0.71–1.13. The model is about 10%
+  high, mostly on the read address.
+- The study's notes (AGENTS.md) quote median 1.00, range 0.71–1.39. That
+  includes command/result groups that toggle once per scan and carry
+  essentially no energy. Over all 36 groups the current run files give median
+  0.94, range 0.71–1.39.
+
+**Limits to state if pressed:**
+- Zero-delay simulation: no glitches, so combinational energy inside blocks is
+  understated. Wires between registered block boundaries switch once per cycle
+  at most, so they're barely affected.
+- The SRAM number is the library model's, not a measurement. It's the same in
+  every layout and shown separately.
+- Leakage is negligible at this node and temperature (rounds to 0.00 nJ per
+  scan in the totals).
+- The FFT and ibex runs use the same method (shared `net_power_data.tcl`,
+  per-design `analyze.py`). The FFT is per FFT instead of per scan, and its
+  write data also switches.
 
 ## Closing slide: takeaways and caveats
 
